@@ -1,65 +1,54 @@
 /**
- * Layered layout for a directed acyclic graph: every edge points downwards,
- * nodes sit on the layer after their deepest predecessor, and the order
- * within each layer is refined by barycentres to reduce crossings.
+ * Layered layout for a directed acyclic graph, computed by dagre: every edge
+ * points downwards, ranks are chosen to keep edges short, the order within
+ * each rank keeps crossings low, and long edges are routed between nodes
+ * instead of through them.
  */
+import dagre, { type EdgeLabel, type GraphLabel, type NodeLabel } from "@dagrejs/dagre";
 
 export type LayoutInput = { id: string; width: number }[];
 export type Edge = { from: string; to: string };
+export type Point = { x: number; y: number };
 export type Placed = { id: string; x: number; y: number; width: number; layer: number };
+export type Routed = Edge & { points: Point[] };
 
-export type LayoutOptions = { nodeHeight: number; layerGap: number; nodeGap: number; sweeps?: number };
+/** `down` puts prerequisites above what needs them; `right` puts them to the left, which suits many long labels. */
+export type LayoutOptions = { nodeHeight: number; layerGap: number; nodeGap: number; direction?: "down" | "right" };
 
 export function layeredLayout(nodes: LayoutInput, edges: Edge[], options: LayoutOptions) {
-  const { nodeHeight, layerGap, nodeGap, sweeps = 8 } = options;
-  const predecessors = new Map(nodes.map(({ id }) => [id, [] as string[]]));
-  const successors = new Map(nodes.map(({ id }) => [id, [] as string[]]));
-  for (const { from, to } of edges) {
-    predecessors.get(to)!.push(from);
-    successors.get(from)!.push(to);
-  }
+  const { nodeHeight, layerGap, nodeGap, direction = "down" } = options;
+  const graph = new dagre.graphlib.Graph<GraphLabel, NodeLabel, EdgeLabel>();
+  graph.setGraph({ rankdir: direction === "down" ? "TB" : "LR", ranksep: layerGap, nodesep: nodeGap, edgesep: nodeGap / 2, marginx: 0, marginy: 0 });
+  graph.setDefaultEdgeLabel(() => ({}));
+  for (const { id, width } of nodes) graph.setNode(id, { width, height: nodeHeight });
+  for (const { from, to } of edges) graph.setEdge(from, to);
+  dagre.layout(graph);
 
-  const layerOf = new Map<string, number>();
-  const assign = (id: string): number => {
-    const known = layerOf.get(id);
-    if (known !== undefined) return known;
-    const layer = Math.max(-1, ...predecessors.get(id)!.map(assign)) + 1;
-    layerOf.set(id, layer);
-    return layer;
-  };
-  nodes.forEach(({ id }) => assign(id));
-
-  const layers: string[][] = [];
-  for (const { id } of nodes) (layers[layerOf.get(id)!] ??= []).push(id);
-
-  const position = new Map<string, number>();
-  const record = () => layers.forEach((layer) => layer.forEach((id, index) => position.set(id, index)));
-  const reorder = (layer: string[], neighbours: Map<string, string[]>) => {
-    const key = new Map(layer.map((id) => {
-      const around = neighbours.get(id)!;
-      const centre = around.length ? around.reduce((sum, other) => sum + position.get(other)!, 0) / around.length : position.get(id)!;
-      return [id, centre];
-    }));
-    layer.sort((a, b) => key.get(a)! - key.get(b)!);
-    layer.forEach((id, index) => position.set(id, index));
-  };
-  record();
-  for (let sweep = 0; sweep < sweeps; sweep++) {
-    for (let index = 1; index < layers.length; index++) reorder(layers[index], predecessors);
-    for (let index = layers.length - 2; index >= 0; index--) reorder(layers[index], successors);
-  }
-
-  const widthOf = new Map(nodes.map(({ id, width }) => [id, width]));
-  const rowWidth = (layer: string[]) => layer.reduce((sum, id) => sum + widthOf.get(id)!, 0) + nodeGap * (layer.length - 1);
-  const width = Math.max(0, ...layers.map(rowWidth));
-  const placed: Placed[] = layers.flatMap((layer, index) => {
-    let x = (width - rowWidth(layer)) / 2;
-    return layer.map((id) => {
-      const node = { id, x: x + widthOf.get(id)! / 2, y: index * (nodeHeight + layerGap) + nodeHeight / 2, width: widthOf.get(id)!, layer: index };
-      x += widthOf.get(id)! + nodeGap;
-      return node;
-    });
+  const rank = (id: string) => (direction === "down" ? graph.node(id).y! : graph.node(id).x!);
+  const ranks = [...new Set(nodes.map(({ id }) => rank(id)))].sort((a, b) => a - b);
+  const placed: Placed[] = nodes.map(({ id, width }) => {
+    const { x, y } = graph.node(id);
+    return { id, x: x!, y: y!, width, layer: ranks.indexOf(rank(id)) };
   });
-  const height = layers.length ? layers.length * nodeHeight + (layers.length - 1) * layerGap : 0;
-  return { nodes: placed, width, height };
+  const routed: Routed[] = edges.map(({ from, to }) => ({
+    from, to, points: (graph.edge(from, to).points ?? []).map(({ x, y }) => ({ x, y })),
+  }));
+  const { width = 0, height = 0 } = graph.graph();
+  return { nodes: placed, edges: routed, width: nodes.length ? width : 0, height: nodes.length ? height : 0 };
+}
+
+/** A smooth path through the points: straight to the first midpoint, then quadratic curves between midpoints. */
+export function smoothPath(points: Point[]) {
+  if (points.length === 0) return "";
+  const [first, ...rest] = points;
+  if (rest.length === 0) return `M${first.x} ${first.y}`;
+  let d = `M${first.x} ${first.y}`;
+  for (let index = 1; index < points.length - 1; index++) {
+    const point = points[index];
+    const next = points[index + 1];
+    const end = index === points.length - 2 ? next : { x: (point.x + next.x) / 2, y: (point.y + next.y) / 2 };
+    d += `Q${point.x} ${point.y} ${end.x} ${end.y}`;
+  }
+  if (points.length === 2) d += `L${rest[0].x} ${rest[0].y}`;
+  return d;
 }
