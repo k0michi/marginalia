@@ -8,3 +8,10 @@
 #   doi: 10.0000/example
 #   arxiv: 2001.00001
 #   url: https://example.org
+
+openai2026abc:
+  author: OpenAI
+  title: The abc conjecture
+  year: 2026
+  venue: OpenAI Math Release preprint, December 11, 2026 edition
+  url: https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/paper.pdf
