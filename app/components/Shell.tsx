@@ -1,0 +1,27 @@
+import { useEffect, useState, type ReactNode } from "react";
+import { Link, useLocation } from "react-router";
+import { Sidebar } from "./Sidebar";
+import { ThemeToggle } from "./ThemeToggle";
+
+/** Top bar, note sidebar (a drawer on narrow screens) and the page. */
+export function Shell({ children }: { children: ReactNode }) {
+  const [navOpen, setNavOpen] = useState(false);
+  const { pathname } = useLocation();
+  useEffect(() => setNavOpen(false), [pathname]);
+
+  return <div className="app" data-nav-open={navOpen || undefined}>
+    <header className="topbar">
+      <button type="button" className="icon-button menu-button" aria-label="ノート一覧" aria-expanded={navOpen}
+        aria-controls="sidebar" onClick={() => setNavOpen(!navOpen)}>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
+      </button>
+      <Link to="/" className="site-name">数学 Wiki</Link>
+      <div className="topbar-actions">
+        <ThemeToggle />
+      </div>
+    </header>
+    <aside id="sidebar" className="sidebar"><Sidebar /></aside>
+    <div className="backdrop" onClick={() => setNavOpen(false)} aria-hidden="true" />
+    <main className="main">{children}</main>
+  </div>;
+}

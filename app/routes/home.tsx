@@ -21,7 +21,7 @@ export default function Home() {
   const visible = notes.filter((note) =>
     (!tag || note.tags.includes(tag)) && (!query || matches(note, normalize(query.trim()))));
 
-  return <>
+  return <div className="page">
     <h1>索引</h1>
     <input
       type="search"
@@ -42,5 +42,5 @@ export default function Home() {
         {note.aliases.length > 0 && <span className="aliases">{note.aliases.join("、")}</span>}
       </li>)}
     </ul>
-  </>;
+  </div>;
 }
