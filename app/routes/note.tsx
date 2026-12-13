@@ -5,10 +5,10 @@ import { BlockGraph } from "~/components/DependencyGraph";
 import { mdxComponents } from "~/components/mdx";
 import { NoteRail } from "~/components/NoteRail";
 import { References, ReferenceText } from "~/components/References";
-import { noteContent } from "~/content";
+import { noteContent, noteFile } from "~/content";
 import { ancestors, backlinks, bibliography, childrenOf, dependents, getNote, notePath, prerequisites } from "~/wiki";
 import type { Route } from "./+types/note";
-import { pageTitle } from "~/site";
+import { pageTitle, sourceUrl } from "~/site";
 
 // Prerendered pages are requested with a trailing slash.
 const slugFromPath = (path = "") => path.replace(/\/+$/, "");
@@ -40,6 +40,7 @@ export default function NotePage({ params }: Route.ComponentProps) {
       <div className="prose"><CurrentNote value={note.slug}><Content components={mdxComponents} /></CurrentNote></div>
       <LocalGraph slug={note.slug} />
       {note.citations.length > 0 && <References keys={note.citations} />}
+      <p className="note-source"><a href={sourceUrl(noteFile(note.slug)!)}>このノートのソース（GitHub）</a></p>
     </article>
     <NoteRail
       note={note}
