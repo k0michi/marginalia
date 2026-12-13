@@ -1,0 +1,68 @@
+---
+title: OpenAI「Schanuel's conjecture」(2026)
+tags: [数論, 超越数, 論文]
+requires: [シャニュエル予想]
+paper: openai2026schanuel
+---
+
+2026年12月11日版として OpenAI の数学リポジトリに置かれた21ページのプレプリント（本文の日付は12月9日）。[[シャニュエル予想]]を証明したと主張する。査読前で、この版の README には Lean による形式化の記載はない。
+
+このノートは骨組みで、主張と証明の流れを論文の節番号つきで並べる。中身は読み進めながら書き足す。
+
+## 主張
+
+<Theorem id="openai-schanuel-theorem" title="シャニュエル予想（論文の定理 1.1）">
+
+論文は次を主張する [@openai2026schanuel, Theorem 1.1]。任意の $z=(z_1,\dots,z_m)\in\mathbb C^m$ について、$z$ の成分が $\mathbb Q$ 上張る空間の次元を $\operatorname{rk}_{\mathbb Q}z$ とすると
+
+$$
+\begin{aligned}
+&\operatorname{trdeg}_{\mathbb Q}\mathbb Q(z_1,\dots,z_m,e^{z_1},\dots,e^{z_m})\\
+&\qquad\ge\operatorname{rk}_{\mathbb Q}z.
+\end{aligned}
+$$
+
+</Theorem>
+
+<Remark>
+
+成分が線形独立なら $\operatorname{rk}_{\mathbb Q}z=m$ で、[[schanuel#schanuel-conjecture]] そのものになる。逆に一般の $z$ には、成分から選んだ $\mathbb Q$ 上の基底に予想を使えばよい [@openai2026schanuel, §1]。
+
+</Remark>
+
+<Theorem id="openai-differential-independence" title="微分の独立性（論文の定理 1.5）">
+
+論文は次を主張する [@openai2026schanuel, Theorem 1.5]。$\mathbb C$ の $\mathbb Q$ 上の[=?ケーラー微分=]の空間で $w(z)=dz-d(e^z)/e^z$ とおくと、任意の有限個の複素数 $z_1,\dots,z_m$ について、$w(z_1),\dots,w(z_m)$ が $\mathbb C$ 上張る空間の次元は $\operatorname{rk}_{\mathbb Q}z$ に等しい。
+
+</Theorem>
+
+<Remark>
+
+論文は [[#openai-differential-independence]] を直接証明し、そこから [[#openai-schanuel-theorem]] を導く。$K=\mathbb Q(z,e^z)$ の微分 $dK$ が張る空間の次元は $K$ の[=?超越次数=]に等しく、全ての $w(z_j)$ はその中にあるからである [@openai2026schanuel, §1.1]。Ax の微分版の定理とは、$\delta$ が $w(z)$ を消すかどうかで関係する。
+
+</Remark>
+
+## 帰結として主張されているもの
+
+- 論文の系 1.2：$e,\pi,\log\pi,e^\pi,\pi^e$ は $\mathbb Q$ 上[=?代数的独立=]。同じ論法で $\pi,\log2,2^\pi$ と $e,e^e$ も [@openai2026schanuel, Corollary 1.2]。最初の一歩は [[schanuel#schanuel-implies-e-pi]] と同じである。
+- 論文の系 1.3：$\mathbb Q$ 上線形独立な代数的数の対数は代数的独立。特に $\pi$ と素数の対数。さらに4つの指数の予想とその強い形 [@openai2026schanuel, Corollary 1.3]。
+- 論文の系 1.4：実指数体 $(\mathbb R,<,+,\cdot,\exp)$ の一階の理論は決定可能。Macintyre–Wilkie の帰着と Berarducci–Gallinaro の公理化による [@openai2026schanuel, Corollary 1.4]。
+
+## 証明の流れ
+
+以下は論文 §1.2 の概略の要約で、各段階はまだ確認していない。
+
+1. **最短の反例**（§1.2, §2）：[[#openai-differential-independence]] が成り立たないとし、$\theta=2\pi i$ を加えた最短の反例 $\theta,z_1,\dots,z_s$ をとる。微分の像は $\mathbb C^{s+1}$ の真部分空間で、第1成分が $0$ の整数ベクトルを含まない。
+2. **留数で整数ベクトルを作る**（§2）：$z_j$ を、$1$ から $y_j=e^{z_j}$ への道に沿った積分 $\int du/u$ とみる。端点が零点や極をもつ因子で対数微分の留数をとると、禁じられた整数ベクトルが出る。そのためには、ある写像の局所的な像の中に代数的部分群の芽を見つければよい（論文の命題 2.1）。
+3. **端点が代数的な場合**（§3）：道への2進のガロア作用と、OpenAI の別のプレプリントの固定直線テスト [@openai2026monodromy, Corollary 7.2] で、多項式関係を直接排除する（論文の命題 3.2）。
+4. **端点が超越的な場合**（§4–§7）：
+   - 元の点を代数多様体の小さな解析的分枝で近似し、分枝の像を算術的モノドロミー群に入れる（§4）。
+   - 部分群の芽が像に含まれないと、交わりのジェットが少なく、消滅の位数の平均が大きくなる（§5）。
+   - 一方、共役点での比較から、平均の位数を上から押さえる（§6、[@openai2026monodromy, Theorems 5.2, 5.5, 6.1, Proposition 7.1]）。
+   - 両者の矛盾から部分群が像に含まれ、元の点で 2 が使える（§7）。
+
+<Remark title="数論的テンソル幾何との関係">
+
+論文は、AI とともに作った数論的テンソル幾何が、周期の評価を通じてこの証明に入ると述べる [@openai2026schanuel, §1]。直接引用しているのは周期とモノドロミーのプレプリント [@openai2026monodromy] で、テンソル幾何がどこで使われるかは、そちらを読まないと分からない。[[openai-2026]] の abc 予想の論文も同じ枠組みに依存している。
+
+</Remark>

@@ -50,3 +50,17 @@ openai2026ninefourths:
   year: 2026
   venue: OpenAI Math Release preprint, November 24, 2026 edition
   url: https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf
+
+openai2026schanuel:
+  author: OpenAI
+  title: Schanuel's conjecture
+  year: 2026
+  venue: OpenAI Math Release preprint, December 11, 2026 edition (dated December 9, 2026 in the paper)
+  url: https://github.com/openai/math/blob/main/preprints/Schanuels-conjecture-December-11-2026/paper.pdf
+
+openai2026monodromy:
+  author: OpenAI
+  title: Monodromy and algebraic relations among periods
+  year: 2026
+  venue: OpenAI Math Release preprint, December 11, 2026 edition
+  url: https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf

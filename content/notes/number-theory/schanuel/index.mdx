@@ -1,0 +1,44 @@
+---
+title: シャニュエル予想
+aliases: [Schanuel 予想, Schanuel's conjecture]
+tags: [数論, 超越数]
+---
+
+複素数とその指数関数の値の間に、どれだけ代数的な関係がありうるかを問う予想。Schanuel による [@openai2026schanuel, §1]。正しければ、$e$ と $\pi$ の代数的独立性をはじめ、多くの超越性の問題が一度に片づく。
+
+このフォルダは骨組みで、[=?代数的独立=]や[=?超越次数=]などの土台はまだ書いていない。
+
+<Conjecture id="schanuel-conjecture" title="シャニュエル予想">
+
+複素数 $z_1,\dots,z_m$ が $\mathbb Q$ 上線形独立なら、$2m$ 個の数 $z_1,\dots,z_m,e^{z_1},\dots,e^{z_m}$ の中に、$\mathbb Q$ 上[=?代数的独立=]なものが $m$ 個以上ある。つまり
+
+$$
+\begin{aligned}
+&\operatorname{trdeg}_{\mathbb Q}\mathbb Q(z_1,\dots,z_m,e^{z_1},\dots,e^{z_m})\\
+&\qquad\ge m.
+\end{aligned}
+$$
+
+</Conjecture>
+
+<Remark>
+
+$z_j$ が全て代数的数なら、$z_j$ は[=?超越次数=]に寄与しないので、予想は「$e^{z_1},\dots,e^{z_m}$ が代数的独立」となる。これは既に知られた Lindemann–Weierstrass の定理である [@openai2026schanuel, §1]。予想は、$z_j$ が代数的でない場合にも、$z_j$ と $e^{z_j}$ を合わせて数えれば同じだけの独立性があると主張する。$e^{i\pi}=-1$ のように指数の値だけでは独立性が失われうるので、引数も数える必要がある。
+
+</Remark>
+
+<Proposition id="schanuel-implies-e-pi" title="予想から e と π">
+
+[[#schanuel-conjecture]] が正しければ、$e$ と $\pi$ は $\mathbb Q$ 上[=?代数的独立=]である。
+
+</Proposition>
+
+<Proof>
+
+$z=(1,i\pi)$ は $\mathbb Q$ 上線形独立である（$i\pi$ は実数でない）。$e^1=e$、$e^{i\pi}=-1$ なので、予想より $\mathbb Q(1,i\pi,e,-1)=\mathbb Q(i\pi,e)$ の超越次数は $2$ 以上で、$i\pi$ と $e$ は代数的独立。$i$ は代数的なので、$\mathbb Q(i,\pi,e)$ の超越次数も $2$ で、$\pi$ と $e$ は代数的独立である。
+
+</Proof>
+
+## ノート
+
+- [[openai-schanuel]]：この予想を証明したと主張する OpenAI のプレプリント。

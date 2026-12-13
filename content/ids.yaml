@@ -141,6 +141,10 @@ ids:
   - "shared-label-shrink"
   - "wire-composition"
   - "rank-via-shared-label"
+  - "openai-differential-independence"
+  - "openai-schanuel-theorem"
+  - "schanuel-conjecture"
+  - "schanuel-implies-e-pi"
 
 renamed: {}
 
