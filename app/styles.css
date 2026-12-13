@@ -84,3 +84,14 @@ ul, ol { padding-inline-start: 1.4rem; }
 .index { padding: 0; list-style: none; }
 .index li { display: flex; flex-wrap: wrap; gap: 0 .75rem; padding-block: .3rem; border-bottom: 1px solid var(--rule); }
 .aliases { color: var(--muted); font-size: .85rem; }
+
+/* Dependency graph */
+.graph { overflow-x: auto; margin: 1.5rem 0; }
+.graph svg { display: block; max-width: none; margin-inline: auto; }
+.graph-edge { fill: none; stroke: #aaa; stroke-width: 1.2; }
+.graph-arrow { fill: #aaa; }
+.graph-node rect { fill: #fff; stroke: var(--rule); transition: stroke var(--motion-fast); }
+.graph-node text { fill: var(--link); }
+.graph-node:hover rect, .graph-node:focus-visible rect { stroke: var(--link); }
+.graph-node.is-current rect { fill: var(--link); stroke: var(--link); }
+.graph-node.is-current text { fill: #fff; }

@@ -1,0 +1,12 @@
+import { DependencyGraph } from "~/components/DependencyGraph";
+import { notes } from "~/wiki";
+
+export const meta = () => [{ title: "依存グラフ | 数学 Wiki" }];
+
+export default function Graph() {
+  return <>
+    <h1>依存グラフ</h1>
+    <p className="note-meta">矢印は「前提 → それを使うノート」。</p>
+    <DependencyGraph notes={notes} />
+  </>;
+}

@@ -10,7 +10,7 @@
     "build": "react-router build",
     "preview": "python3 -m http.server 4173 --bind 127.0.0.1 --directory build/client",
     "typecheck": "react-router typegen && tsc",
-    "test": "node --test \"wiki/**/*.test.ts\""
+    "test": "node --test \"wiki/**/*.test.ts\" \"app/**/*.test.ts\""
   },
   "dependencies": {
     "katex": "^0.16.0",
