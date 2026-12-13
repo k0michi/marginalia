@@ -12,8 +12,8 @@ import { unified } from "unified";
 import { visit } from "unist-util-visit";
 import { parse as parseYaml } from "yaml";
 import type { Problem } from "./errors.ts";
-import { blockKinds, isBlockKind, type Block, type Heading } from "./model.ts";
-import { scan, type CitationItem, type WikiLinkSyntax } from "./syntax.ts";
+import { blockKinds, isBlockKind, type Block, type Heading, type Term } from "./model.ts";
+import { scan, type CitationItem, type TermSyntax, type WikiLinkSyntax } from "./syntax.ts";
 
 /** Markdown extensions used both for indexing and for compiling notes. */
 export const markdownPlugins = [remarkFrontmatter, remarkGfm, remarkMath];
@@ -30,6 +30,8 @@ export type Analysis = {
   blocks: Block[];
   links: Located<WikiLinkSyntax>[];
   citations: Located<CitationItem>[];
+  terms: Term[];
+  termRefs: Located<TermSyntax>[];
   problems: Problem[];
 };
 
@@ -40,7 +42,7 @@ const blockId = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
  * numbers are also written into the tree so compiled output matches the index.
  */
 export function analyze(tree: Root, file: string): Analysis {
-  const analysis: Analysis = { frontmatter: {}, headings: [], blocks: [], links: [], citations: [], problems: [] };
+  const analysis: Analysis = { frontmatter: {}, headings: [], blocks: [], links: [], citations: [], terms: [], termRefs: [], problems: [] };
   const report = (message: string, line?: number) => analysis.problems.push({ file, line, message });
   const slugger = new GithubSlugger();
   const defined = new Set<string>();
@@ -76,6 +78,10 @@ export function analyze(tree: Root, file: string): Analysis {
         break;
       case "mdxJsxFlowElement":
       case "mdxJsxTextElement": {
+        if (node.name === "dfn") {
+          analysis.terms.push(readTerm(node, slugger, report));
+          break;
+        }
         if (!node.name || !/^[A-Z]/.test(node.name)) break;
         if (!isBlockKind(node.name)) {
           used.push({ name: node.name, line });
@@ -94,6 +100,7 @@ export function analyze(tree: Root, file: string): Analysis {
           for (const segment of scan(node.value)) {
             if (segment.type === "link") analysis.links.push({ ...segment, line });
             if (segment.type === "cite") analysis.citations.push(...segment.items.map((item) => ({ ...item, line })));
+            if (segment.type === "term") analysis.termRefs.push({ ...segment, line });
           }
         } catch (error) {
           report((error as Error).message, line);
@@ -105,11 +112,45 @@ export function analyze(tree: Root, file: string): Analysis {
   // Imports are hoisted in MDX, so names are checked only after the whole note is read.
   for (const { name, line } of used) if (!defined.has(name)) report(`Unknown component <${name}>`, line);
 
-  const anchors = [...analysis.headings.map(({ id }) => id), ...analysis.blocks.flatMap(({ id }) => id ?? [])];
+  const anchors = [
+    ...analysis.headings.map(({ id }) => id),
+    ...analysis.blocks.flatMap(({ id }) => id ?? []),
+    ...analysis.terms.map(({ id }) => id),
+  ];
   for (const anchor of new Set(anchors.filter((id, index) => anchors.indexOf(id) !== index))) {
     report(`Duplicate anchor #${anchor}`);
   }
   return analysis;
+}
+
+/**
+ * `<dfn>term</dfn>` defines a term; `lt="a|b"` adds other names to reference it by.
+ * The element gets an id (`dfn-` and the term unless given) to link to.
+ */
+function readTerm(
+  node: MdxJsxFlowElement | MdxJsxTextElement,
+  slugger: GithubSlugger,
+  report: (message: string, line?: number) => void,
+): Term {
+  const line = node.position?.start.line;
+  const text = toString(node).trim();
+  let id: string | undefined;
+  const names = [text];
+  for (const attribute of node.attributes) {
+    if (attribute.type !== "mdxJsxAttribute" || typeof attribute.value !== "string") {
+      report("<dfn> attributes must be plain strings", line);
+    } else if (attribute.name === "id") {
+      id = attribute.value;
+    } else if (attribute.name === "lt") {
+      names.push(...attribute.value.split("|").map((name) => name.trim()).filter(Boolean));
+    } else {
+      report(`Unknown attribute "${attribute.name}" on <dfn>`, line);
+    }
+  }
+  if (!text) report("<dfn> must contain the term it defines", line);
+  id ??= `dfn-${slugger.slug(text)}`;
+  node.attributes = [{ type: "mdxJsxAttribute", name: "id", value: id }];
+  return { id, text, names, line };
 }
 
 function readBlock(

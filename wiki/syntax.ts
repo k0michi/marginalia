@@ -8,14 +8,18 @@
  *   [@key]                citation
  *   [@key, p. 12]         citation with a locator
  *   [@a; @b, Thm. 2]      several citations
+ *   [=term=]              reference to a term defined with <dfn>
+ *   [=term|text=]         the same with other link text
+ *   [=?term=]             a term with no definition yet, shown without a link
  */
 
 export type WikiLinkSyntax = { type: "link"; target: string; anchor?: string; text?: string };
 export type CitationItem = { key: string; locator?: string };
 export type CitationSyntax = { type: "cite"; items: CitationItem[] };
-export type Segment = { type: "text"; value: string } | WikiLinkSyntax | CitationSyntax;
+export type TermSyntax = { type: "term"; term: string; text?: string; wanted: boolean };
+export type Segment = { type: "text"; value: string } | WikiLinkSyntax | CitationSyntax | TermSyntax;
 
-const pattern = /\[\[([^[\]\n]+?)\]\]|\[(@[^[\]\n]+)\]/g;
+const pattern = /\[\[([^[\]\n]+?)\]\]|\[(@[^[\]\n]+)\]|\[=([^=[\]\n]+?)=\]/g;
 const citationItem = /^@([\w.:-]+)\s*(?:,\s*(.+))?$/;
 
 export class SyntaxError extends Error {}
@@ -25,7 +29,7 @@ export function scan(value: string): Segment[] {
   let last = 0;
   for (const match of value.matchAll(pattern)) {
     if (match.index > last) segments.push({ type: "text", value: value.slice(last, match.index) });
-    segments.push(match[1] !== undefined ? parseLink(match[1]) : parseCitation(match[2]));
+    segments.push(match[1] !== undefined ? parseLink(match[1]) : match[2] !== undefined ? parseCitation(match[2]) : parseTerm(match[3]));
     last = match.index + match[0].length;
   }
   if (last < value.length) segments.push({ type: "text", value: value.slice(last) });
@@ -43,6 +47,13 @@ function parseLink(body: string): WikiLinkSyntax {
     throw new SyntaxError(`Malformed wiki link [[${body}]]`);
   }
   return { type: "link", target, anchor, text };
+}
+
+function parseTerm(body: string): TermSyntax {
+  const wanted = body.startsWith("?");
+  const [term, text] = (wanted ? body.slice(1) : body).split("|").map((part) => part.trim());
+  if (!term || text === "") throw new SyntaxError(`Malformed term reference [=${body}=]`);
+  return { type: "term", term, text, wanted };
 }
 
 function parseCitation(body: string): CitationSyntax {

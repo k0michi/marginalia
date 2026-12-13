@@ -103,3 +103,27 @@ test("a folder without its own note is reported", async () => {
   assert.deepEqual(await problems({ "notes/a.mdx": note("title: A"), "notes/a/index.mdx": note("title: A2") }),
     ["Same note as content/notes/a.mdx"]);
 });
+
+test("terms are defined once and referenced by any of their names", async () => {
+  const wiki = await loadWiki(await fixture({
+    "notes/a.mdx": note("title: A", '<dfn lt="coprime|互いに素な">互いに素</dfn>と<dfn id="rad">radical</dfn>'),
+    "notes/b.mdx": note("title: B", "[=COPRIME=]、[=互いに素な|そう=]、[=?ハッセ原理=]、[=?ハッセ原理=]"),
+  }));
+  assert.deepEqual(wiki.notes.get("a")!.terms.map(({ id, names }) => [id, names]),
+    [["dfn-互いに素", ["互いに素", "coprime", "互いに素な"]], ["rad", ["radical"]]]);
+  assert.deepEqual(wiki.resolveTerm("Radical"), { slug: "a", id: "rad" });
+  assert.deepEqual(wiki.notes.get("b")!.links, ["a"]);
+  assert.deepEqual(wiki.notes.get("b")!.wanted, ["ハッセ原理"]);
+});
+
+test("term problems", async () => {
+  const found = await problems({
+    "notes/a.mdx": note("title: A", "<dfn>群</dfn>、[=?群=]、[=環=]"),
+    "notes/b.mdx": note("title: B", "<dfn>群</dfn>"),
+  });
+  assert.deepEqual(found.sort(), [
+    '"群" is defined in a; write [=群=]',
+    'Term "群" is also defined in a',
+    'Undefined term "環"; write [=?環=] until it is defined',
+  ]);
+});

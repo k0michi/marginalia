@@ -179,3 +179,10 @@ ul, ol { padding-inline-start: 1.4rem; }
   .search-button span, .search-button kbd { display: none; }
   .search-button { width: auto; }
 }
+
+/* Terms: definitions, references to them, and terms not defined yet */
+dfn { font-style: normal; font-weight: 700; }
+dfn:is(:target, .is-target) { background: var(--highlight); }
+.term-ref { color: inherit; text-decoration: underline dotted var(--link); text-decoration-thickness: 1.5px; text-underline-offset: .2em; }
+.term-ref:hover { color: var(--link); }
+.term-undefined { color: light-dark(#a3361e, #f19a80); text-decoration: underline dashed; text-underline-offset: .2em; cursor: help; }

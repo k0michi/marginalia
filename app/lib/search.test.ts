@@ -4,7 +4,7 @@ import type { Note } from "../../wiki/model.ts";
 import { search, searchItems } from "./search.ts";
 
 const note = (slug: string, title: string, extra: Partial<Note> = {}): Note => ({
-  slug, title, aliases: [], tags: [], requires: [], headings: [], blocks: [], links: [], citations: [], ...extra,
+  slug, title, aliases: [], tags: [], requires: [], headings: [], blocks: [], links: [], citations: [], terms: [], wanted: [], ...extra,
 });
 
 const items = searchItems([

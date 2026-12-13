@@ -13,6 +13,8 @@ export type Wiki = {
   macros: Record<string, string>;
   /** Resolves a slug, title or alias to a slug. */
   resolve(name: string): string | undefined;
+  /** Finds where a term is defined. */
+  resolveTerm(name: string): { slug: string; id: string } | undefined;
 };
 
 export const contentPaths = (root: string) => ({
@@ -96,7 +98,22 @@ export async function loadWiki(root: string): Promise<Wiki> {
     blocks: analysis.blocks,
     links: [],
     citations: [],
+    terms: analysis.terms,
+    wanted: [],
   }]));
+
+  // Every name of a term is defined once in the whole wiki.
+  const termNames = new Map<string, { slug: string; id: string }>();
+  for (const { slug, file, analysis } of sources) {
+    for (const term of analysis.terms) {
+      for (const name of new Set(term.names.map(normalize))) {
+        const other = termNames.get(name);
+        if (other) problems.push({ file, line: term.line, message: `Term "${name}" is also defined in ${other.slug}` });
+        else termNames.set(name, { slug, id: term.id });
+      }
+    }
+  }
+  const resolveTerm = (name: string) => termNames.get(normalize(name));
 
   for (const { slug, file, analysis, meta } of sources) {
     const note = notes.get(slug)!;
@@ -107,7 +124,14 @@ export async function loadWiki(root: string): Promise<Wiki> {
       else return [target];
       return [];
     });
-    note.links = [...new Set(resolveLinks(note, analysis, notes, resolve, file, problems))];
+    const termLinks = analysis.termRefs.flatMap(({ term, wanted, line }) => {
+      const found = resolveTerm(term);
+      if (wanted && found) problems.push({ file, line, message: `"${term}" is defined in ${found.slug}; write [=${term}=]` });
+      if (!wanted && !found) problems.push({ file, line, message: `Undefined term "${term}"; write [=?${term}=] until it is defined` });
+      return found && found.slug !== slug ? [found.slug] : [];
+    });
+    note.wanted = [...new Set(analysis.termRefs.filter(({ wanted }) => wanted).map(({ term }) => term))];
+    note.links = [...new Set([...resolveLinks(note, analysis, notes, resolve, file, problems), ...termLinks])];
     if (meta.paper && !Object.hasOwn(bibliography, meta.paper)) {
       problems.push({ file, message: `Unknown paper "${meta.paper}"` });
     }
@@ -123,7 +147,7 @@ export async function loadWiki(root: string): Promise<Wiki> {
   if (problems.length > 0) throw new WikiError(problems);
 
   const index: WikiIndex = { notes: [...notes.values()], bibliography };
-  return { index, notes, macros, resolve };
+  return { index, notes, macros, resolve, resolveTerm };
 }
 
 function analyzeFile(source: string, file: string): Analysis {
@@ -131,7 +155,10 @@ function analyzeFile(source: string, file: string): Analysis {
     return analyze(parseNote(source), file);
   } catch (error) {
     const { message, line } = error as Error & { line?: number };
-    return { frontmatter: {}, headings: [], blocks: [], links: [], citations: [], problems: [{ file, line, message }] };
+    return {
+      frontmatter: {}, headings: [], blocks: [], links: [], citations: [], terms: [], termRefs: [],
+      problems: [{ file, line, message }],
+    };
   }
 }
 

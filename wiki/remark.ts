@@ -9,7 +9,8 @@ import { scan } from "./syntax.ts";
 
 /**
  * Compiles wiki syntax in a note into components:
- * `[[…]]` becomes `<WikiLink to>` and `[@…]` becomes `<Cite items>`.
+ * `[[…]]` and `[=term=]` become `<WikiLink to>`, `[=?term=]` becomes
+ * `<UndefinedTerm>` and `[@…]` becomes `<Cite items>`.
  * Headings get ids and numbered blocks get a `number` prop.
  */
 export function remarkWiki({ getWiki, slugOf }: { getWiki: () => Wiki; slugOf: (file: string) => string }) {
@@ -33,6 +34,13 @@ export function remarkWiki({ getWiki, slugOf }: { getWiki: () => Wiki; slugOf: (
             return { key, locator, number };
           });
           return element("Cite", { items: JSON.stringify(items) }, []);
+        }
+        if (segment.type === "term") {
+          const text: PhrasingContent[] = [{ type: "text", value: segment.text ?? segment.term }];
+          if (segment.wanted) return element("UndefinedTerm", {}, text);
+          const found = wiki.resolveTerm(segment.term);
+          if (!found) file.fail(`Undefined term "${segment.term}"`, node);
+          return element("WikiLink", { to: notePath(found.slug, found.id), kind: "term" }, text);
         }
         const slug = segment.target ? wiki.resolve(segment.target) : note.slug;
         const target = slug && wiki.notes.get(slug);

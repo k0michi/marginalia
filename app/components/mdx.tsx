@@ -3,10 +3,15 @@ import { Link } from "react-router";
 import { blocks } from "./Block";
 import { Cite } from "./References";
 
-/** Rendered from `[[…]]` in notes. */
-function WikiLink({ to, children }: { to: string; children: ReactNode }) {
-  return <Link to={to} className="wikilink">{children}</Link>;
+/** Rendered from `[[…]]` and, with kind "term", from `[=term=]`. */
+function WikiLink({ to, kind, children }: { to: string; kind?: "term"; children: ReactNode }) {
+  return <Link to={to} className={kind === "term" ? "term-ref" : "wikilink"}>{children}</Link>;
+}
+
+/** Rendered from `[=?term=]`: a term with no definition or page yet. */
+function UndefinedTerm({ children }: { children: ReactNode }) {
+  return <span className="term-undefined" title="未定義語">{children}</span>;
 }
 
 /** Components available to every note without importing them. */
-export const mdxComponents = { ...blocks, WikiLink, Cite };
+export const mdxComponents = { ...blocks, WikiLink, UndefinedTerm, Cite };

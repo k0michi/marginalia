@@ -19,6 +19,8 @@ export const isBlockKind = (name: string): name is BlockKind => Object.hasOwn(bl
 /** `line` is where the item starts in the note, so headings and blocks can be listed in order. */
 export type Block = { kind: BlockKind; id?: string; number?: number; title?: string; line?: number };
 export type Heading = { id: string; depth: number; text: string; line?: number };
+/** A term defined with <dfn>; `names` are every form it can be referenced by. */
+export type Term = { id: string; text: string; names: string[]; line?: number };
 
 export type Reference = {
   author: string;
@@ -50,6 +52,9 @@ export type Note = NoteMeta & {
   links: string[];
   /** Bibliography keys in citation order. */
   citations: string[];
+  terms: Term[];
+  /** Terms referenced with [=?term=] because nothing defines them yet. */
+  wanted: string[];
 };
 
 export type WikiIndex = {
@@ -70,6 +75,8 @@ export function findAnchor(note: Note, anchor: string) {
   if (block) return { type: "block" as const, block };
   const heading = note.headings.find((entry) => entry.id === anchor);
   if (heading) return { type: "heading" as const, heading };
+  const term = note.terms.find((entry) => entry.id === anchor);
+  if (term) return { type: "term" as const, term };
   return undefined;
 }
 
@@ -79,6 +86,7 @@ export function linkText(from: Note, to: Note, anchor?: string) {
   if (!found) return to.title;
   const local = from.slug === to.slug;
   if (found.type === "heading") return local ? found.heading.text : `${to.title} § ${found.heading.text}`;
+  if (found.type === "term") return found.term.text;
   const label = blockLabel(found.block);
   return local ? label : `${label}（${found.block.title ?? to.title}）`;
 }

@@ -25,7 +25,19 @@ test("citations", () => {
   }]);
 });
 
+test("term references", () => {
+  assert.deepEqual(scan("[=互いに素=]と[=?ハッセ原理=]、[=coprime|互いに素な=]"), [
+    { type: "term", term: "互いに素", text: undefined, wanted: false },
+    { type: "text", value: "と" },
+    { type: "term", term: "ハッセ原理", text: undefined, wanted: true },
+    { type: "text", value: "、" },
+    { type: "term", term: "coprime", text: "互いに素な", wanted: false },
+  ]);
+});
+
 test("malformed syntax is rejected", () => {
+  assert.throws(() => scan("[=?=]"));
+  assert.throws(() => scan("[=a|=]"));
   assert.throws(() => scan("[[#]]"));
   assert.throws(() => scan("[[a|]]"));
   assert.throws(() => scan("[@ bad key]"));
