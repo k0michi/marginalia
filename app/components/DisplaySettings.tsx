@@ -1,17 +1,20 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { applyPaperTexture } from "~/lib/paperTexture";
 import { useDismiss } from "~/lib/useDismiss";
 
 /**
- * Colour scheme and text size, kept in localStorage and set as data-theme and
- * data-text-size on <html>. "system" and "medium" are the defaults and
+ * Colour scheme, background and text size, kept in localStorage and set as
+ * data-theme, data-background and data-text-size on <html>. The defaults
  * leave the attribute off.
  */
 const settings = {
-  theme: { attribute: "theme", storageKey: "theme", fallback: "system", values: ["system", "light", "dark", "paper"] },
+  theme: { attribute: "theme", storageKey: "theme", fallback: "system", values: ["system", "light", "dark"] },
+  background: { attribute: "background", storageKey: "background", fallback: "plain", values: ["plain", "paper"] },
   textSize: { attribute: "textSize", storageKey: "text-size", fallback: "medium", values: ["small", "medium", "large"] },
 } as const;
 
 type Theme = (typeof settings.theme.values)[number];
+type Background = (typeof settings.background.values)[number];
 type TextSize = (typeof settings.textSize.values)[number];
 type Setting = (typeof settings)[keyof typeof settings];
 
@@ -38,6 +41,9 @@ const themes: { value: Theme; label: string }[] = [
   { value: "system", label: "自動" },
   { value: "light", label: "ライト" },
   { value: "dark", label: "ダーク" },
+];
+const backgrounds: { value: Background; label: string }[] = [
+  { value: "plain", label: "なし" },
   { value: "paper", label: "紙" },
 ];
 const textSizes: { value: TextSize; label: string }[] = [
@@ -49,14 +55,20 @@ const textSizes: { value: TextSize; label: string }[] = [
 export function DisplaySettings() {
   const [open, setOpen] = useState(false);
   const [theme, setTheme] = useState<Theme>("system");
+  const [background, setBackground] = useState<Background>("plain");
   const [textSize, setTextSize] = useState<TextSize>("medium");
   const container = useRef<HTMLDivElement>(null);
   useDismiss(open, () => setOpen(false), container);
   // The stored choice was applied by displayScript before hydration.
   useEffect(() => {
     setTheme(current<Theme>(settings.theme));
+    setBackground(current<Background>(settings.background));
     setTextSize(current<TextSize>(settings.textSize));
   }, []);
+  // The texture is drawn in the browser, so only once paper is chosen.
+  useEffect(() => {
+    if (background === "paper") void applyPaperTexture();
+  }, [background]);
 
   const label = themes.find(({ value }) => value === theme)!.label;
   return <div className="display" ref={container}>
@@ -69,6 +81,10 @@ export function DisplaySettings() {
         apply(settings.theme, value);
         setTheme(value);
       }} icon={(value) => <ThemeIcon theme={value} size={14} />} />
+      <Options legend="背景" options={backgrounds} selected={background} onSelect={(value) => {
+        apply(settings.background, value);
+        setBackground(value);
+      }} />
       <Options legend="文字サイズ" options={textSizes} selected={textSize} onSelect={(value) => {
         apply(settings.textSize, value);
         setTextSize(value);
@@ -98,6 +114,5 @@ function ThemeIcon({ theme, size = 18 }: { theme: Theme; size?: number }) {
   const common = { width: size, height: size, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true };
   if (theme === "light") return <svg {...common}><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>;
   if (theme === "dark") return <svg {...common}><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" /></svg>;
-  if (theme === "paper") return <svg {...common}><path d="M6 3h9l4 4v14H6z" /><path d="M15 3v4h4M9 12h7M9 16h7" /></svg>;
   return <svg {...common}><rect x="3" y="4" width="18" height="12" /><path d="M8 20h8M12 16v4" /></svg>;
 }
