@@ -1,7 +1,7 @@
 ---
 title: OpenAI「The abc conjecture」(2026)
 tags: [数論, 論文]
-requires: [ABC 予想, p 進絶対値と積公式]
+requires: [ABC 予想, p 進絶対値と積公式, 高さ]
 paper: openai2026abc
 ---
 
@@ -75,6 +75,58 @@ $\varepsilon>0$ を固定し $\eta=\varepsilon/(1+\varepsilon)$ とおく。
 この議論では $K_\varepsilon$ は計算できない。例外的な $j$ の個数は分かっても、その位置は分からないからである。
 
 </Proof>
+
+## 論文の定理 B を Q で読む
+
+論文の定理 B は[=?数体=]上の二元形について述べているが、$K=\mathbb Q$、$F=XY(X+Y)$ とおくと abc そのものになる [@openai2026abc, §1.1]。ここでは $\mathbb Q$ の場合だけを扱う。
+
+<Definition id="truncated-count-rational" title="切断計数（Q の場合）">
+
+$F(X,Y)$ を整数係数の二元形で係数の[=最大公約数=]が $1$ のもの、$P=(x:y)\in\mathbb P^1(\mathbb Q)$ を[[height#primitive-representative|既約な代表]]で表した点とし、$F(x,y)\ne0$ とする。
+
+$$
+N^{(1)}(F,P)=\sum_{p\mid F(x,y)}\log p=\log\rad(|F(x,y)|)
+$$
+
+を <dfn>切断計数</dfn>という。各素数を、$F(x,y)$ を何回割るかによらず1回だけ数える。
+
+</Definition>
+
+<Remark>
+
+論文の定義では、$p$ を数えるのは「$F$ と $P$ をそれぞれ $p$ で割り切れない形に直してから $p$ で還元すると $\bar F(\bar P)=0$ になる」ときである。上の仮定のもとでは、これは $p\mid F(x,y)$ と同じ。「切断」は、重複度を $1$ で打ち切ることを指す。
+
+</Remark>
+
+<Proposition id="abc-from-binary-form-inequality" title="二元形の不等式から abc">
+
+$0<\eta<1$ とし、定数 $C$ があって、[=互いに素な=]正整数 $a,b$ から作った全ての $P=(a:b)$ について
+
+$$
+(1-\eta)\,h(P)\le N^{(1)}\bigl(XY(X+Y),P\bigr)+C
+$$
+
+が成り立つとする（$h$ は[=高さ=]、$N^{(1)}$ は[=切断計数=]）。このとき $a+b=c$ を満たす互いに素な正整数について
+
+$$
+c\le 2e^{C/(1-\eta)}\,\rad(abc)^{1/(1-\eta)}.
+$$
+
+</Proposition>
+
+<Proof>
+
+1. $F=XY(X+Y)$ の係数は $(0,1,1,0)$ で[=最大公約数=]は $1$。$F(a,b)=ab(a+b)=abc\ne0$ なので、$N^{(1)}(F,P)=\log\rad(abc)$。
+2. [[height#projective-height]] の後の例のとおり、$h(P)=\log\max(a,b)\ge\log c-\log2$。
+3. 仮定に代入すると $(1-\eta)(\log c-\log2)\le\log\rad(abc)+C$。$1-\eta$ で割って $\log c\le\log2+\frac{C}{1-\eta}+\frac{1}{1-\eta}\log\rad(abc)$。指数をとれば主張を得る。
+
+</Proof>
+
+<Remark>
+
+$\eta=\varepsilon/(1+\varepsilon)$ とおけば $1/(1-\eta)=1+\varepsilon$ なので、[[#abc-from-binary-form-inequality]] の結論は [[abc#abc-conjecture]] の不等式そのものになる。論文の定理 B で $K=\mathbb Q$、$r=3$ とすると、係数 $r-2-\eta$ は $1-\eta$、$\delta_{\mathbb Q}=0$、$h(F)=0$ となり、この命題の仮定の形になる、と読める。論文は数体の次数 $d$ ごとに定数 $C_{d,r,\eta}$ をとるので、同じ議論で数体上の abc も従うと述べている。論文の定理 B 自体はここでは確かめていない。
+
+</Remark>
 
 ## 証明の方針：算術的な節約
 
