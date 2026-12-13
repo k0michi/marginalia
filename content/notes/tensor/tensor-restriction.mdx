@@ -96,13 +96,22 @@ $$
 
 <Example title="行を足す、行を取り出す、層を足す">
 
-$S=\{a,b\}$ なら、[=テンソル=] $T$ は行列で、成分の式は
+$S=\{a,b\}$ なら、[=テンソル=] $T$ は行列で、成分の式は次のように行列の積になる。
 
 $$
-(LT)(u,v)=\sum_{i,j}(L_a)_{ui}\,T(i,j)\,(L_b)_{vj}=\bigl(L_aTL_b^{\top}\bigr)_{uv}
+\begin{aligned}
+&(LT)(u,v)\\
+&=\sum_{i,j}(L_a)_{ui}\,(L_b)_{vj}\,T(i,j)\\
+&=\sum_{j}\Bigl(\sum_{i}(L_a)_{ui}\,T(i,j)\Bigr)(L_b)_{vj}\\
+&=\sum_{j}(L_aT)_{uj}\,(L_b)_{vj}\\
+&=\sum_{j}(L_aT)_{uj}\,(L_b^{\top})_{jv}\\
+&=\bigl(L_aTL_b^{\top}\bigr)_{uv}.
+\end{aligned}
 $$
 
-となる。つまり[=制限|テンソルの制限=]は、行に $L_a$ を左から、列に $L_b$ を右から掛けることである。$T=\begin{pmatrix}2&3\\5&7\end{pmatrix}$、$L_b$ を恒等写像として：
+$1$ つ目の等号は定義の式で、$S=\{a,b\}$ なので積は $(L_a)_{ui}(L_b)_{vj}$ の $2$ つ。$2$ つ目の等号は $i$ についての和を先にとるようにまとめ直したもの。$3$ つ目の等号は、内側の和が行列の積 $L_aT$ の $(u,j)$ 成分であること。$4$ つ目の等号は転置の定義 $(L_b^{\top})_{jv}=(L_b)_{vj}$ で、和をとる $j$ を右の行列の行の添字に移している。$5$ つ目の等号は再び行列の積の定義 $(AB)_{uv}=\sum_jA_{uj}B_{jv}$ である。
+
+つまり[=制限|テンソルの制限=]は、行に $L_a$ を左から、列に $L_b$ を右から掛けることである。$T=\begin{pmatrix}2&3\\5&7\end{pmatrix}$、$L_b$ を恒等写像として：
 
 1. $L_a=\begin{pmatrix}1&1\end{pmatrix}:k^2\to k$ なら $L_aT=\begin{pmatrix}7&10\end{pmatrix}$。$2$ つの行を足して $1$ 行にしている。
 2. $L_a=\begin{pmatrix}1&0\end{pmatrix}:k^2\to k$ なら $L_aT=\begin{pmatrix}2&3\end{pmatrix}$。$1$ 行目だけを取り出している。
