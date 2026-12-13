@@ -35,8 +35,8 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
     onClick={(event) => event.target === dialog.current && onClose()}>
     <input
       className="palette-input"
-      placeholder="ノート・定義・定理を検索"
-      aria-label="ノート・定義・定理を検索"
+      placeholder="ノート・用語・定理を検索"
+      aria-label="ノート・用語・定理を検索"
       role="combobox"
       aria-expanded="true"
       aria-controls={listId}

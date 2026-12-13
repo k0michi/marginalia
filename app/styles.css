@@ -186,3 +186,7 @@ dfn:is(:target, .is-target) { background: var(--highlight); }
 .term-ref { color: inherit; text-decoration: underline dotted var(--link); text-decoration-thickness: 1.5px; text-underline-offset: .2em; }
 .term-ref:hover { color: var(--link); }
 .term-undefined { color: light-dark(#a3361e, #f19a80); text-decoration: underline dashed; text-underline-offset: .2em; cursor: help; }
+.glossary { margin: 0; }
+.glossary > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; padding: .4rem 0; border-bottom: 1px solid var(--rule); }
+.glossary dd { margin: 0; color: var(--muted); font-size: .9rem; }
+.count { color: var(--muted); font-size: .85rem; font-weight: 400; }

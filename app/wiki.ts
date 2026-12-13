@@ -11,6 +11,18 @@ export const bibliography = index.bibliography;
 const bySlug = new Map(notes.map((note) => [note.slug, note]));
 export const getNote = (slug: string) => bySlug.get(slug);
 
+/** Every defined term with the note that defines it, in reading order. */
+export const terms = notes
+  .flatMap((note) => note.terms.map((term) => ({ ...term, note })))
+  .sort((a, b) => a.text.localeCompare(b.text, "ja"));
+
+/** Terms not defined yet, with the notes waiting for them. */
+export const wantedTerms = [...Map.groupBy(
+  notes.flatMap((note) => note.wanted.map((term) => ({ term, note }))),
+  ({ term }) => term,
+)].map(([term, entries]) => ({ term, notes: entries.map(({ note }) => note) }))
+  .sort((a, b) => a.term.localeCompare(b.term, "ja"));
+
 /** Notes directly under this one, or the top-level notes without a slug. */
 export const childrenOf = (slug?: string) => notes.filter((note) => note.parent === slug);
 

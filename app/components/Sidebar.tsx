@@ -30,6 +30,7 @@ export function Sidebar() {
   return <nav className="sidebar-nav" aria-label="ノート">
     <ul className="sidebar-links">
       <li><NavLink to="/" end>索引</NavLink></li>
+      <li><NavLink to="/terms">用語</NavLink></li>
       <li><NavLink to="/graph">依存グラフ</NavLink></li>
     </ul>
     <input
