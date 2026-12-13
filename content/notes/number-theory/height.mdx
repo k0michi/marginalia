@@ -1,0 +1,95 @@
+---
+title: 高さ
+aliases: [射影高さ, 対数高さ]
+tags: [数論]
+requires: [gcd, p 進絶対値と積公式]
+---
+
+有理点の「算術的な複雑さ」を測る量。$1000/999$ は $1$ に近いが、分母と分子が大きいので高さは大きい。[[ABC 予想]]の $\log c$ は、点 $(a:b)$ の高さとほぼ同じものである。
+
+## 射影空間の有理点
+
+<Definition id="rational-projective-space" title="有理数体上の射影空間">
+
+$n\ge1$ とする。$\mathbb Q^{n+1}\setminus\{0\}$ の元 $x,y$ を、$y=\lambda x$ となる $\lambda\in\mathbb Q^\times$ があるとき同一視した集合を <dfn lt="射影空間">$\mathbb Q$ 上の射影空間</dfn> $\mathbb P^n(\mathbb Q)$ といい、$x=(x_0,\dots,x_n)$ の類を $(x_0:\dots:x_n)$ と書く。
+
+</Definition>
+
+<Lemma id="primitive-representative" title="既約な代表">
+
+[=射影空間=] $\mathbb P^n(\mathbb Q)$ の各点は、[=最大公約数=]が $1$ の整数 $x_0,\dots,x_n$ によって $(x_0:\dots:x_n)$ と表せる。このような表し方は符号を除いて一意である。
+
+</Lemma>
+
+<Proof>
+
+存在：有理数の座標に分母の積を掛けて整数にし、全座標の最大公約数で割る。
+
+一意性：$x,y$ がどちらもそのような表し方で $y=\lambda x$ とする。$\lambda=r/s$（$r,s$ は[=互いに素な=]整数、$s>0$）とおくと $sy_i=rx_i$。[[gcd#bezout]] より $rm+sk=1$ となる整数 $m,k$ があり、$x_i=rmx_i+skx_i=s(my_i+kx_i)$ なので、$s$ は全ての $x_i$ を[=割る=]。$x_i$ の最大公約数は $1$ なので $s=1$。同様に $r$ は全ての $y_i$ を割るので $r=\pm1$。よって $y=\pm x$。
+
+</Proof>
+
+## 高さ
+
+<Definition id="projective-height" title="高さ">
+
+$P\in\mathbb P^n(\mathbb Q)$ を[[#primitive-representative|既約な代表]] $(x_0:\dots:x_n)$ で表すとき、$P$ の<dfn lt="対数高さ">高さ</dfn>を
+
+$$
+h(P)=\log\max_i|x_i|
+$$
+
+で定める。有理数 $x=a/b$（$a,b$ は[=互いに素=]、$b>0$）には $h(x)=h((a:b))=\log\max(|a|,b)$ と定める。
+
+</Definition>
+
+<Example title="高さの例">
+
+[=高さ=]の例：$h(2)=h(1/2)=\log2$。$h(1000/999)=\log1000$ で、$1$ に近くても高さは大きい。$(a:b)$ を[=互いに素な=]正整数 $a\le b$、$c=a+b$ から作ると $h((a:b))=\log b$ で、$c/2\le b<c$ より $\log c-\log2\le h((a:b))<\log c$。
+
+</Example>
+
+<Proposition id="height-product-formula" title="素点ごとの和で表す">
+
+$P=(x_0:\dots:x_n)$ のどんな代表（座標は有理数で、全部は $0$ でない）についても
+
+$$
+h(P)=\log\max_i|x_i|_\infty+\sum_p\log\max_i|x_i|_p.
+$$
+
+右辺の和で $0$ でない項は有限個である。
+
+</Proposition>
+
+<Proof>
+
+1. **代表によらない。** 座標を $\lambda\in\mathbb Q^\times$ 倍すると、[[p-adic-absolute-value#p-adic-absolute-value-properties]] の 1 より、各項は $\log|\lambda|_v$（$v=\infty$ または素数）だけずれる。ずれの合計は [[p-adic-absolute-value#product-formula]] より $0$。
+2. **既約な代表で計算する。** $x_i$ が整数で[=最大公約数=]が $1$ のとき、各素数 $p$ について $|x_i|_p\le1$ で、$p$ で割り切れない $x_i$ があるのでその $|x_i|_p=1$。よって $\max_i|x_i|_p=1$ で、$p$ の項は全て $0$。残るのは $\log\max_i|x_i|_\infty=h(P)$。
+
+1 より他の代表でも同じ値になる。有限性：$0$ でない座標 $x_j$ を1つ選ぶ。どの座標の分母も割らず、$x_j$ の分子も割らない素数 $p$ では、全ての $|x_i|_p\le1$ かつ $|x_j|_p=1$ なので $p$ の項は $0$。そうでない素数は有限個しかない。
+
+</Proof>
+
+<Remark>
+
+この表し方では、高さは「各素点での大きさ」の合計である。既約な代表では $p$ の項が消えて普通の大きさだけが残り、分母を払っていない代表では、普通の大きさが大きい分を $p$ の項が打ち消す。[=?数体=] $K$ 上の点では和を $K$ の全ての[=?素点=]にわたってとり、$[K:\mathbb Q]$ で割る。こうすると $K$ をどう選んでも値が変わらない。論文 [[openai-2026]] の $h$（absolute logarithmic height）はこれで、無限素点でも最大値ノルムを使う [@openai2026abc, §1.1]。
+
+</Remark>
+
+<Proposition id="rational-northcott" title="高さの有界な点は有限個">
+
+実数 $B$ について、$h(P)\le B$ となる $P\in\mathbb P^n(\mathbb Q)$ は有限個しかない。
+
+</Proposition>
+
+<Proof>
+
+[[#primitive-representative|既約な代表]]をとると、$h(P)\le B$ は全ての $|x_i|\le e^B$ を意味する。そのような整数の組は有限個しかない。
+
+</Proof>
+
+<Remark>
+
+高さは「有限個しかない」ことを示す道具になる。点の集合の高さが有界だと示せれば、[[#rational-northcott]] によりその集合は有限である。[[ABC 予想]]が $c$ を抑えるのも、点 $(a:b)$ の高さを抑えていることにあたる。
+
+</Remark>

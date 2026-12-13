@@ -38,6 +38,11 @@ ids:
   - "p-adic-valuation"
   - "p-adic-valuation-multiplicative"
   - "product-formula"
+  - "height-product-formula"
+  - "primitive-representative"
+  - "projective-height"
+  - "rational-northcott"
+  - "rational-projective-space"
 
 renamed: {}
 
