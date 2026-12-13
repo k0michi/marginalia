@@ -74,3 +74,13 @@ ul, ol { padding-inline-start: 1.4rem; }
 .references li:target { background: var(--soft); }
 .related { margin-top: 3rem; border-top: 1px solid var(--rule); }
 .note-links { padding-inline-start: 1.2rem; }
+
+/* Index */
+.search { width: 100%; padding: .45rem .6rem; font: inherit; border: 1px solid var(--rule); border-radius: 2px; }
+.tag-filter { display: flex; flex-wrap: wrap; gap: .4rem; }
+.tag-filter button { padding: .05rem .5rem; font: inherit; font-size: .85rem; color: var(--link); background: none; border: 1px solid var(--rule); border-radius: 2px; cursor: pointer; }
+.tag-filter button[aria-pressed="true"] { color: #fff; background: var(--link); border-color: var(--link); }
+.count { color: var(--muted); font-size: .85rem; }
+.index { padding: 0; list-style: none; }
+.index li { display: flex; flex-wrap: wrap; gap: 0 .75rem; padding-block: .3rem; border-bottom: 1px solid var(--rule); }
+.aliases { color: var(--muted); font-size: .85rem; }
