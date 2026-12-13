@@ -86,11 +86,31 @@ $$
 
 <Definition id="tensor-restriction" title="制限">
 
-各点 $x$ で線形写像 $L_x:V_x\to U_x$ を選び、$T$ に $\bigotimes_xL_x$ を掛けて $U=\bigotimes_xU_x$ 上のテンソルを作る操作を<dfn lt="制限">テンソルの制限</dfn>という。成分で書けば
+各点 $x\in S$ に、[=基底=] $e^{x}_1,\dots,e^{x}_{n_x}$ をもつ $V_x$ と、基底 $f^{x}_1,\dots,f^{x}_{m_x}$ をもつ $U_x$ と、線形写像 $L_x:V_x\to U_x$ を与える。$L_x$ の行列の成分 $(L_x)_{u i}\in k$ を
 
 $$
-(LT)(u_x:x\in S)=\sum_{(i_x)}\Bigl(\prod_{x\in S}(L_x)_{u_x i_x}\Bigr)T(i_x:x\in S).
+L_xe^{x}_i=\sum_{u=1}^{m_x}(L_x)_{u i}\,f^{x}_u
 $$
+
+（$1\le i\le n_x$）で定める。添字の組の集合を
+
+$$
+\begin{aligned}
+I&=\bigl\{(i_x)_{x\in S}:1\le i_x\le n_x\bigr\},\\
+J&=\bigl\{(u_x)_{x\in S}:1\le u_x\le m_x\bigr\}
+\end{aligned}
+$$
+
+とする。$S$ 上の[=テンソル=] $T\in\bigotimes_{x\in S}V_x$（写像 $T:I\to k$）に対し、写像 $LT:J\to k$ を、$u=(u_x)_{x\in S}\in J$ について
+
+$$
+\begin{aligned}
+&(LT)(u)\\
+&=\sum_{i=(i_x)_{x\in S}\in I}\Bigl(\prod_{x\in S}(L_x)_{u_x i_x}\Bigr)\,T(i)
+\end{aligned}
+$$
+
+で定める。$LT\in\bigotimes_{x\in S}U_x$ を、$T$ の $(L_x)_{x\in S}$ による<dfn lt="制限">テンソルの制限</dfn>という。
 
 </Definition>
 
