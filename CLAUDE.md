@@ -100,6 +100,7 @@ $\gcd(a,b)=ax+by$ となる整数 $x,y$ が存在する。
 
 - Kinds: `Definition`, `Theorem`, `Proposition`, `Lemma`, `Corollary`, `Conjecture`, `Example`, `Remark` (numbered in order within a note) and `Proof` (unnumbered).
 - Put each definition in a `Definition` and each statement in a theorem-like block; keep motivation and discussion in plain text or a `Remark`. The build fails on wording that defines something elsewhere (`と書く`, `と呼ぶ`, `と定める`, `と定義する`), except in a `Proof` or `Example` that sets notation for itself. Use `とおく` for a local variable.
+- Write a `Definition` formally: state only the objects and conditions, with no asides on intuition or on how to read the notation. Put those in an `Example` or `Remark` right after it.
 - Put the opening and closing tags on lines of their own, with a blank line on each side of the content, as above.
 - Every `Definition`, `Theorem`, `Proposition`, `Lemma`, `Corollary` and `Conjecture` needs an `id`; give one to any other block that is linked to. An `Example` or `Remark` without one gets an id such as `example-4` for internal use only: linking to it is an error, because it changes with the numbering. See "Block ids" below.
 - `title` is a short name for the result. It is plain text, not TeX.
