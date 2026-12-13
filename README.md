@@ -19,6 +19,7 @@ npm run build      # static site in build/client
 npm run preview    # serve build/client on http://127.0.0.1:4173
 npm test           # unit tests
 npm run typecheck  # route types and TypeScript
+npm run ids        # record new block ids in content/ids.yaml
 ```
 
 The build fails on any broken link, anchor, citation, prerequisite, frontmatter field or TeX error.

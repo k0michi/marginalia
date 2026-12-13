@@ -100,9 +100,18 @@ $\gcd(a,b)=ax+by$ となる整数 $x,y$ が存在する。
 - Kinds: `Definition`, `Theorem`, `Proposition`, `Lemma`, `Corollary`, `Conjecture`, `Example`, `Remark` (numbered in order within a note) and `Proof` (unnumbered).
 - Put each definition in a `Definition` and each statement in a theorem-like block; keep motivation and discussion in plain text or a `Remark`.
 - Put the opening and closing tags on lines of their own, with a blank line on each side of the content, as above.
-- Give an `id` (lowercase kebab-case English) to every block that is linked to. A block without one gets an id such as `example-4` for internal use only: linking to it is an error, because it changes with the numbering.
+- Every `Definition`, `Theorem`, `Proposition`, `Lemma`, `Corollary` and `Conjecture` needs an `id`; give one to any other block that is linked to. An `Example` or `Remark` without one gets an id such as `example-4` for internal use only: linking to it is an error, because it changes with the numbering. See "Block ids" below.
 - `title` is a short name for the result. It is plain text, not TeX.
 - A `Proof` proves the theorem, proposition, lemma or corollary right before it. Otherwise name the block it proves with `<Proof of="id">`, which must come after that block.
+
+### Block ids
+
+Block ids are permanent. Self-assessment kept in the browser is stored under the id alone, so an id that changes or disappears loses it.
+
+- An id is unique in the whole wiki, not just in its note. Make it say what the block is without its note around it: `mason-stothers`, `abc-quality`, `wronskian-nonzero`, not `main-theorem`, `quality` or `lemma-2`. Use lowercase kebab-case English.
+- `content/ids.yaml` lists every id ever issued. After adding blocks, run `npm run ids` to append their ids, and commit the file with the notes. The build fails on an id that is not listed.
+- Do not rename or remove an id casually. When one has to go, keep its entry under `ids` and record it under `renamed` (`old-id: new-id`) or `retired`; the site moves stored progress along `renamed`. A renamed or retired id is never used again. The build fails on an id that left the notes without such a record.
+- Never delete or change an entry of `content/ids.yaml`. CI compares it with the previous commit and fails if anything was dropped (`npm run check:ids -- <commit>` runs the same check).
 
 ### Terms
 
