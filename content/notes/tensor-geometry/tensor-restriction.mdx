@@ -1,0 +1,90 @@
+---
+title: テンソルと制限
+aliases: [テンソルの制限, 切断ランク]
+tags: [テンソル, 線形代数]
+---
+
+[[数論的テンソル幾何]]の土台になる線形代数。テンソルを「添字がたくさんある配列」とみなし、添字の置き場所（点）ごとに線形写像を掛ける操作を考える。行列のランクは、この操作で増えない量の一番簡単な例である。
+
+以下 $k$ は体、$S$ は空でない有限集合（点の集合）とする。
+
+## テンソル
+
+<Definition id="tensor-on-points" title="点の上のテンソル">
+
+各点 $x\in S$ に基底つきの有限次元 $k$ ベクトル空間 $V_x$ を与えたとき、$\bigotimes_{x\in S}V_x$ の元を $S$ 上の<dfn lt="テンソル">点の上のテンソル</dfn>という。基底で成分表示すると、$T$ は添字の組 $(i_x)_{x\in S}$ を受け取る配列 $T(i_x:x\in S)$ である。全ての $V_x$ が $1$ 次元のとき、$T$ はただの数（スカラー）である。
+
+</Definition>
+
+<Remark>
+
+プレプリントでは、1つの点に複数の添字（leg）を置くことを許し、ある点の添字はまとめて1つの空間とみなしてよい [@openai2026adelic, §A1]。上の定義はまとめた後の形で、各点の空間を1つにしている。
+
+</Remark>
+
+<Definition id="tensor-product-and-direct-sum" title="テンソル積と直和">
+
+$S$ 上の[=テンソル=] $T\in\bigotimes_xV_x$ と $T'\in\bigotimes_xV'_x$ について：
+
+- <dfn>テンソル積</dfn> $T\otimes T'$ は、各点に $V_x\otimes V'_x$ を置き、成分を $T(i)T'(i')$ とするテンソル。
+- <dfn>直和</dfn> $T\oplus T'$ は、各点に $V_x\oplus V'_x$ を置き、全ての点で $V_x$ 側の添字を選んだときは $T$ の成分、全ての点で $V'_x$ 側を選んだときは $T'$ の成分、点によって選ぶ側が混ざるときは $0$ とするテンソル。
+
+</Definition>
+
+<Definition id="tensor-restriction" title="制限">
+
+各点 $x$ で線形写像 $L_x:V_x\to U_x$ を選び、$T$ に $\bigotimes_xL_x$ を掛けて $U=\bigotimes_xU_x$ 上のテンソルを作る操作を<dfn lt="制限">テンソルの制限</dfn>という。成分で書けば
+
+$$
+(LT)(u_x:x\in S)=\sum_{(i_x)}\Bigl(\prod_{x\in S}(L_x)_{u_x i_x}\Bigr)T(i_x:x\in S).
+$$
+
+</Definition>
+
+<Example id="shared-label-tensor" title="共有ラベル（GHZ テンソル）">
+
+空でない $I\subseteq S$ と正の整数 $q$ について、$I$ の各点に $k^q$、他の点に $k$ を置き
+
+$$
+D_I(q)=\sum_{j=1}^q\bigotimes_{x\in I}e_j
+$$
+
+とおく。$I$ の全ての点で同じ添字 $j$ をとるときだけ成分が $1$ になる。$|I|=2$ ならこれは $q$ 次の単位行列で、プレプリントはこれを wire と呼んでいる。一般の $D_I(q)$ は GHZ テンソルとも呼ばれる [@openai2026adelic, §A1]。特に $I=S$ のとき、$D_S(q)$ はスカラー $1$ を $q$ 個[=直和=]したものに等しい。
+
+</Example>
+
+## 切断ランク
+
+<Definition id="cut-rank" title="切断ランク">
+
+$S=A\sqcup B$（$A,B$ はどちらも空でない）を $S$ の切断という。$S$ 上の[=テンソル=] $T$ を、行の添字を $(i_x)_{x\in A}$、列の添字を $(i_x)_{x\in B}$ とする行列 $M^{A|B}_T$ とみなし、その階数を $T$ の<dfn>切断ランク</dfn> $\operatorname{rk}_{A|B}(T)$ という。
+
+</Definition>
+
+<Proposition id="cut-rank-properties" title="切断ランクの性質">
+
+切断 $A|B$ を固定する。$S$ 上の[=テンソル=]について
+
+1. [=制限=]で増えない：$\operatorname{rk}_{A|B}(LT)\le\operatorname{rk}_{A|B}(T)$。
+2. [=テンソル積=]で掛け算になる：$\operatorname{rk}_{A|B}(T\otimes T')=\operatorname{rk}_{A|B}(T)\operatorname{rk}_{A|B}(T')$。
+3. [=直和=]で足し算になる：$\operatorname{rk}_{A|B}(T\oplus T')=\operatorname{rk}_{A|B}(T)+\operatorname{rk}_{A|B}(T')$。
+4. スカラー $1$ の[=切断ランク=]は $1$、零テンソルは $0$。
+
+</Proposition>
+
+<Proof>
+
+$L_A=\bigotimes_{x\in A}L_x$、$L_B=\bigotimes_{x\in B}L_x$（クロネッカー積）とおく。
+
+1. 成分の式から $M^{A|B}_{LT}=L_AM^{A|B}_TL_B^{\mathsf T}$。行列の積の階数は各因子の階数以下なので主張が従う。
+2. 行と列の並べ方を揃えると $M^{A|B}_{T\otimes T'}=M^{A|B}_T\otimes M^{A|B}_{T'}$（クロネッカー積）。階数 $r$ の行列は可逆行列 $P,Q$ と $D=\begin{pmatrix}I_r&0\\0&0\end{pmatrix}$ で $PDQ$ と表せる。$X=PDQ$、$X'=P'D'Q'$ なら $X\otimes X'=(P\otimes P')(D\otimes D')(Q\otimes Q')$ で、可逆行列のクロネッカー積は可逆、$D\otimes D'$ の階数は $rr'$。
+3. $M^{A|B}_{T\oplus T'}$ の行は「$A$ の各点でどちらの側を選ぶか」と添字の組で、列も同様。[=直和=]の定義から、$A$ と $B$ を合わせた全ての点で同じ側を選んだときにしか $0$ でない成分はない。$A,B$ はどちらも空でないので、$A$ の中で側が混ざる行と $B$ の中で側が混ざる列は全て $0$ で、残りは $\begin{pmatrix}M_T&0\\0&M_{T'}\end{pmatrix}$ の形になる。ブロック対角行列の階数は各ブロックの階数の和。
+4. スカラー $1$ は $1\times1$ 行列 $(1)$、零テンソルは零行列。
+
+</Proof>
+
+<Example title="wire の切断ランク">
+
+$S$ 上の wire $D_{\{a,b\}}(q)$ を考える。切断が $a$ と $b$ を分けるなら、行列は $q$ 次の単位行列で[=切断ランク=]は $q$。分けないなら、$q$ 次元の添字が両方とも片側にあり、行列は $0$ でないベクトル1本なので切断ランクは $1$。
+
+</Example>

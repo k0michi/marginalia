@@ -15,3 +15,24 @@ openai2026abc:
   year: 2026
   venue: OpenAI Math Release preprint, December 11, 2026 edition
   url: https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/paper.pdf
+
+openai2026euclidean:
+  author: OpenAI
+  title: Euclidean geometry in the asymptotic spectrum of tensors
+  year: 2026
+  venue: OpenAI Math Release preprint, November 24, 2026 edition
+  url: https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf
+
+openai2026tensorgeometry:
+  author: OpenAI
+  title: Arithmetic tensor geometry
+  year: 2026
+  venue: OpenAI Math Release preprint, December 11, 2026 edition
+  url: https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf
+
+openai2026adelic:
+  author: OpenAI
+  title: Adelic comparison for tensors and Hodge filtrations
+  year: 2026
+  venue: OpenAI Math Release preprint, December 11, 2026 edition
+  url: https://github.com/openai/math/blob/main/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf

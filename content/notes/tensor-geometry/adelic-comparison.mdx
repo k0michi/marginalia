@@ -1,0 +1,102 @@
+---
+title: アデール的比較定理
+aliases: [adelic comparison theorem, テンソルの積公式]
+tags: [テンソル, 数論]
+requires: [配置テンソルと幾何的汎関数, 素点]
+---
+
+[=数体=] $K$ 上の[=配置テンソル=]について、全ての[=素点=]で同時に測った「局所的な値」と、素点によらない[=幾何的テンソル汎関数=]の値を比べる不等式。テンソルがただの数なら[[p-adic-absolute-value#product-formula|積公式]]そのものになるので、積公式のテンソル版と思える。[[openai-2026]] は §9 でこの定理を使う [@openai2026abc, §9.1]。
+
+## 設定
+
+$K$ を、全ての[=埋め込み=]が虚埋め込みであるような[=数体=]とする（$i$ を付け加えればいつでもそうできる）。各素点 $v$ の絶対値 $|\cdot|_v$ は、その下にある $\mathbb Q$ の素点の絶対値を延長するように選び、重み $n_v$ を局所次数を $[K:\mathbb Q]$ で割ったものとする。この正規化では、$0$ でない $c\in K$ について $\sum_vn_v\log|c|_v=0$ が積公式である（[[素点]]のノートの注意、ここでは証明しない）。
+
+テンソル $T$ の成分の大きさを、有限素点では成分の最大値、無限素点では成分のユークリッドノルムで測り、$F_v(T)$ とおく [@openai2026adelic, §A1]。
+
+## 主張
+
+<Theorem id="adelic-comparison-theorem" title="アデール的比較定理（プレプリントの主張）">
+
+プレプリントは次を主張する [@openai2026adelic, Theorem A.1]。$K$ 上の[=幾何的テンソル汎関数=] $H$ があり、各 $\lambda>0$ と各素点 $v$ について、「$v$ での汎関数」$P_v$ の確率分布があって、次が成り立つ。
+
+1. 各 $P_v$ は[=テンソル積=]で足し算になり、スカラー $c$ には $P_v(c)=\lambda\log|c|_v$ を与え、1点での作用素ノルム $1$ 以下の線形写像で増えない。[=直和=]の規則は、[=有限素点=]で $\operatorname{soft}_{W(S)}$、[=無限素点=]で $\operatorname{soft}_{W(S)+\lambda/2}$。
+2. $0$ でない全ての $T$ について
+
+$$
+P_v(T)\le H(T)+\lambda\log F_v(T),\qquad
+\sum_vn_v\bigl(\mathbb EP_v(T)-H(T)\bigr)\ge0.
+$$
+
+</Theorem>
+
+<Remark title="状態（未確認）">
+
+[[#adelic-comparison-theorem]] は査読前のプレプリントの主張で、ここでは確かめていない。上の書き方は、条件を一部省いて簡略化している。正確な形はプレプリントにある論文の定理 A.1 と、[[openai-2026]] の §9.1 にある [@openai2026adelic, Theorem A.1; @openai2026abc, §9.1]。
+
+</Remark>
+
+## スカラーでは積公式
+
+<Proposition id="geometric-functional-scalar-invariant" title="幾何的汎関数はスカラー倍で変わらない">
+
+[=幾何的テンソル汎関数=] $H$ と $0$ でない $c\in K$ について $H(cT)=H(T)$。特に $H(c)=0$。
+
+</Proposition>
+
+<Proof>
+
+$T$ を $cT$ にするのは、ある1点で $c$ 倍する線形写像を掛ける[=制限=]で、$c^{-1}$ 倍で元に戻る。公理より制限で値は増えないので $H(cT)\le H(T)\le H(cT)$。$c=c\cdot1$ と [[placed-tensor#geometric-functional-scalar]] より $H(c)=H(1)=0$。
+
+</Proof>
+
+<Proposition id="adelic-comparison-scalar-case" title="スカラーでは積公式に戻る">
+
+$T=c$ が $0$ でないスカラーのとき、[[#adelic-comparison-theorem]] の2つの不等式は、1つ目が等式、2つ目が積公式 $\sum_vn_v\log|c|_v=0$ になる。
+
+</Proposition>
+
+<Proof>
+
+[[#geometric-functional-scalar-invariant]] より $H(c)=0$。スカラーの成分は $c$ だけなので $F_v(c)=|c|_v$。$P_v(c)=\lambda\log|c|_v$ はどの $P_v$ でも同じなので $\mathbb EP_v(c)=\lambda\log|c|_v$。
+
+1. 1つ目は $\lambda\log|c|_v\le0+\lambda\log|c|_v$ で、等号。
+2. 2つ目は $\lambda\sum_vn_v\log|c|_v\ge0$。積公式より左辺は $0$ なので成り立つ。
+
+</Proof>
+
+## 高さによる評価
+
+<Corollary id="comparison-gap-height-bound" title="比較のずれは高さで抑えられる">
+
+[[#adelic-comparison-theorem]] を仮定する。$0$ でない $T$ について、$v$ での比較のずれ $g_v=H(T)+\lambda\log F_v(T)-P_v(T)\ge0$ は
+
+$$
+\sum_vn_v\,\mathbb Eg_v\le\lambda\sum_vn_v\log F_v(T)
+$$
+
+を満たす。
+
+</Corollary>
+
+<Proof>
+
+$g_v\ge0$ は1つ目の不等式。期待値をとって $n_v$ 倍して足すと（$T$ を省いて書く）
+
+$$
+\begin{aligned}
+\sum_vn_v\,\mathbb Eg_v&=\sum_vn_v\bigl(H-\mathbb EP_v\bigr)\\
+&\quad+\lambda\sum_vn_v\log F_v
+\end{aligned}
+$$
+
+2つ目の不等式より右辺の最初の和は $0$ 以下。
+
+</Proof>
+
+<Remark title="何がうれしいか">
+
+右辺の $\sum_vn_v\log F_v(T)$ は、$T$ の成分を並べたベクトルの[=高さ=]（無限素点ではユークリッドノルムを使う版）である [@openai2026abc, §9.1]。つまり局所的な値 $P_v$ は、全ての素点で同時に幾何的な値 $H$ を大きく下回ることはできず、下回れる量の合計は高さで抑えられる。[[p-adic-absolute-value#nonzero-integer-not-small]]（$0$ でない整数はどこでも小さくはなれない）のテンソル版である。
+
+[[openai-2026#abc-arithmetic-saving]] の議論では、1つの整数 $N$ の代わりに行列やテンソル（probe）を使う。各素点ではその素点で一番小さい probe を使って値を上から抑え、$p$ を法とする還元では下から抑えて矛盾を出す。その上下の評価を結ぶのがこの比較定理だ、と論文は述べている [@openai2026abc, §1.6]。この流れは論文の概略の要約で、ここでは確かめていない。
+
+</Remark>

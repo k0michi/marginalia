@@ -1,0 +1,142 @@
+---
+title: 配置テンソルと幾何的汎関数
+aliases: [配置テンソル, 幾何的テンソル汎関数]
+tags: [テンソル]
+requires: [スペクトル点]
+---
+
+テンソルの各点を平面上の実際の点とみなし、添字を共有させる費用を点の配置の幾何で測る。費用の規則を公理として置くと、wire の値が長さになることや、添字を動かす費用が距離で抑えられることが、公理だけから導ける。ここではそれを証明する。公理を満たす汎関数が実際に存在することは、プレプリントの主張である。
+
+以下 $k$ は体とする。
+
+## 配置と幅
+
+<Definition id="placed-tensor" title="配置テンソル">
+
+平面 $\mathbb R^2$ の空でない有限部分集合 $S$ を点の集合とする $S$ 上の[=テンソル=]を<dfn>配置テンソル</dfn>という。
+
+</Definition>
+
+<Definition id="plane-width" title="幅">
+
+平面の空でない有限集合 $S$ について、その凸包の周の長さの半分を $S$ の<dfn>幅</dfn> $W(S)$ という。ただし $S$ が線分上にあるときはその線分の長さ、1点なら $0$ とする。
+
+</Definition>
+
+<Example title="幅の例">
+
+2点 $a,b$ なら $W(\{a,b\})=|ab|$。1辺 $1$ の正三角形の頂点なら $W=3/2$。三角形の内部に点を加えても凸包は変わらないので、[=幅=]は変わらない。
+
+</Example>
+
+<Remark>
+
+$W(S)$ は平均幅（mean width）を線分の長さに合わせて正規化したもので、平面の標準ガウスベクトル $g$ を使って $W(S)=\sqrt{2\pi}\,\mathbb E\max_{x\in S}\langle g,x\rangle$ とも表せる [@openai2026adelic, §A1; @openai2026abc, §9.1]。この等式はここでは確かめていない。
+
+</Remark>
+
+## 幾何的汎関数
+
+<Definition id="geometric-tensor-functional" title="幾何的テンソル汎関数">
+
+[=配置テンソル=]に $\mathbb R\cup\{-\infty\}$ の値を与える関数 $H$ が次を満たすとき、$H$ を<dfn>幾何的テンソル汎関数</dfn>という。
+
+1. 零テンソルでだけ $-\infty$ をとる。
+2. [=制限=]で増えない。
+3. [=テンソル積=]で足し算：$H(T\otimes T')=H(T)+H(T')$。
+4. 点の集合 $S$ 上の有限個のテンソルの[=直和=]について $H\bigl(\bigoplus_jT_j\bigr)=\operatorname{soft}_{W(S)}\bigl(H(T_j)\bigr)$（[[spectral-point#soft-max]]）。
+5. 点を全て $t>0$ 倍に拡大すると値は $t$ 倍になる。
+
+</Definition>
+
+<Theorem id="geometric-tensor-functional-exists" title="幾何的汎関数の存在（プレプリントの主張）">
+
+プレプリントは次を主張する。任意の体 $k$ について、[=幾何的テンソル汎関数=]が存在する [@openai2026euclidean, Theorem 1.1]。全ての[=埋め込み=]が虚埋め込みであるような[=数体=]の上でも同様で、[[adelic-comparison]] ではそれを使う [@openai2026adelic, Theorem A.1]。
+
+</Theorem>
+
+<Remark title="状態（未確認）">
+
+[[#geometric-tensor-functional-exists]] は査読前のプレプリントの主張で、ここでは確かめていない。以下の命題は、[[#geometric-tensor-functional]] の公理だけから導いたもので、存在は仮定していない。Strassen の[=スペクトル点=]で言えば、$H=W(S)\log F$ の形で、しかも $F$ が点の配置と両立するものを求めていることになる [@openai2026euclidean, Theorem 1.1]。
+
+</Remark>
+
+## 公理から導けること
+
+以下 $H$ は[=幾何的テンソル汎関数=]とする。
+
+<Proposition id="geometric-functional-scalar" title="スカラーの値">
+
+$H(1)=0$。
+
+</Proposition>
+
+<Proof>
+
+$1=1\otimes1$ と公理 3 より $H(1)=2H(1)$。公理 1 より $H(1)$ は有限なので $H(1)=0$。
+
+</Proof>
+
+<Proposition id="shared-label-value" title="共有ラベルの値">
+
+点の集合 $S$ と正の整数 $q$ について $H(D_S(q))=W(S)\log q$。特に2点 $a,b$ を結ぶ wire は $H(D_{\{a,b\}}(q))=|ab|\log q$。
+
+</Proposition>
+
+<Proof>
+
+[[tensor-restriction#shared-label-tensor]] のとおり、$D_S(q)$ はスカラー $1$ を $q$ 個[=直和=]したもの。公理 4 と [[#geometric-functional-scalar]] より $H(D_S(q))=\operatorname{soft}_{W(S)}(0,\dots,0)$ で、[[spectral-point#soft-max-bounds]] の等しい場合より $W(S)\log q$。wire は $W(\{a,b\})=|ab|$ の場合。
+
+</Proof>
+
+<Proposition id="matrix-value" title="行列の値は距離 × log ランク">
+
+2点 $a,b$ に添字を置いた階数 $r\ge1$ の行列 $T$ について $H(T)=|ab|\log r$。
+
+</Proposition>
+
+<Proof>
+
+可逆行列 $P,Q$ で $T=PDQ$、$D=\begin{pmatrix}I_r&0\\0&0\end{pmatrix}$ と表す。$a$ で $P^{-1}$、$b$ で $Q^{-1}$ を掛ける[=制限=]は $T$ を $D$ に、$a,b$ でそれぞれ最初の $r$ 座標への射影を掛ける制限は $D$ を $I_r$ に送る。逆向きに、$I_r$ は埋め込みと $P,Q$ を掛ける制限で $T$ に戻る。公理 2 より $H(T)\ge H(I_r)\ge H(T)$ なので $H(T)=H(I_r)$。$I_r=D_{\{a,b\}}(r)$ なので [[#shared-label-value]] より $|ab|\log r$。
+
+</Proof>
+
+<Proposition id="sum-of-alternatives" title="和の値">
+
+点の集合 $S$ 上の、各点で同じ空間を持つ[=テンソル=] $T_1,\dots,T_m$ について
+
+$$
+H\Bigl(\sum_{j=1}^mT_j\Bigr)\le\max_jH(T_j)+W(S)\log m.
+$$
+
+</Proposition>
+
+<Proof>
+
+各点 $x$ で、直和の $j$ 番目のブロックの $i$ 番目の基底を $e_i$ に送る線形写像を掛ける。この[=制限=]は $\bigoplus_jT_j$ を $\sum_jT_j$ に送る。実際、[=直和=]の成分は全ての点で同じブロック $j$ を選んだときだけ $T_j$ の成分で、それ以外は $0$ なので、像の成分は $\sum_jT_j$ の成分になる。公理 2・4 と [[spectral-point#soft-max-bounds]] より $H(\sum_jT_j)\le\operatorname{soft}_{W(S)}(H(T_j))\le\max_jH(T_j)+W(S)\log m$。
+
+</Proof>
+
+<Proposition id="moving-a-leg" title="添字を動かす費用">
+
+[=配置テンソル=] $T$ の点 $a$ にある $q$ 次元の添字を、点 $b$ に移したテンソルを $T'$ とする。このとき $H(T')\le H(T)+|ab|\log q$。
+
+</Proposition>
+
+<Proof>
+
+$T\otimes D_{\{a,b\}}(q)$ を考えると、公理 3 と [[#shared-label-value]] より値は $H(T)+|ab|\log q$。点 $a$ には $T$ の動かしたい添字 $i$ と wire の端の添字 $j$ がある。$a$ で $e_i\otimes e_j\mapsto[i=j]$（等しければ $1$、違えば $0$）と縮約する線形写像を掛けると、wire の $b$ 側の添字が $i$ の値を持つことになり、結果は $T'$ に等しい。これは[=制限=]なので、公理 2 より値は増えない。
+
+</Proof>
+
+<Example title="三角形の上の1ビット">
+
+1辺 $1$ の正三角形の頂点 $x,y,w$ を考える。
+
+- 3点で1ビットを共有する $D_{\{x,y,w\}}(2)$ は、[[#shared-label-value]] より $\tfrac32\log2$。
+- 3辺に独立な wire を張った $D_{\{x,y\}}(2)\otimes D_{\{y,w\}}(2)\otimes D_{\{w,x\}}(2)$ は、公理 3 より $3\log2$。
+- 2点で共有する wire $D_{\{x,y\}}(2)$ は $\log2$。
+
+共有する点を1つ増やすと、費用は $\tfrac12\log2$ 増える。どの添字をどこで共有するかが値を決める [@openai2026tensorgeometry, §1.1]。
+
+</Example>

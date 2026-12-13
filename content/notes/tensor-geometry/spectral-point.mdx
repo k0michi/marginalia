@@ -1,0 +1,100 @@
+---
+title: スペクトル点
+aliases: [漸近スペクトル, spectral point]
+tags: [テンソル, 線形代数]
+requires: [テンソルと制限]
+---
+
+[=制限=]で増えず、[=テンソル積=]で掛け算、[=直和=]で足し算になる「テンソルの大きさ」。Strassen が行列乗算の計算量を調べるために導入した漸近スペクトルの元で、既存の理論である [@openai2026euclidean, §1]。[=切断ランク=]が一番簡単な例。[[数論的テンソル幾何]]の汎関数は、この性質を対数をとった形で受け継ぐ。
+
+以下、点の集合 $S$ は2点以上を含む有限集合とする。
+
+<Definition id="spectral-point" title="スペクトル点">
+
+$S$ 上の[=テンソル=]全体から $[0,\infty)$ への関数 $F$ が次を満たすとき、$F$ を <dfn>スペクトル点</dfn>という。
+
+1. [=制限=]で増えない：$F(LT)\le F(T)$。
+2. [=テンソル積=]で掛け算：$F(T\otimes T')=F(T)F(T')$。
+3. [=直和=]で足し算：$F(T\oplus T')=F(T)+F(T')$。
+4. $F(0)=0$、$F(1)=1$。
+
+</Definition>
+
+<Proposition id="cut-rank-is-spectral-point" title="切断ランクはスペクトル点">
+
+$S$ の切断 $A|B$ ごとに、[=切断ランク=] $\operatorname{rk}_{A|B}$ は[=スペクトル点=]である。
+
+</Proposition>
+
+<Proof>
+
+[[tensor-restriction#cut-rank-properties]] の 1〜4 がそのまま定義の 1〜4。
+
+</Proof>
+
+<Proposition id="geometric-mean-not-spectral-point" title="切断ランクの幾何平均はスペクトル点でない">
+
+正方形の4頂点 $S=\{a,b,c,d\}$（$a$ 左上、$b$ 右上、$c$ 左下、$d$ 右下）で、縦の切断 $\{a,c\}|\{b,d\}$ と横の切断 $\{a,b\}|\{c,d\}$ の[=切断ランク=]の幾何平均 $G(T)=\sqrt{\operatorname{rk}_{\mathrm{縦}}(T)\operatorname{rk}_{\mathrm{横}}(T)}$ は、[=直和=]で足し算にならない。
+
+</Proposition>
+
+<Proof>
+
+$U$ を $a$ と $b$ を結ぶ wire $D_{\{a,b\}}(2)$、$V$ を $a$ と $c$ を結ぶ wire $D_{\{a,c\}}(2)$ とする（[[tensor-restriction#shared-label-tensor]]）。wire の切断ランクは、切断が両端を分けるとき $2$、分けないとき $1$ なので
+
+- $U$：縦 $2$、横 $1$、$G(U)=\sqrt2$。
+- $V$：縦 $1$、横 $2$、$G(V)=\sqrt2$。
+
+[[tensor-restriction#cut-rank-properties]] の 3 より、$U\oplus V$ の切断ランクは縦 $2+1=3$、横 $1+2=3$ で、$G(U\oplus V)=3$。一方 $G(U)+G(V)=2\sqrt2\ne3$。
+
+</Proof>
+
+<Remark title="なぜスペクトル点が要るのか">
+
+wire は、両端を分ける切断でだけランク $2$ になる。だから多くの切断（直線で平面を二分するもの）にわたって $\log$ ランクを平均すると、両端が分けられる頻度、つまり距離が測れる。しかし [[#geometric-mean-not-spectral-point]] のとおり、平均はもうスペクトル点ではなく、直和の規則が壊れる。距離を測りつつスペクトル点の規則も全て守る量があるか、というのが [[placed-tensor]] の出発点である [@openai2026euclidean, §1.1]。
+
+</Remark>
+
+## 対数をとる
+
+<Definition id="soft-max" title="soft max">
+
+$w>0$ と有限個の実数（$-\infty$ も許す）$a_j$ について
+
+$$
+\operatorname{soft}_w(a_j:j\in J)=w\log\sum_{j\in J}e^{a_j/w},
+$$
+
+$\operatorname{soft}_0(a_j)=\max_ja_j$ とおく。これを <dfn lt="soft">soft max</dfn> という。
+
+</Definition>
+
+<Proposition id="soft-max-bounds" title="soft max の評価">
+
+$|J|=m$ のとき $\max_ja_j\le\operatorname{soft}_w(a_j)\le\max_ja_j+w\log m$。全ての $a_j$ が等しく $a$ なら $\operatorname{soft}_w(a_j)=a+w\log m$。
+
+</Proposition>
+
+<Proof>
+
+$M=\max_ja_j$ とおく。$e^{M/w}\le\sum_je^{a_j/w}\le me^{M/w}$ の $w\log$ をとる。等しいときは和が $me^{a/w}$ そのもの。$w=0$ なら全て $\max$ で明らか。
+
+</Proof>
+
+<Proposition id="price-direct-sum-rule" title="対数をとった直和の規則">
+
+[=スペクトル点=] $F$ と $w>0$ について $p(T)=w\log F(T)$（$\log0=-\infty$）とおくと、$p$ は[=制限=]で増えず、$p(T\otimes T')=p(T)+p(T')$、$p(T\oplus T')=\operatorname{soft}_w(p(T),p(T'))$、$p(1)=0$。
+
+</Proposition>
+
+<Proof>
+
+$\log$ は単調で積を和にするので、最初の2つと $p(1)=w\log1=0$ が従う。[=直和=]は $w\log\bigl(F(T)+F(T')\bigr)=w\log\bigl(e^{p(T)/w}+e^{p(T')/w}\bigr)$。
+
+</Proof>
+
+<Remark>
+
+プレプリントの price（値段）は、こうして対数をとったものである [@openai2026euclidean, §1]。[=soft max=] はここから出てくる。[[placed-tensor]] では $w$ が点の配置の幅になる。
+
+</Remark>
