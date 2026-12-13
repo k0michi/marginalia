@@ -29,7 +29,8 @@ It builds with `BASE_PATH=/<repository>/`; set `BASE_PATH` the same way to build
 
 ```
 content/
-  notes/<slug>.mdx    one note per file; the file name is the slug
+  notes/a/index.mdx   the note a; notes in the folder a are its children
+  notes/a/b.mdx       the note a/b
   bibliography.yaml   references cited from notes
   macros.yaml         KaTeX macros shared by every note
 ```
@@ -38,10 +39,13 @@ Frontmatter fields: `title` (required), `aliases`, `tags`, `requires` (prerequis
 
 | Syntax | Meaning |
 | --- | --- |
-| `[[note]]` | Link to a note by slug, title or alias |
+| `[[note]]` | Link to a note by path, title, alias, or the last part of its path when unique |
 | `[[note#id]]`, `[[#id]]` | Link to a block or heading |
 | `[[note\|text]]` | Link with custom text |
 | `[@key]`, `[@key, p. 3; @other]` | Citation |
+| `<dfn>term</dfn>`, `<dfn lt="other\|names">term</dfn>` | Define a term |
+| `[=term=]`, `[=term\|text=]` | Link to a defined term |
+| `[=?term=]` | A term with no definition yet, shown without a link |
 | `<Theorem id="name" title="…">` | Numbered block: `Definition`, `Theorem`, `Proposition`, `Lemma`, `Corollary`, `Conjecture`, `Example`, `Remark`; `Proof` is unnumbered |
 
 Interactive components live in `app/` and are imported into notes with `import { Demo } from "~/…"`.
