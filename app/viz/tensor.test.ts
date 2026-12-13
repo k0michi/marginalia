@@ -1,0 +1,30 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { formatValue, tensorEntries } from "./tensor.ts";
+
+test("values are read in lexicographic order of the indices", () => {
+  const entries = tensorEntries([2, 2, 2], [1, 0, 0, 0, 0, 0, 0, 1]);
+  assert.deepEqual(entries.map((entry) => entry.index.join("")), ["111", "112", "121", "122", "211", "212", "221", "222"]);
+  assert.deepEqual(entries.filter((entry) => entry.value !== 0).map((entry) => entry.index), [[1, 1, 1], [2, 2, 2]]);
+});
+
+test("the first axis runs down, the second right and the third away", () => {
+  const [first, ...rest] = tensorEntries([2, 3, 2], Array(12).fill(0));
+  assert.deepEqual(first.position, [-1, 0.5, 0.5]);
+  const last = rest.at(-1)!;
+  assert.deepEqual(last.index, [2, 3, 2]);
+  assert.deepEqual(last.position, [1, -0.5, -0.5]);
+});
+
+test("a wrong number of values is an error", () => {
+  assert.throws(() => tensorEntries([2, 2, 2], [1, 2, 3]), /needs 8 values, got 3/);
+  assert.throws(() => tensorEntries([0, 2, 2], []), /shape must be/);
+  assert.throws(() => tensorEntries([1, 1, 1], [Number.NaN]), /finite/);
+});
+
+test("values are shown as the notes write them", () => {
+  assert.equal(formatValue(3), "3");
+  assert.equal(formatValue(-2), "−2");
+  assert.equal(formatValue(0.5), "0.5");
+  assert.equal(formatValue(-1 / 3), "−0.333");
+});
