@@ -294,3 +294,19 @@ dfn:is(:target, .is-target) { background: var(--highlight); }
 .glossary > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; padding: .4rem 0; border-bottom: 1px solid var(--rule); }
 .glossary dd { margin: 0; color: var(--muted); font-size: .9rem; }
 .count { color: var(--muted); font-size: .85rem; font-weight: 400; }
+
+/* Figures drawn with three.js (app/viz). */
+.viz { margin: 1.25rem 0; }
+.viz-stage { position: relative; border: 1px solid var(--rule); background: var(--bg); cursor: grab; touch-action: none; overflow: hidden; }
+.viz-stage:active { cursor: grabbing; }
+.viz-canvas, .viz-labels { position: absolute; inset: 0; display: block; }
+.viz-label { font-family: var(--font-sans); font-size: .8rem; line-height: 1; color: var(--muted); pointer-events: none; user-select: none; }
+.viz-value { font-family: var(--font-serif); font-size: .95rem; color: var(--muted); }
+.viz-value-strong { color: var(--text); font-weight: 600; }
+.viz-axis { font-size: .75rem; }
+.viz-caption { margin-top: .35rem; font-family: var(--font-sans); font-size: .8rem; color: var(--muted); }
+.viz-fallback { border: 1px solid var(--rule); padding: .75rem; font-family: var(--font-sans); font-size: .85rem; color: var(--muted); }
+.viz-slices { display: flex; flex-wrap: wrap; gap: 1rem; }
+.viz-slices table { border-collapse: collapse; }
+.viz-slices caption { font-size: .75rem; }
+.viz-slices td { border: 1px solid var(--rule); padding: .2rem .6rem; text-align: center; color: var(--text); }
