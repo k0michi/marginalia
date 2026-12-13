@@ -147,3 +147,13 @@ Block ids are permanent. Self-assessment kept in the browser is stored under the
 ### Interactive components
 
 Components live in `app/` and are imported into a note with `import { Demo } from "~/…"`. Pages are prerendered, so a component must render without browser APIs on first render.
+
+3D figures go in `app/viz/`. `Scene3D` is the shared three.js canvas: it loads three.js on the client, renders only when the view changes, follows the theme and resizes with the page. Build each kind of figure on it, keep its pure logic in a tested `.ts` file, and make wrong props throw so the prerender fails. To draw a tensor with three indices:
+
+```mdx
+import { TensorCube } from "~/viz/TensorCube";
+
+<TensorCube shape={[2, 2, 2]} values={[1, 0, 0, 0, 0, 0, 0, 1]} axes={["a", "b", "c"]} />
+```
+
+`values` lists the entries in lexicographic order of the indices; the first axis runs down, the second right and the third away from the viewer.
