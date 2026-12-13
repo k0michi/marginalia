@@ -11,13 +11,13 @@ requires: [テンソルと制限]
 
 <Definition id="shared-label-tensor" title="共有ラベル">
 
-空でない $I\subseteq S$ と正の整数 $q$ について、$I$ の各点に $k^q$、他の点に $k$ を置いた $S$ 上の[=テンソル=]
+空でない $I\subseteq S$ と正の整数 $q$ について、$I$ の各点に $k^q$、他の点に $k$ を置く。成分 $D_I(q)(i_x:x\in S)$ が、$I$ の全ての点の添字 $i_x$ が等しいとき $1$、それ以外で $0$ である $S$ 上の[=テンソル=] $D_I(q)$ を、$I$ 上の<dfn lt="GHZ テンソル">共有ラベル</dfn>という。$I$ の外の点の空間は1次元なので、そこの添字はいつも $1$ である。[[tensor-product#iterated-tensor-product|多重テンソル積]]の基底 $\bigotimes_{x\in S}e^{x}_{i_x}$ で表すと
 
 $$
-D_I(q)=\sum_{j=1}^q\bigotimes_{x\in I}e_j
+D_I(q)=\sum_{j=1}^q\bigotimes_{x\in S}e^{x}_{j_x},\qquad j_x=\begin{cases}j&x\in I\\1&x\notin I\end{cases}
 $$
 
-を、$I$ 上の<dfn lt="GHZ テンソル">共有ラベル</dfn>という。ここで $\bigotimes_{x\in I}e_j$ は、$S$ の各点 $x$ にベクトル $v_x$ を置いた[=単純テンソル=] $\bigotimes_{x\in S}v_x$ で、$x\in I$ では $v_x=e_j\in k^q$、$x\notin I$ では $v_x=1\in k$ としたものの略記である。
+で、これを $\sum_{j=1}^q\bigotimes_{x\in I}e_j$ と略す。
 
 </Definition>
 
