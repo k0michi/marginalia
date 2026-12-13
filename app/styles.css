@@ -351,8 +351,9 @@ dfn:is(:target, .is-target) { background: var(--highlight); }
 
 /*
  * Paper background: a tile drawn once by a shader (app/lib/paperTexture.ts)
- * and set as --paper-texture, laid over the whole page, panels included,
- * so it scrolls with the text like a sheet. Its shade is multiplied into a
+ * and set as --paper-texture, laid over the page so it scrolls with the
+ * text like a sheet. It sits below the top bar and every floating panel
+ * (z-index 20 and up), which stay plain. Its shade is multiplied into a
  * light page and, inverted, screened onto a dark one.
  */
 :root { --paper-blend: multiply; --paper-filter: none; --paper-opacity: 1; }
@@ -365,7 +366,7 @@ dfn:is(:target, .is-target) { background: var(--highlight); }
   content: "";
   position: absolute;
   inset: 0;
-  z-index: 1000;
+  z-index: 15;
   pointer-events: none;
   background-image: var(--paper-texture, none);
   background-size: var(--paper-size, 384px);
