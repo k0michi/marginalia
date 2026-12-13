@@ -133,10 +133,10 @@ ul, ol { padding-inline-start: 1.4rem; }
 .block-conjecture { --block-bg: light-dark(#fdf1e3, #33240f); --block-label: light-dark(#9a4c08, #f2b06c); }
 .block-example { --block-bg: light-dark(#eaf6ef, #12291c); --block-label: light-dark(#1d7443, #7fd3a2); }
 .block-remark { --block-bg: var(--surface); --block-label: var(--muted); }
-.outline-definition { --block-label: light-dark(#1f55c2, #8fb2ff); }
-.outline-theorem, .outline-proposition, .outline-lemma, .outline-corollary { --block-label: light-dark(#5b3fc0, #b9a8ff); }
-.outline-conjecture { --block-label: light-dark(#9a4c08, #f2b06c); }
-.outline-example { --block-label: light-dark(#1d7443, #7fd3a2); }
+.outline-definition, .kind-definition { --block-label: light-dark(#1f55c2, #8fb2ff); }
+.outline-theorem, .outline-proposition, .outline-lemma, .outline-corollary, .kind-theorem, .kind-proposition, .kind-lemma, .kind-corollary { --block-label: light-dark(#5b3fc0, #b9a8ff); }
+.outline-conjecture, .kind-conjecture { --block-label: light-dark(#9a4c08, #f2b06c); }
+.outline-example, .kind-example { --block-label: light-dark(#1d7443, #7fd3a2); }
 
 .block { margin: 1.25rem 0; padding: .8rem 1.1rem; background: var(--block-bg); }
 .block > :last-child { margin-bottom: 0; }
@@ -144,6 +144,12 @@ ul, ol { padding-inline-start: 1.4rem; }
 .block-label { color: var(--block-label); font-weight: 700; }
 .block-title { color: var(--muted); }
 .block-title::before { content: "　"; }
+.block-uses { display: flex; flex-wrap: wrap; gap: .1rem 1.25rem; margin: .6rem 0 0; padding-top: .4rem; border-top: 1px solid color-mix(in srgb, var(--block-label) 25%, transparent); font-family: var(--font-sans); font-size: .8rem; line-height: 1.5; }
+.block-uses > div { display: flex; gap: .5rem; }
+.block-uses dt { color: var(--muted); }
+.block-uses dd { margin: 0; }
+.block-uses a { text-decoration: none; }
+.block-uses a:hover { text-decoration: underline; }
 .block .block { background: color-mix(in srgb, var(--bg) 55%, transparent); }
 .block-proof { margin-top: -.5rem; padding-block: .4rem .2rem; background: none; color: var(--text); }
 .block-proof .block-label { color: var(--muted); font-weight: 600; }
@@ -178,6 +184,11 @@ ul, ol { padding-inline-start: 1.4rem; }
 .graph-node:hover rect, .graph-node:focus-visible rect { stroke: var(--link); }
 .graph-node.is-current rect { fill: var(--link); stroke: var(--link); }
 .graph-node.is-current text { fill: var(--accent-text); }
+.graph-node .graph-stripe { fill: var(--block-label, var(--muted)); stroke: none; }
+.graph-tabs { display: flex; gap: 1.25rem; margin: .5rem 0 1rem; border-bottom: 1px solid var(--rule); font-family: var(--font-sans); font-size: .9rem; }
+.graph-tabs a { margin-bottom: -1px; padding: .3rem 0; color: var(--muted); text-decoration: none; border-bottom: 2px solid transparent; }
+.graph-tabs a:hover { color: var(--text); }
+.graph-tabs a[aria-current="page"] { color: var(--text); border-bottom-color: var(--link); }
 
 .icon-button { display: inline-grid; place-items: center; width: 2.25rem; height: 2.25rem; padding: 0; color: var(--muted); background: none; border: 1px solid transparent; cursor: pointer; }
 .icon-button:hover { color: var(--text); border-color: var(--rule); }

@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { data, Link, useLocation } from "react-router";
+import { CurrentNote } from "~/components/Block";
 import { mdxComponents } from "~/components/mdx";
 import { NoteRail } from "~/components/NoteRail";
 import { References, ReferenceText } from "~/components/References";
@@ -34,7 +35,7 @@ export default function NotePage({ params }: Route.ComponentProps) {
         {note.aliases.length > 0 && <p className="note-meta">別名：{note.aliases.join("、")}</p>}
         {note.paper && <p className="note-meta">論文：<ReferenceText reference={bibliography[note.paper]} /></p>}
       </header>
-      <div className="prose"><Content components={mdxComponents} /></div>
+      <div className="prose"><CurrentNote value={note.slug}><Content components={mdxComponents} /></CurrentNote></div>
       {note.citations.length > 0 && <References keys={note.citations} />}
     </article>
     <NoteRail

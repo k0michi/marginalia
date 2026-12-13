@@ -1,7 +1,7 @@
 import index from "virtual:wiki";
-import type { Note } from "../wiki/model.ts";
+import type { Block, BlockRef, Note } from "../wiki/model.ts";
 
-export { blockLabel, notePath, type Note, type Reference } from "../wiki/model.ts";
+export { blockLabel, linkText, notePath, type Block, type BlockRef, type Note, type Reference } from "../wiki/model.ts";
 
 export const byTitle = (a: Note, b: Note) => a.title.localeCompare(b.title, "ja");
 
@@ -54,3 +54,18 @@ export function prerequisites(slug: string): Note[] {
   visit(slug);
   return order;
 }
+
+/** Every numbered block with the note it is in. */
+export const allBlocks = notes.flatMap((note) =>
+  note.blocks.filter((block) => block.id && block.number !== undefined).map((block) => ({ note, block })));
+
+const blockKey = ({ slug, id }: BlockRef) => `${slug}#${id}`;
+const byKey = new Map(allBlocks.map((entry) => [blockKey({ slug: entry.note.slug, id: entry.block.id! }), entry]));
+export const getBlock = (ref: BlockRef): { note: Note; block: Block } | undefined => byKey.get(blockKey(ref));
+
+const users = Map.groupBy(
+  allBlocks.flatMap(({ note, block }) => (block.uses ?? []).map((used) => ({ used, user: { slug: note.slug, id: block.id! } }))),
+  ({ used }) => blockKey(used),
+);
+/** Blocks that use this one, in reading order of their notes. */
+export const usersOf = (ref: BlockRef): BlockRef[] => (users.get(blockKey(ref)) ?? []).map(({ user }) => user);

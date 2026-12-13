@@ -1,27 +1,33 @@
-import { Link } from "react-router";
+import { Link, NavLink } from "react-router";
 import { layeredLayout } from "~/lib/layout";
-import { notePath, type Note } from "~/wiki";
+import { allBlocks, blockLabel, notePath, type Note } from "~/wiki";
 
 const fontSize = 14;
 const nodeHeight = 30;
 const padding = 12;
+const stripe = 4;
 
 // Rough text width without measuring: full-width characters take 1em, others about 0.6em.
 const textWidth = (text: string) =>
   [...text].reduce((sum, char) => sum + (/[　-鿿＀-￯]/.test(char) ? 1 : 0.6), 0) * fontSize;
 
-/** Prerequisites point downwards to the notes that need them. */
-export function DependencyGraph({ notes, current }: { notes: Note[]; current?: string }) {
-  const slugs = new Set(notes.map(({ slug }) => slug));
-  const edges = notes.flatMap((note) =>
-    note.requires.filter((slug) => slugs.has(slug)).map((from) => ({ from, to: note.slug })));
+type GraphNode = { id: string; label: string; to: string; tooltip?: string; kind?: string };
+
+/** Each edge points downwards, from what is needed to what needs it. */
+function Graph({ nodes, edges, current, label }: {
+  nodes: GraphNode[];
+  edges: { from: string; to: string }[];
+  current?: string;
+  label: string;
+}) {
+  const extra = (node: GraphNode) => (node.kind ? stripe : 0);
   const layout = layeredLayout(
-    notes.map(({ slug, title }) => ({ id: slug, width: textWidth(title) + padding * 2 })),
+    nodes.map((node) => ({ id: node.id, width: textWidth(node.label) + padding * 2 + extra(node) })),
     edges,
     { nodeHeight, layerGap: 48, nodeGap: 16 },
   );
   const placed = new Map(layout.nodes.map((node) => [node.id, node]));
-  const titles = new Map(notes.map(({ slug, title }) => [slug, title]));
+  const byId = new Map(nodes.map((node) => [node.id, node]));
   const margin = 8;
 
   return <div className="graph">
@@ -29,7 +35,7 @@ export function DependencyGraph({ notes, current }: { notes: Note[]; current?: s
       viewBox={`${-margin} ${-margin} ${layout.width + margin * 2} ${layout.height + margin * 2}`}
       width={layout.width + margin * 2}
       role="img"
-      aria-label="ノートの依存関係"
+      aria-label={label}
     >
       <defs>
         <marker id="arrow" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" orient="auto">
@@ -45,11 +51,55 @@ export function DependencyGraph({ notes, current }: { notes: Note[]; current?: s
         return <path key={`${from}→${to}`} className="graph-edge" markerEnd="url(#arrow)"
           d={`M${start.x} ${y1}C${start.x} ${middle} ${end.x} ${middle} ${end.x} ${y2}`} />;
       })}
-      {layout.nodes.map(({ id, x, y, width }) => <Link key={id} to={notePath(id)}
-        className={`graph-node${id === current ? " is-current" : ""}`}>
-        <rect x={x - width / 2} y={y - nodeHeight / 2} width={width} height={nodeHeight} />
-        <text x={x} y={y} textAnchor="middle" dominantBaseline="central" fontSize={fontSize}>{titles.get(id)}</text>
-      </Link>)}
+      {layout.nodes.map(({ id, x, y, width }) => {
+        const node = byId.get(id)!;
+        const left = x - width / 2;
+        return <Link key={id} to={node.to}
+          className={`graph-node${node.kind ? ` kind-${node.kind}` : ""}${id === current ? " is-current" : ""}`}>
+          {node.tooltip && <title>{node.tooltip}</title>}
+          <rect x={left} y={y - nodeHeight / 2} width={width} height={nodeHeight} />
+          {node.kind && <rect className="graph-stripe" x={left} y={y - nodeHeight / 2} width={stripe} height={nodeHeight} />}
+          <text x={x + extra(node) / 2} y={y} textAnchor="middle" dominantBaseline="central" fontSize={fontSize}>{node.label}</text>
+        </Link>;
+      })}
     </svg>
   </div>;
+}
+
+/** Switches between the graph of notes and the graph of blocks. */
+export function GraphTabs() {
+  return <nav className="graph-tabs" aria-label="グラフの種類">
+    <NavLink to="/graph" end>ノート</NavLink>
+    <NavLink to="/graph/blocks">定理・定義</NavLink>
+  </nav>;
+}
+
+/** Prerequisites point downwards to the notes that need them. */
+export function DependencyGraph({ notes, current }: { notes: Note[]; current?: string }) {
+  const slugs = new Set(notes.map(({ slug }) => slug));
+  const edges = notes.flatMap((note) =>
+    note.requires.filter((slug) => slugs.has(slug)).map((from) => ({ from, to: note.slug })));
+  return <Graph
+    nodes={notes.map(({ slug, title }) => ({ id: slug, label: title, to: notePath(slug) }))}
+    edges={edges}
+    current={current}
+    label="ノートの依存関係"
+  />;
+}
+
+/** Blocks point downwards to the blocks that use them; blocks that use nothing and are not used are left out. */
+export function BlockGraph() {
+  const key = (slug: string, id: string) => `${slug}#${id}`;
+  const edges = allBlocks.flatMap(({ note, block }) =>
+    (block.uses ?? []).map((used) => ({ from: key(used.slug, used.id), to: key(note.slug, block.id!) })));
+  const linked = new Set(edges.flatMap(({ from, to }) => [from, to]));
+  const nodes = allBlocks.filter(({ note, block }) => linked.has(key(note.slug, block.id!))).map(({ note, block }) => ({
+    id: key(note.slug, block.id!),
+    label: block.title ?? `${blockLabel(block)}（${note.title}）`,
+    to: notePath(note.slug, block.id),
+    tooltip: `${blockLabel(block)}${block.title ? ` ${block.title}` : ""} — ${note.title}`,
+    kind: block.kind.toLowerCase(),
+  }));
+  if (nodes.length === 0) return <p className="note-meta">まだ他を使っている定理や定義がありません。</p>;
+  return <Graph nodes={nodes} edges={edges} label="定理と定義の依存関係" />;
 }
