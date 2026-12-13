@@ -98,6 +98,7 @@ ids:
   - "vector-space-direct-sum"
   - "iterated-linear-map-tensor-product"
   - "tensor-restriction-components"
+  - "wire"
 
 renamed: {}
 

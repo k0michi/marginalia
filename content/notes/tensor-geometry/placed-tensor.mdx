@@ -9,6 +9,18 @@ requires: [スペクトル点]
 
 以下 $k$ は体とする。
 
+<Definition id="wire" title="wire">
+
+相異なる2点 $a,b$ と正の整数 $q$ について、[[tensor-restriction#shared-label-tensor]] の $D_{\{a,b\}}(q)$ を、$a$ と $b$ を結ぶ <dfn>wire</dfn> という [@openai2026adelic, §A1]。
+
+</Definition>
+
+<Remark title="なぜスペクトル点が要るのか">
+
+2点を結ぶ [=wire=] は、両端を分ける切断でだけランク $2$ になる。だから多くの切断（直線で平面を二分するもの）にわたって $\log$ ランクを平均すると、両端が分けられる頻度、つまり距離が測れる。しかし [[spectral-point#geometric-mean-not-spectral-point]] のとおり、平均はもうスペクトル点ではなく、直和の規則が壊れる。距離を測りつつスペクトル点の規則も全て守る量があるか、というのがこのノートの出発点である [@openai2026euclidean, §1.1]。
+
+</Remark>
+
 ## 配置と幅
 
 <Definition id="placed-tensor" title="配置テンソル">
@@ -16,6 +28,12 @@ requires: [スペクトル点]
 平面 $\mathbb R^2$ の空でない有限部分集合 $S$ を点の集合とする $S$ 上の[=テンソル=]を<dfn>配置テンソル</dfn>という。
 
 </Definition>
+
+<Remark>
+
+プレプリントでは、1つの点に複数の添字（leg）を置くことを許し、ある点の添字はまとめて1つの空間とみなしてよい [@openai2026adelic, §A1]。[[tensor-restriction#tensor-on-points]] はまとめた後の形で、各点の空間を1つにしている。
+
+</Remark>
 
 <Definition id="plane-width" title="幅">
 
@@ -36,6 +54,12 @@ $W(S)$ は平均幅（mean width）を線分の長さに合わせて正規化し
 </Remark>
 
 ## 幾何的汎関数
+
+<Remark>
+
+プレプリントの price（値段）は、[[spectral-point#price-direct-sum-rule]] のように[=スペクトル点=]の対数をとったものである [@openai2026euclidean, §1]。[=soft max=] はここから出てくる。下の[[#geometric-tensor-functional]] では $w$ が点の配置の[=幅=]になる。
+
+</Remark>
 
 <Definition id="geometric-tensor-functional" title="幾何的テンソル汎関数">
 
