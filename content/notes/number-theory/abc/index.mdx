@@ -130,3 +130,29 @@ $\eta=\varepsilon/(1+\varepsilon)$ とおくと、$c>\rad(abc)^{1+\varepsilon}$ 
 
 </Remark>
 
+## 応用
+
+<Proposition id="abc-fermat" title="abc から Fermat 型方程式へ">
+
+[[#abc-conjecture]] を仮定する。このとき $x^n+y^n=z^n$、$n\ge4$ を満たし $\gcd(x,y)=1$ となる正整数 $x,y,z,n$ は有限個しかない。
+
+</Proposition>
+
+<Proof>
+
+$\varepsilon=1/6$ とし、$K=\max\{K_{1/6},1\}$ とおく。
+
+1. $x^n$ と $y^n$ は[=互いに素=]である。共通の素因数 $p$ があれば、[=?Euclid の補題=]により $p$ は $x$ と $y$ を割り、$\gcd(x,y)=1$ に反する。
+2. 素数が $m^n$ を割ることと $m$ を割ることは（同じく Euclid の補題により）同値なので、$\rad(x^ny^nz^n)=\rad(xyz)$。[[radical#radical-divides]] より $\rad(xyz)\le xyz$。$x,y<z$ なので $xyz<z^3$。
+3. 予想を $a=x^n$、$b=y^n$、$c=z^n$ に使うと $z^n\le K\rad(xyz)^{7/6}<K z^{7/2}$。よって $z^{n-7/2}<K$。
+4. $n\ge4$ なので $z^{1/2}\le z^{n-7/2}<K$、つまり $z<K^2$。また $z\ge2$ なので $2^{n-7/2}<K$、つまり $n<7/2+\log_2K$。
+
+$z$ と $n$ が有界で $x,y<z$ だから、解は有限個。
+
+</Proof>
+
+<Remark>
+
+この議論は $K_\varepsilon$ の値を知らないと「有限個」までしか言えない。[[openai-2026]] の定理 A のように $K_\varepsilon$ が明示されれば、原理的には有限の探索で片付くことになるが、その定数は非常に大きい。
+
+</Remark>
