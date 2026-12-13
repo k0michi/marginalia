@@ -241,3 +241,28 @@ test("block ids are checked against content/ids.yaml", async () => {
   }));
   assert.deepEqual(wiki.index.ids, { renamed: { old: "new" }, retired: [] });
 });
+
+test("blocks named by number and definitions outside a Definition are errors", async () => {
+  assert.deepEqual(await problems({
+    "notes/a.mdx": note("title: A", [
+      "<Theorem id=\"t\">", "", "定理 2 より明らか。論文の定理 B とは別。", "", "</Theorem>",
+      "", "以下、この数を $q$ と書く。",
+      "", "<Proof>", "", "$p=u^2$ と書くと、性質 3 つを使う。", "", "</Proof>",
+    ].join("\n")),
+  }), [
+    "「定理 2」 names a block by its number: link it with [[#id|定理 2]], or write 論文の定理 2 for a paper's own numbering",
+    "「…と書く」 defines something outside a <Definition>: put it in one with <dfn>, or in the proof or example that uses it",
+  ]);
+});
+
+test("lint suggests linking a defined term a block writes without a link", async () => {
+  const { warnings } = await loadWiki(await fixture({
+    "notes/a.mdx": note("title: A", [
+      "<Definition id=\"q\">", "", "<dfn>質</dfn>と<dfn>割る</dfn>を定める。", "", "</Definition>",
+      "", "<Theorem id=\"uses-quality\">", "", "この組の質は大きく、2 は 4 を割る。", "", "</Theorem>",
+      "", "<Proof>", "", "[=割る=]ことから。性質だけを使う。", "", "</Proof>",
+      "", "<Lemma id=\"only-property\">", "", "性質が成り立つ。", "", "</Lemma>",
+    ].join("\n")),
+  }));
+  assert.deepEqual(warnings.map(({ message }) => message.slice(0, message.indexOf(" is not"))), ["「質」 in 定理 2 (uses-quality)"]);
+});

@@ -37,6 +37,8 @@ export type Analysis = {
   citations: Located<CitationItem>[];
   terms: Owned<Term>[];
   termRefs: Owned<Located<TermSyntax>>[];
+  /** Text outside links, term references and math, for checks over the wording. */
+  prose: Owned<Located<{ text: string }>>[];
   problems: Problem[];
 };
 
@@ -53,7 +55,7 @@ const blockId = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
  * `example-4`, so that the blocks using it can be linked back to.
  */
 export function analyze(tree: Root, file: string): Analysis {
-  const analysis: Analysis = { frontmatter: {}, headings: [], blocks: [], links: [], citations: [], terms: [], termRefs: [], problems: [] };
+  const analysis: Analysis = { frontmatter: {}, headings: [], blocks: [], links: [], citations: [], terms: [], termRefs: [], prose: [], problems: [] };
   const report = (message: string, line?: number) => analysis.problems.push({ file, line, message });
   const slugger = new GithubSlugger();
   const defined = new Set<string>();
@@ -61,6 +63,8 @@ export function analyze(tree: Root, file: string): Analysis {
   let counter = 0;
   // The block each node belongs to, set for parents before their children.
   const ownerOf = new Map<Node, number>();
+  // The kind of the innermost block each node is in, proofs included.
+  const kindOf = new Map<Node, Block["kind"]>();
   let statement: number | undefined;
   let section: string | undefined;
 
@@ -68,6 +72,8 @@ export function analyze(tree: Root, file: string): Analysis {
     const line = node.position?.start.line;
     const owner = parent && ownerOf.get(parent);
     if (owner !== undefined) ownerOf.set(node, owner);
+    const kind = parent && kindOf.get(parent);
+    if (kind !== undefined) kindOf.set(node, kind);
     switch (node.type) {
       case "yaml":
         try {
@@ -106,6 +112,7 @@ export function analyze(tree: Root, file: string): Analysis {
           break;
         }
         const block = readBlock(node, node.name, report);
+        kindOf.set(node, block.kind);
         if (needsId.has(block.kind) && block.id === undefined) report(`<${block.kind}> needs an id`, line);
         if (blockKinds[block.kind].numbered) {
           block.number = ++counter;
@@ -130,6 +137,10 @@ export function analyze(tree: Root, file: string): Analysis {
             if (segment.type === "link") analysis.links.push({ ...segment, line, owner, section });
             if (segment.type === "cite") analysis.citations.push(...segment.items.map((item) => ({ ...item, line })));
             if (segment.type === "term") analysis.termRefs.push({ ...segment, line, owner, section });
+            if (segment.type === "text") {
+              analysis.prose.push({ text: segment.value, line, owner, section });
+              checkProse(segment.value, kind, (message) => report(message, line));
+            }
           }
         } catch (error) {
           report((error as Error).message, line);
@@ -183,6 +194,35 @@ function readTerm(
   // Rendered by the Dfn component, which lists where the term is referenced.
   node.name = "Dfn";
   return { id, text, names, line };
+}
+
+const han = /\p{Script=Han}/u;
+
+// 定理 2, 補題 A: a block named by its number rather than linked. A paper's
+// own numbering is written 論文の定理 B.
+const numberedReference = /(定義|定理|命題|補題|系|予想|例|注意)\s*([0-9]+|[A-Z])(?![A-Za-z0-9])/g;
+
+// Wording that introduces a name or notation.
+const defining = /と(書く|書き[、，,]|呼ぶ|呼び|呼ばれる|定める|定め[、，,]|定義する|定義し)/;
+
+// Where new names may be introduced: definitions, and proofs and examples
+// for notation used only there.
+const mayDefine = new Set<string>(["Definition", "Proof", "Example"]);
+
+/**
+ * Checks wording that hides a dependency from the index: a block named by
+ * its number instead of a link, and a definition outside a Definition.
+ */
+function checkProse(text: string, kind: Block["kind"] | undefined, report: (message: string) => void) {
+  for (const match of text.matchAll(numberedReference)) {
+    const before = text.slice(0, match.index);
+    if (han.test(before.at(-1) ?? "") || before.endsWith("論文の")) continue;
+    report(`「${match[0]}」 names a block by its number: link it with [[#id|${match[0]}]], or write 論文の${match[0]} for a paper's own numbering`);
+  }
+  const definition = defining.exec(text);
+  if (definition && !(kind && mayDefine.has(kind))) {
+    report(`「…${definition[0]}」 defines something outside a <Definition>: put it in one with <dfn>, or in the proof or example that uses it`);
+  }
 }
 
 // Definitions and statements are what progress is kept for, so they are always named.

@@ -5,6 +5,7 @@ import { parse as parseYaml } from "yaml";
 import { analyze, parseNote, type Analysis } from "./analyze.ts";
 import { WikiError, type Problem } from "./errors.ts";
 import { checkLedger, follow, readLedger, type CurrentIds, type Ledger } from "./ids.ts";
+import { unlinkedTerms, type LintTerm } from "./lint.ts";
 import { findAnchor, type BlockRef, type Note, type NoteMeta, type Reference, type WikiIndex } from "./model.ts";
 
 export type Wiki = {
@@ -16,6 +17,8 @@ export type Wiki = {
   resolve(name: string): string | undefined;
   /** Finds where a term is defined. */
   resolveTerm(name: string): TermTarget | undefined;
+  /** Suggestions that need judgement and do not fail the build; `npm run lint` lists them. */
+  warnings: Problem[];
 };
 
 /** Where a term is defined: its anchor and the block it is defined in, if any. */
@@ -186,12 +189,20 @@ export async function loadWiki(root: string, options: { ledger?: boolean } = {})
 
   if (problems.length > 0) throw new WikiError(problems);
 
+  const lintTerms: LintTerm[] = [...notes.values()].flatMap((note) =>
+    note.terms.map((term) => ({ key: `${note.slug}#${term.id}`, names: term.names, block: term.block, slug: note.slug })));
+  const termKey = (name: string) => {
+    const target = resolveTerm(name);
+    return target && `${target.slug}#${target.id}`;
+  };
+  const warnings = sources.flatMap(({ slug, file, analysis }) => unlinkedTerms(file, slug, analysis, lintTerms, termKey));
+
   const index: WikiIndex = {
     notes: [...notes.values()],
     bibliography,
     ids: { renamed: ledger?.renamed ?? {}, retired: ledger?.retired ?? [] },
   };
-  return { index, notes, macros, resolve, resolveTerm };
+  return { index, notes, macros, resolve, resolveTerm, warnings };
 }
 
 function analyzeFile(source: string, file: string): Analysis {
@@ -200,7 +211,7 @@ function analyzeFile(source: string, file: string): Analysis {
   } catch (error) {
     const { message, line } = error as Error & { line?: number };
     return {
-      frontmatter: {}, headings: [], blocks: [], links: [], citations: [], terms: [], termRefs: [],
+      frontmatter: {}, headings: [], blocks: [], links: [], citations: [], terms: [], termRefs: [], prose: [],
       problems: [{ file, line, message }],
     };
   }

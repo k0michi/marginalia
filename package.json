@@ -11,6 +11,7 @@
     "preview": "python3 -m http.server 4173 --bind 127.0.0.1 --directory build/client",
     "typecheck": "react-router typegen && tsc",
     "ids": "node scripts/ids.ts",
+    "lint": "node scripts/lint.ts",
     "check:ids": "node scripts/check-ids-history.ts",
     "test": "node --test \"*.test.ts\" \"wiki/**/*.test.ts\" \"app/**/*.test.ts\""
   },
