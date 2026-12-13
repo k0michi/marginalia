@@ -106,6 +106,7 @@ export function analyze(tree: Root, file: string): Analysis {
           break;
         }
         const block = readBlock(node, node.name, report);
+        if (needsId.has(block.kind) && block.id === undefined) report(`<${block.kind}> needs an id`, line);
         if (blockKinds[block.kind].numbered) {
           block.number = ++counter;
           node.attributes.push({ type: "mdxJsxAttribute", name: "number", value: String(block.number) });
@@ -183,6 +184,9 @@ function readTerm(
   node.name = "Dfn";
   return { id, text, names, line };
 }
+
+// Definitions and statements are what progress is kept for, so they are always named.
+const needsId = new Set<string>(["Definition", "Theorem", "Proposition", "Lemma", "Corollary", "Conjecture"]);
 
 const provable = new Set<string>(["Theorem", "Proposition", "Lemma", "Corollary"]);
 

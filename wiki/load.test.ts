@@ -215,3 +215,29 @@ test("a proof proves the statement before it or the block it names", async () =>
     '<Proof of="example-2"> must come after the block with that id',
   ]);
 });
+
+test("statements need ids that are unique in the whole wiki", async () => {
+  assert.deepEqual((await problems({
+    "notes/a.mdx": note("title: A", '<Theorem>\n\nx\n\n</Theorem>\n\n<Lemma id="key">\n\ny\n\n</Lemma>\n\n<Example>\n\nz\n\n</Example>'),
+    "notes/b.mdx": note("title: B", '<Definition id="key">\n\nw\n\n</Definition>\n\n<Example>\n\nv\n\n</Example>'),
+  })).sort(), [
+    "<Theorem> needs an id",
+    'Block id "key" is also used in content/notes/a.mdx',
+  ]);
+});
+
+test("block ids are checked against content/ids.yaml", async () => {
+  const theorem = (id: string) => `<Theorem id="${id}">\n\nx\n\n</Theorem>`;
+  assert.deepEqual(await problems({
+    "ids.yaml": 'ids: ["old", "kept"]\nrenamed: { old: new }\n',
+    "notes/a.mdx": note("title: A", `${theorem("new")}\n\n${theorem("kept")}\n\n[[#old]]`),
+  }), [
+    "No anchor #old in a; it was renamed to #new",
+    'New block id "new": run npm run ids to record it in content/ids.yaml',
+  ]);
+  const wiki = await loadWiki(await fixture({
+    "ids.yaml": 'ids: ["old", "new"]\nrenamed: { old: new }\n',
+    "notes/a.mdx": note("title: A", theorem("new")),
+  }));
+  assert.deepEqual(wiki.index.ids, { renamed: { old: "new" }, retired: [] });
+});

@@ -93,6 +93,8 @@ export type Note = NoteMeta & {
 export type WikiIndex = {
   notes: Note[];
   bibliography: Record<string, Reference>;
+  /** Block ids that were renamed or retired, so stored progress can follow them. */
+  ids: { renamed: Record<string, string>; retired: string[] };
 };
 
 export const notePath = (slug: string, anchor?: string) =>

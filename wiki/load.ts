@@ -4,6 +4,7 @@ import path from "node:path";
 import { parse as parseYaml } from "yaml";
 import { analyze, parseNote, type Analysis } from "./analyze.ts";
 import { WikiError, type Problem } from "./errors.ts";
+import { checkLedger, follow, readLedger, type CurrentIds, type Ledger } from "./ids.ts";
 import { findAnchor, type BlockRef, type Note, type NoteMeta, type Reference, type WikiIndex } from "./model.ts";
 
 export type Wiki = {
@@ -25,6 +26,7 @@ export const contentPaths = (root: string) => ({
   notes: path.join(root, "content", "notes"),
   bibliography: path.join(root, "content", "bibliography.yaml"),
   macros: path.join(root, "content", "macros.yaml"),
+  ids: path.join(root, "content", "ids.yaml"),
 });
 
 /**
@@ -42,13 +44,18 @@ const segmentPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const normalize = (name: string) => name.normalize("NFKC").trim().toLowerCase();
 
 /** Reads every note, builds the index and reports all problems at once. */
-export async function loadWiki(root: string): Promise<Wiki> {
+/**
+ * `ledger: false` skips comparing block ids with content/ids.yaml, for the
+ * script that updates it.
+ */
+export async function loadWiki(root: string, options: { ledger?: boolean } = {}): Promise<Wiki> {
   const paths = contentPaths(root);
   const problems: Problem[] = [];
   const relative = (file: string) => path.relative(root, file);
 
   const bibliography = readBibliography(paths.bibliography, relative(paths.bibliography), problems);
   const macros = readMacros(paths.macros, relative(paths.macros), problems);
+  const ledger = readLedger(paths.ids, relative(paths.ids), problems);
 
   const files = (existsSync(paths.notes) ? await readdir(paths.notes, { recursive: true }) : [])
     .filter((file) => file.endsWith(".mdx")).sort();
@@ -135,7 +142,7 @@ export async function loadWiki(root: string): Promise<Wiki> {
       return found && found.slug !== slug ? [found.slug] : [];
     });
     note.wanted = [...new Set(analysis.termRefs.filter(({ wanted }) => wanted).map(({ term }) => term))];
-    note.links = [...new Set([...resolveLinks(note, analysis, notes, resolve, file, problems), ...termLinks])];
+    note.links = [...new Set([...resolveLinks(note, analysis, notes, resolve, file, problems, ledger), ...termLinks])];
     if (meta.paper && !Object.hasOwn(bibliography, meta.paper)) {
       problems.push({ file, message: `Unknown paper "${meta.paper}"` });
     }
@@ -165,9 +172,25 @@ export async function loadWiki(root: string): Promise<Wiki> {
       return { file: fileOf.get(note.slug)!, line: block.line, message: `Circular use: ${cycle.join(" → ")}` };
     },
   ));
+  // Block ids are unique in the whole wiki: progress is stored under the id alone.
+  const blockIds: CurrentIds = new Map();
+  for (const { slug, file } of sources) {
+    for (const block of notes.get(slug)!.blocks) {
+      if (block.id === undefined || block.generated) continue;
+      const other = blockIds.get(block.id);
+      if (other) problems.push({ file, line: block.line, message: `Block id "${block.id}" is also used in ${other.file}` });
+      else blockIds.set(block.id, { file, line: block.line });
+    }
+  }
+  if (ledger && options.ledger !== false) problems.push(...checkLedger(ledger, blockIds, relative(paths.ids)));
+
   if (problems.length > 0) throw new WikiError(problems);
 
-  const index: WikiIndex = { notes: [...notes.values()], bibliography };
+  const index: WikiIndex = {
+    notes: [...notes.values()],
+    bibliography,
+    ids: { renamed: ledger?.renamed ?? {}, retired: ledger?.retired ?? [] },
+  };
   return { index, notes, macros, resolve, resolveTerm };
 }
 
@@ -190,6 +213,7 @@ function resolveLinks(
   resolve: (name: string) => string | undefined,
   file: string,
   problems: Problem[],
+  ledger?: Ledger,
 ) {
   return analysis.links.flatMap(({ target, anchor, line }) => {
     const slug = target ? resolve(target) : note.slug;
@@ -199,7 +223,8 @@ function resolveLinks(
     }
     const found = anchor === undefined ? undefined : findAnchor(notes.get(slug)!, anchor);
     if (anchor !== undefined && !found) {
-      problems.push({ file, line, message: `No anchor #${anchor} in ${slug}` });
+      const renamed = ledger && Object.hasOwn(ledger.renamed, anchor) ? `; it was renamed to #${follow(ledger, anchor)}` : "";
+      problems.push({ file, line, message: `No anchor #${anchor} in ${slug}${renamed}` });
     }
     if (found?.type === "block" && found.block.generated) {
       problems.push({ file, line, message: `#${anchor} in ${slug} is numbered automatically and changes with the numbering; give the block an id to link to it` });
