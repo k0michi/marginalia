@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { formatValue, markedKeys, tensorEntries } from "./tensor.ts";
+import { formatValue, markedKeys, sliceByLastIndex, tensorEntries } from "./tensor.ts";
 
 test("values are read in lexicographic order of the indices", () => {
   const entries = tensorEntries([2, 2, 2], [1, 0, 0, 0, 0, 0, 0, 1]);
@@ -33,4 +33,13 @@ test("marked entries are checked against the shape", () => {
   assert.deepEqual([...markedKeys([2, 2, 2], [[1, 1, 1], [2, 2, 2]])], ["1,1,1", "2,2,2"]);
   assert.throws(() => markedKeys([2, 2, 2], [[1, 3, 1]]), /outside the shape/);
   assert.throws(() => markedKeys([2, 2, 2], [[0, 1, 1]]), /outside the shape/);
+});
+
+test("a tensor with four indices splits by its last index", () => {
+  const values = Array.from({ length: 16 }, (_, at) => at);
+  const [first, second] = sliceByLastIndex([2, 2, 2, 2], values);
+  assert.deepEqual(first, [0, 2, 4, 6, 8, 10, 12, 14]);
+  assert.deepEqual(second, [1, 3, 5, 7, 9, 11, 13, 15]);
+  assert.throws(() => sliceByLastIndex([2, 2, 2, 2], values.slice(1)), /needs 16 values, got 15/);
+  assert.throws(() => sliceByLastIndex([2, 2, 2, 0], []), /shape must be/);
 });

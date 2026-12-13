@@ -1,6 +1,7 @@
 /** Pure helpers for drawing tensors with three indices. */
 
 export type Shape3 = [number, number, number];
+export type Shape4 = [number, number, number, number];
 
 export type Entry = {
   /** 1-based indices, in the order of the axes. */
@@ -56,6 +57,23 @@ export function markedKeys(shape: Shape3, marked: Shape3[]): Set<string> {
     }
   }
   return new Set(marked.map((index) => index.join(",")));
+}
+
+/**
+ * Splits a tensor with four indices into one tensor with three indices per value of the last
+ * index. Values are in lexicographic order of the four indices, the last changing fastest; each
+ * slice comes back in the same order of its three indices.
+ */
+export function sliceByLastIndex(shape: Shape4, values: number[]): number[][] {
+  if (shape.length !== 4 || !Number.isInteger(shape[3]) || shape[3] < 1 || shape[3] > maxSide) {
+    throw new Error(`TensorCubes: shape must be four whole numbers from 1 to ${maxSide}, got [${shape.join(", ")}]`);
+  }
+  const n4 = shape[3];
+  const size = shape[0] * shape[1] * shape[2] * n4;
+  if (values.length !== size) {
+    throw new Error(`TensorCubes: shape ${shape.join("×")} needs ${size} values, got ${values.length}`);
+  }
+  return Array.from({ length: n4 }, (_, l) => values.filter((_, at) => at % n4 === l));
 }
 
 /** A value as the notes write it: integers plainly, others with at most three decimals. */

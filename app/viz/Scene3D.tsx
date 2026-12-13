@@ -20,9 +20,10 @@ export type Scene3DProps = {
   /**
    * Where the camera looks from. With `extent`, the view is orthographic and shows
    * at least that half-size in scene units in both directions, which keeps lines parallel as in a drawn figure;
-   * otherwise it is a perspective view with field of view `fov`.
+   * otherwise it is a perspective view with field of view `fov`. `width`, if given, is the half-width
+   * that must fit across, for scenes much wider than tall.
    */
-  camera: { position: [number, number, number]; target?: [number, number, number]; fov?: number; extent?: number };
+  camera: { position: [number, number, number]; target?: [number, number, number]; fov?: number; extent?: number; width?: number };
   draw: (context: DrawContext) => void;
   /** Shown instead of the canvas when WebGL is unavailable. */
   fallback?: ReactNode;
@@ -137,7 +138,7 @@ export function Scene3D({ label, height = 320, camera, draw, fallback, caption }
         labels.setSize(width, height);
         if (view instanceof THREE.PerspectiveCamera) view.aspect = width / height;
         else {
-          const half = extent! * Math.max(1, height / width);
+          const half = Math.max(extent! * Math.max(1, height / width), (camera.width ?? 0) * height / width);
           view.top = half;
           view.bottom = -half;
           view.left = -half * width / height;
@@ -174,7 +175,7 @@ export function Scene3D({ label, height = 320, camera, draw, fallback, caption }
       disposed = true;
       cleanup();
     };
-  }, [height, camera.position.join(), camera.target?.join(), camera.fov, camera.extent]);
+  }, [height, camera.position.join(), camera.target?.join(), camera.fov, camera.extent, camera.width]);
 
   return <figure className="viz">
     {failed
