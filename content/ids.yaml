@@ -45,6 +45,12 @@ ids:
   - "rational-northcott"
   - "rational-projective-space"
   - "truncated-count-rational"
+  - "algebraic-integer"
+  - "embedding-fixes-rationals"
+  - "number-field"
+  - "number-field-discriminant"
+  - "number-field-embedding"
+  - "rational-algebraic-integer"
 
 renamed: {}
 

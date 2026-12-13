@@ -1,0 +1,131 @@
+---
+title: 数体
+aliases: [代数体]
+tags: [数論]
+requires: [整除]
+---
+
+$\mathbb Q$ に有限個の代数的数を付け加えてできる体。整数 $\mathbb Z$ の役割は[=整数環=]が、素数の役割は[=?素イデアル=]が担う。[[openai-2026]] では、論文の定理 B・C が数体 $K$ を動かしても一様に成り立つ形で述べられていて、そこに[=対数根判別式=] $\delta_K$ が現れる。
+
+ここでは定義と、論文を読むのに必要な事実を並べる。証明していない事実は注意にまとめ、そう明記する。
+
+## 数体と埋め込み
+
+<Definition id="number-field" title="数体">
+
+$\mathbb C$ の部分体 $K$ で、$\mathbb Q$ 上のベクトル空間として有限次元のものを<dfn lt="代数体">数体</dfn>という。その次元 $[K:\mathbb Q]$ を $K$ の次数という。
+
+</Definition>
+
+<Example title="数体の例">
+
+- $\mathbb Q$ 自身は次数 $1$。
+- $\mathbb Q(i)=\{a+bi : a,b\in\mathbb Q\}$ は基底 $1,i$ を持ち、次数 $2$。
+- $\mathbb Q(\sqrt2)=\{a+b\sqrt2 : a,b\in\mathbb Q\}$ も次数 $2$。
+- $\mathbb Q(\sqrt[3]2)$ は基底 $1,\sqrt[3]2,\sqrt[3]4$ を持ち、次数 $3$。
+
+</Example>
+
+<Definition id="number-field-embedding" title="埋め込み">
+
+[=数体=] $K$ から $\mathbb C$ への体の準同型 $\sigma:K\to\mathbb C$ を $K$ の<dfn lt="埋め込み">複素埋め込み</dfn>という。$\sigma(K)\subset\mathbb R$ となるものを実埋め込み、そうでないものを虚埋め込みという。
+
+</Definition>
+
+<Proposition id="embedding-fixes-rationals" title="埋め込みは有理数を動かさない">
+
+[=埋め込み=] $\sigma$ は $\mathbb Q$ の各元を動かさない。また $\sigma$ が虚埋め込みなら、複素共役との合成 $\bar\sigma$ も $\sigma$ と異なる埋め込みである。
+
+</Proposition>
+
+<Proof>
+
+体の準同型なので $\sigma(1)=1$。和を保つので正の整数 $n$ について $\sigma(n)=n$、$\sigma(-n)=-n$、積を保つので $\sigma(m/n)\sigma(n)=\sigma(m)$ から $\sigma(m/n)=m/n$。後半：$\bar\sigma$ も体の準同型である。$\bar\sigma=\sigma$ なら全ての $x\in K$ で $\sigma(x)$ が実数になり、$\sigma$ が実埋め込みになってしまう。
+
+</Proof>
+
+<Remark title="埋め込みの個数（ここでは証明しない）">
+
+次数 $n$ の[=数体=]にはちょうど $n$ 個の[=埋め込み=]がある。[=?原始元定理=]により $K=\mathbb Q(\alpha)$ と書け、$\alpha$ の最小多項式の $n$ 個の相異なる根 $\alpha_1,\dots,\alpha_n$ に対して $\alpha\mapsto\alpha_i$ が埋め込みを与える。実埋め込みの個数を $r_1$、虚埋め込みの組の個数を $r_2$ とおくと、[[#embedding-fixes-rationals]] より虚埋め込みは共役の組になるので $r_1+2r_2=n$。
+
+例えば $\mathbb Q(i)$ では $i\mapsto\pm i$ の2つで、どちらも虚埋め込み（$r_1=0$、$r_2=1$）。$\mathbb Q(\sqrt2)$ では $\sqrt2\mapsto\pm\sqrt2$ の2つで、どちらも実埋め込み（$r_1=2$、$r_2=0$）。$\mathbb Q(\sqrt[3]2)$ では $\sqrt[3]2$ を $x^3=2$ の3つの根に送り、実埋め込みが1つ、虚埋め込みが1組（$r_1=1$、$r_2=1$）。
+
+</Remark>
+
+## 整数環
+
+<Definition id="algebraic-integer" title="代数的整数と整数環">
+
+複素数 $\alpha$ が整数係数の最高次係数 $1$ の多項式の根になるとき、$\alpha$ を<dfn>代数的整数</dfn>という。[=数体=] $K$ に属する代数的整数全体を $K$ の<dfn>整数環</dfn>といい、$\mathcal O_K$ と書く。
+
+</Definition>
+
+<Proposition id="rational-algebraic-integer" title="有理数の代数的整数は整数">
+
+$\mathbb Q$ に属する[=代数的整数=]は整数である。つまり $\mathcal O_{\mathbb Q}=\mathbb Z$。
+
+</Proposition>
+
+<Proof>
+
+$x=a/b$（$a,b$ は[=互いに素な=]整数、$b>0$）が $x^n+c_{n-1}x^{n-1}+\dots+c_0=0$（$c_i$ は整数）を満たすとする。$b^n$ を掛けると
+
+$$
+a^n=-b\bigl(c_{n-1}a^{n-1}+c_{n-2}a^{n-2}b+\dots+c_0b^{n-1}\bigr)
+$$
+
+なので $b$ は $a^n$ を[=割る=]。$b>1$ なら $b$ の素因数 $p$ は $a^n$ を割り、[=?Euclid の補題=]により $a$ を割るので、$\gcd(a,b)=1$ に反する。よって $b=1$ で、$x$ は整数。
+
+</Proof>
+
+<Remark title="整数環の性質（ここでは証明しない）">
+
+$\mathcal O_K$ は環で、$\mathbb Z$ 上の階数 $n=[K:\mathbb Q]$ の自由加群である。つまり $\mathcal O_K$ の元 $\omega_1,\dots,\omega_n$（整基底）があって、$\mathcal O_K$ の各元は $\sum m_j\omega_j$（$m_j\in\mathbb Z$）と一意に表せる。例えば $\mathcal O_{\mathbb Q(i)}=\mathbb Z[i]$（整基底 $1,i$）、$\mathcal O_{\mathbb Q(\sqrt2)}=\mathbb Z[\sqrt2]$（整基底 $1,\sqrt2$）。
+
+</Remark>
+
+## 判別式
+
+<Definition id="number-field-discriminant" title="判別式">
+
+[=数体=] $K$ の整基底を $\omega_1,\dots,\omega_n$、[=埋め込み=]を $\sigma_1,\dots,\sigma_n$ とする。
+
+$$
+\operatorname{Disc}K=\det\bigl(\sigma_i(\omega_j)\bigr)_{i,j}^{\,2}
+$$
+
+を $K$ の<dfn>判別式</dfn>という。さらに
+
+$$
+\delta_K=\frac{\log\lvert\operatorname{Disc}K\rvert}{[K:\mathbb Q]}
+$$
+
+を $K$ の<dfn>対数根判別式</dfn>という。
+
+</Definition>
+
+<Remark title="判別式は well-defined（ここでは証明しない）">
+
+$\operatorname{Disc}K$ は整基底と埋め込みの選び方によらず、$0$ でない整数である。整基底を取り替えると行列式は $\pm1$ 倍、埋め込みの順番を替えると $\pm1$ 倍になるだけなので、2乗すれば変わらない。
+
+</Remark>
+
+<Example title="判別式の計算">
+
+$\mathbb Q$ では整基底 $1$、埋め込みは恒等写像だけなので $\operatorname{Disc}\mathbb Q=1$、$\delta_{\mathbb Q}=0$。
+
+$\mathbb Q(i)$ では整基底 $1,i$、[=埋め込み=] $i\mapsto i$、$i\mapsto-i$ より
+
+$$
+\det\begin{pmatrix}1&i\\1&-i\end{pmatrix}=-2i
+$$
+
+なので $\operatorname{Disc}\mathbb Q(i)=(-2i)^2=-4$、$\delta_{\mathbb Q(i)}=\log4/2=\log2$。同様に $\mathbb Q(\sqrt2)$ では $\det\begin{pmatrix}1&\sqrt2\\1&-\sqrt2\end{pmatrix}=-2\sqrt2$ より $\operatorname{Disc}=8$、$\delta=\log8/2$。
+
+</Example>
+
+<Remark title="論文での役割">
+
+論文の定理 B の誤差項 $C_{d,r,\eta}(1+h(F)+\delta_K)$ には[=対数根判別式=]が入る [@openai2026abc, §1.1]。次数 $d$ 以下の数体を全部まとめて扱うとき、判別式が大きい体ほど誤差を大きく許す、ということである。判別式を割る素数は[=?分岐=]する素数で、体の算術的な複雑さを測っている。
+
+</Remark>
