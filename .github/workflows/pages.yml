@@ -23,6 +23,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run typecheck
+      - run: npm test
       - run: npm run build
       # React Router prerenders pages under the basename while Vite emits assets at the root.
       - name: Assemble site
