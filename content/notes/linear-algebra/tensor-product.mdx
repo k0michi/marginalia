@@ -79,15 +79,24 @@ $V\otimes W$ の元 $T=\sum_{i,j}T_{ij}\,e_i\otimes f_j$ は、係数を並べ�
 
 <Definition id="iterated-tensor-product" title="多重テンソル積">
 
-有限集合 $S$ の各元 $x$ にベクトル空間 $V_x$ と基底 $(e^{x}_i)_i$ を与える。各 $x$ から添字 $i_x$ を1つずつ選んだ組ごとに記号 $\bigotimes_{x\in S}e^{x}_{i_x}$ を考え、これらを基底とするベクトル空間を $\bigotimes_{x\in S}V_x$ と書く。ベクトル $v_x=\sum_ia^{x}_ie^{x}_i$ に対し $\bigotimes_xv_x=\sum_{(i_x)}\bigl(\prod_xa^{x}_{i_x}\bigr)\bigotimes_xe^{x}_{i_x}$ と定める。
+有限集合 $S$ の各元 $x$（場所と思う）に、ベクトル空間 $V_x$ とその基底
+
+$$
+e^{x}_1,\ e^{x}_2,\ \dots,\ e^{x}_{n_x}\qquad(n_x=\dim V_x)
+$$
+
+を与える。上の $x$ は場所の名前で、累乗ではない。
+
+1. 各場所 $x$ から番号 $i_x\in\{1,\dots,n_x\}$ を1つずつ選ぶ。その選び方ごとに記号 $\bigotimes_{x\in S}e^{x}_{i_x}$ を考え、これらを基底とするベクトル空間を $\bigotimes_{x\in S}V_x$ と書く。
+2. 各場所のベクトル $v_x=a^{x}_1e^{x}_1+\dots+a^{x}_{n_x}e^{x}_{n_x}$ に対し、$\bigotimes_{x\in S}v_x$ を、基底 $\bigotimes_{x\in S}e^{x}_{i_x}$ の係数が積 $\prod_{x\in S}a^{x}_{i_x}$ であるベクトルと定める。つまり各場所から係数を1つずつ取り出して掛ける。
 
 </Definition>
 
 <Example title="3点の場合：掛け算の立方体">
 
-記号の読み方：$S$ はベクトル空間を置く場所の名前の集合で、$e^{x}_i$ の上の $x$ は「どの場所の基底か」、下の $i$ は「何番目の基底か」を表す。$S=\{a,b\}$ なら、この定義は[[#vector-space-tensor-product]] の $V_a\otimes V_b$ そのものである。
+$S=\{a,b\}$ なら、この定義は[[#vector-space-tensor-product]] の $V_a\otimes V_b$ そのものである。
 
-$S=\{a,b,c\}$ とし、どの場所にも $k^2$（基底 $e_1,e_2$）を置く。各場所から添字を1つずつ選ぶ選び方は $2\times2\times2=8$ 通りなので、基底は
+$S=\{a,b,c\}$ とし、どの場所にも $k^2$ を置く。どの場所の基底も同じ見た目なので、場所の名前を省いて $e_1,e_2$ と書く（例えば $e_1\otimes e_2\otimes e_1$ は $e^{a}_1\otimes e^{b}_2\otimes e^{c}_1$ のこと）。各場所から添字を1つずつ選ぶ選び方は $2\times2\times2=8$ 通りなので、基底は
 
 $$
 e_1\otimes e_1\otimes e_1,\ \dots,\ e_2\otimes e_2\otimes e_2
