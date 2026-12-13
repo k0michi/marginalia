@@ -1,0 +1,107 @@
+---
+title: Mason–Stothers の定理
+aliases: [多項式の abc]
+tags: [数論, 多項式]
+---
+
+[[ABC 予想]]の多項式版。整数の $\log c$ を多項式の次数に、$\log\rad(abc)$ を $fgh$ の相異なる根の個数に置き換えると、$\varepsilon$ も定数もなしに成り立つ。論文 [[openai-2026]] も、指数 $1$ のモデルとしてこの定理と証明の考え方を紹介している [@openai2026abc, §1.4]。
+
+## 主張
+
+以下、多項式はすべて $\mathbb C[t]$ の元とする。多項式 $p\ne0$ について、$p$ の相異なる根の個数を $n_0(p)$ と書く。
+
+<Theorem id="mason-stothers" title="Mason–Stothers">
+
+$f,g,h\in\mathbb C[t]$ はどれも $0$ でなく、$f+g=h$ を満たし、$f$ と $g$ は共通の根を持たず、少なくとも1つは定数でないとする。このとき
+
+$$
+\max(\deg f,\deg g,\deg h)\le n_0(fgh)-1.
+$$
+
+</Theorem>
+
+<Example id="mason-stothers-sharp" title="等号が成り立つ例">
+
+$f=t^n$、$g=1$、$h=t^n+1$（$n\ge1$）。$fgh$ の根は $0$ と $t^n=-1$ の $n$ 個の根で、これらは相異なるので $n_0(fgh)=n+1$。最大次数は $n$ なので、[[#mason-stothers]] の等号が成り立つ。
+
+</Example>
+
+<Example title="1+8=9 に似た例">
+
+$t^2+(2t+1)=(t+1)^2$。$fgh=t^2(2t+1)(t+1)^2$ の相異なる根は $0,-1/2,-1$ の $3$ 個で、最大次数は $2=3-1$。$1+8=9$ と同じく、重複した根が radical にあたる量を小さくしている。
+
+</Example>
+
+## 証明
+
+鍵は $W=f'g-fg'$ という多項式である。
+
+<Lemma id="wronskian-symmetric" title="W はどの2つから作っても同じ">
+
+$f+g=h$ なら $f'g-fg'=h'g-hg'=f'h-fh'$。
+
+</Lemma>
+
+<Proof>
+
+$h'=f'+g'$ を代入する。$h'g-hg'=(f'+g')g-(f+g)g'=f'g-fg'$。$f'h-fh'=f'(f+g)-f(f'+g')=f'g-fg'$。
+
+</Proof>
+
+<Lemma id="wronskian-nonzero" title="W は 0 でない">
+
+$f,g\in\mathbb C[t]$ はどちらも $0$ でなく、共通の根を持たず、$f,g,f+g$ の少なくとも1つは定数でないとする。このとき $W=f'g-fg'\ne0$。
+
+</Lemma>
+
+<Proof>
+
+$W=0$ と仮定する。$(f/g)'=W/g^2=0$ なので $f/g$ は定数 $\lambda$ で、$f=\lambda g$。$f\ne0$ より $\lambda\ne0$。
+
+$g$ が定数でなければ、$\mathbb C$ は代数的閉体なので $g$ は根 $\alpha$ を持ち、$f(\alpha)=\lambda g(\alpha)=0$ となって $f,g$ が共通の根を持つ。これは仮定に反するので $g$ は定数。すると $f=\lambda g$ も $f+g$ も定数で、少なくとも1つは定数でないという仮定に反する。
+
+</Proof>
+
+<Lemma id="multiple-root-divides" title="重根は W に残る">
+
+$\alpha$ が $p$ の重複度 $m\ge1$ の根なら、$p$ と $p'$ はどちらも $(t-\alpha)^{m-1}$ で割り切れる。したがって任意の多項式 $q$ について、$p'q-pq'$ も $(t-\alpha)^{m-1}$ で割り切れる。
+
+</Lemma>
+
+<Proof>
+
+$p=(t-\alpha)^m u$ と書くと $p'=(t-\alpha)^{m-1}\bigl(mu+(t-\alpha)u'\bigr)$。
+
+</Proof>
+
+<Proof of="mason-stothers">
+
+$W=f'g-fg'$ とおき、$fgh$ の相異なる根を $\alpha_1,\dots,\alpha_k$（$k=n_0(fgh)$）、$\alpha_i$ の $fgh$ での重複度を $m_i$ とする。
+
+1. **$f,g,h$ はどの2つも共通の根を持たない。** $f,h$ の共通の根は $g=h-f$ の根でもあり、$f,g$ の共通の根になってしまう。$g,h$ も同様。したがって各 $\alpha_i$ は $f,g,h$ のちょうど1つの根で、$m_i$ はその多項式での重複度に等しい。
+2. **各 $\alpha_i$ は $W$ の重複度 $m_i-1$ 以上の根である。** $\alpha_i$ が $f$ の根なら $W=f'g-fg'$ に、$g$ の根なら $W=-(g'f-gf')$ に、$h$ の根なら [[#wronskian-symmetric]] の $W=h'g-hg'$ に、[[#multiple-root-divides]] を使う。
+3. **根の個数で比べる。** [[#wronskian-nonzero]] より $W\ne0$ なので、$W$ の根の重複度の和は $\deg W$ 以下。2 より $\sum_{i=1}^k(m_i-1)\le\deg W$。$\sum m_i=\deg(fgh)$ なので、左辺は $\deg f+\deg g+\deg h-k$ である。
+4. **$W$ の次数を上から抑える。** $f'g$ と $fg'$ の次数はどちらも $\deg f+\deg g-1$ 以下（定数の微分は $0$）なので、$\deg W\le\deg f+\deg g-1$。3 と合わせて $\deg h\le k-1$。
+5. **残りの2つ。** [[#wronskian-symmetric]] の $W=h'g-hg'$ から $\deg W\le\deg g+\deg h-1$、よって $\deg f\le k-1$。$W=f'h-fh'$ から同様に $\deg g\le k-1$。
+
+</Proof>
+
+## 応用
+
+<Corollary id="polynomial-fermat" title="多項式の Fermat">
+
+$n\ge3$ のとき、$f^n+g^n=h^n$ を満たし、$f$ と $g$ が共通の根を持たず、少なくとも1つが定数でない $0$ でない多項式 $f,g,h$ は存在しない。
+
+</Corollary>
+
+<Proof>
+
+そのような $f,g,h$ があったとし、$d=\deg f+\deg g+\deg h\ge1$ とおく。$f^n,g^n,h^n$ は [[#mason-stothers]] の仮定を満たす（$f^n,g^n$ の根は $f,g$ の根と同じ）。$f^ng^nh^n$ の相異なる根は $fgh$ の相異なる根と同じなので、その個数は $\deg(fgh)=d$ 以下。定理より $n\deg f$、$n\deg g$、$n\deg h$ はどれも $d-1$ 以下で、足すと $nd\le3d-3$、つまり $(n-3)d\le-3$。$n\ge3$、$d\ge1$ ではこれは成り立たない。
+
+</Proof>
+
+<Remark title="整数との違い">
+
+整数の [[ABC 予想]] では指数に $\varepsilon$ が、係数に $K_\varepsilon$ が要った（[[abc#exponent-one-fails]]）。多項式で $\varepsilon$ が要らないのは、微分を使って重根の情報を $W$ に集められるからである。整数には微分がないので、この証明はそのままでは移らない。[[abc#abc-fermat]] が $n\ge4$ で有限個までしか言えないのに対し、多項式版はすべての $n\ge3$ で解がないことまで言える。
+
+</Remark>
