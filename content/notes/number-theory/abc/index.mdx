@@ -16,11 +16,93 @@ $$
 
 </Conjecture>
 
+## 例と質
+
+<Definition id="quality" title="質">
+
+$a+b=c$ を満たす[=互いに素な=]正整数 $a,b,c$（$c\ge3$）の<dfn lt="質">質</dfn>を
+
+$$
+q(a,b,c)=\frac{\log c}{\log\rad(abc)}
+$$
+
+で定める。$c>\rad(abc)$ と $q(a,b,c)>1$ は同値。
+
+</Definition>
+
+$c\ge3$ としたのは $\rad(abc)>1$ にするためで、$c=2$ となるのは $1+1=2$ だけである。
+
+<Example title="ふつうの組">
+
+$2+3=5$ では $\rad(2\cdot3\cdot5)=30>5$。多くの組では $\rad(abc)$ のほうが $c$ よりずっと大きい。
+
+</Example>
+
+<Example title="1+8=9">
+
+$1+8=9$ では $abc=2^3\cdot3^2$ なので $\rad(abc)=6<9$。[=質=]は $\log9/\log6\approx1.23$。
+
+</Example>
+
+<Example title="質の大きい組">
+
+$3^{10}\cdot109=6436341$ と $23^5=6436343$ より $2+3^{10}\cdot109=23^5$。$\rad(abc)=2\cdot3\cdot109\cdot23=15042$ なので、[=質=]は $\log6436343/\log15042\approx1.63$。
+
+</Example>
+
+## 指数と定数
+
+予想は指数に $\varepsilon$ を、係数に $K_\varepsilon$ を許している。どちらも外せない。
+
 <Remark>
 
-指数 $1+\varepsilon$ を $1$ 以下にはできない。例えば $1+(2^m-1)=2^m$ では $\rad(abc)<2c$ となる [@openai2026abc, §1]。[=?Mason–Stothers の定理=]は多項式版にあたる。
+指数 $1+\varepsilon$ を $1$ 未満にはできない。例えば $1+(2^m-1)=2^m$ では $\rad(abc)=2\rad(2^m-1)\le2(2^m-1)<2c$ となる [@openai2026abc, §1]。[=?Mason–Stothers の定理=]は多項式版にあたる。
 
 </Remark>
+
+<Lemma id="three-power-minus-one" title="3 の 2 冪乗から 1 を引く">
+
+$j\ge1$ について、$3^{2^j}-1$ は $2^{j+2}$ で[=割る|割り切れる=]。
+
+</Lemma>
+
+<Proof>
+
+$j$ についての帰納法。$j=1$ では $3^2-1=8=2^3$。$j$ で成り立つとすると
+
+$$
+3^{2^{j+1}}-1=\bigl(3^{2^j}-1\bigr)\bigl(3^{2^j}+1\bigr)
+$$
+
+で、第1因子は $2^{j+2}$ で割り切れ、$3^{2^j}$ は奇数なので第2因子は偶数。よって全体は $2^{j+3}$ で割り切れる。
+
+</Proof>
+
+<Proposition id="exponent-one-fails" title="指数 1 では足りない">
+
+$c/\rad(abc)$ は、$a+b=c$ を満たす[=互いに素な=]正整数の組の上で有界でない。したがって $\varepsilon=0$ では [[#abc-conjecture]] のような定数 $K$ はとれない。
+
+</Proposition>
+
+<Proof>
+
+$j\ge1$、$m=2^j$ とし、$a=1$、$b=3^m-1$、$c=3^m$ とおく。$\gcd(1,b)=1$ である。
+
+1. [[#three-power-minus-one]] より $b=2^k u$（$k\ge j+2$、$u$ は奇数）と書ける。[[radical#radical-divides]] より $\rad(b)=2\rad(u)\le 2u=2b/2^k\le b/2^{j+1}$。
+2. [[radical#pairwise-coprime]] と [[radical#radical-of-product]] より $\rad(abc)=\rad(1)\rad(b)\rad(3^m)=3\rad(b)$。
+3. 1 と 2 より $\rad(abc)\le 3b/2^{j+1}<3c/2^{j+1}$、つまり $c/\rad(abc)>2^{j+1}/3$。
+
+$j$ はいくらでも大きくとれる。
+
+</Proof>
+
+<Example title="j = 2 の場合">
+
+$1+80=81$ では $\rad(1\cdot80\cdot81)=2\cdot5\cdot3=30$ で、$81/30=2.7$。
+
+</Example>
+
+一方 $\varepsilon>0$ を固定しても例外は残る。例えば $\varepsilon=0.2$ では $6^{1.2}\approx8.6<9$ なので、$1+8=9$ は $c>\rad(abc)^{1+\varepsilon}$ を満たす。これを吸収するのが $K_\varepsilon$ である。次の命題は、例外が有限個に限られることが予想と同値だと述べる。
 
 <Proposition id="abc-finite-exceptions" title="例外が有限個という形">
 
@@ -38,6 +120,13 @@ $\varepsilon>0$ を固定する。$a+b=c$ を満たす[=互いに素な=]正整�
 
 <Remark>
 
+[=質=]で言えば、[[#abc-finite-exceptions]] は「どの $\varepsilon>0$ についても $q(a,b,c)>1+\varepsilon$ となる組は有限個」ということである。
+
+</Remark>
+
+<Remark>
+
 $\eta=\varepsilon/(1+\varepsilon)$ とおくと、$c>\rad(abc)^{1+\varepsilon}$ は $\log\rad(abc)<(1-\eta)\log c$ と同値。論文 [[openai-2026]] はこの $\eta$ を使う。
 
 </Remark>
+
