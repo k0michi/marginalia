@@ -1,7 +1,7 @@
 ---
 title: OpenAI「The abc conjecture」(2026)
 tags: [数論, 論文]
-requires: [ABC 予想]
+requires: [ABC 予想, p 進絶対値と積公式]
 paper: openai2026abc
 ---
 
@@ -75,6 +75,40 @@ $\varepsilon>0$ を固定し $\eta=\varepsilon/(1+\varepsilon)$ とおく。
 この議論では $K_\varepsilon$ は計算できない。例外的な $j$ の個数は分かっても、その位置は分からないからである。
 
 </Proof>
+
+## 証明の方針：算術的な節約
+
+直接の証明の出発点は、[[p-adic-absolute-value#nonzero-integer-not-small]] で矛盾を出すという考えである [@openai2026abc, §1.6]。次の命題は、論文が仮想的な状況として述べる計算を整理したもの。
+
+<Proposition id="abc-arithmetic-saving" title="算術的な節約">
+
+$a+b=c$ を満たす[=互いに素な=]正整数で $a\le b$ とし、$H=\log c$、$R=\log\rad(abc)$ とおく。正の偶数 $T$ と $0$ でない整数 $N$ があって
+
+1. $T^{-1}\log|N|_\infty\le(H+\log a)/2$、
+2. $x=a,b,c$ のそれぞれについて、$N$ は $(x/\rad(x))^{T/2}$ で[=割る|割り切れる=]
+
+とする。このとき $R\ge H-\log2$、つまり $c\le2\rad(abc)$。
+
+</Proposition>
+
+<Proof>
+
+1. **素数ごとの評価。** $S$ を $abc$ を割る素数の集合とする。[[radical#pairwise-coprime]] より、$p\in S$ は $a,b,c$ のちょうど1つ $x$ を割る。$\operatorname{ord}_p(x/\rad(x))=\operatorname{ord}_p(x)-1$ なので、仮定 2 から $p^{(\operatorname{ord}_p(x)-1)T/2}$ は $N$ を割り、[[p-adic-absolute-value#p-adic-absolute-value-properties]] の 3 より
+$T^{-1}\log|N|_p\le-(\operatorname{ord}_p(x)-1)\log p/2$。
+2. **足し合わせる。** $\sum_{p\mid x}\operatorname{ord}_p(x)\log p=\log x$、$\sum_{p\mid x}\log p=\log\rad(x)$ と [[radical#radical-of-product]] より、$p\in S$ について足すと
+$\sum_{p\in S}(\operatorname{ord}_p(x)-1)\log p=\log a+\log b+\log c-R$。
+3. **積公式と比べる。** [[p-adic-absolute-value#nonzero-integer-not-small]] を $T^{-1}$ 倍したものに 1 と 2 を代入すると
+$0\le\frac{H+\log a}{2}-\frac{\log a+\log b+H-R}{2}=\frac{R-\log b}{2}$。
+$\log a$ が打ち消し合うことに注意。
+4. $a\le b$ より $c=a+b\le2b$、つまり $\log b\ge H-\log2$。3 と合わせて $R\ge\log b\ge H-\log2$。
+
+</Proof>
+
+<Remark title="論文はこの N をどう扱うか">
+
+[[#abc-arithmetic-saving]] の結論 $c\le2\rad(abc)$ は一般には成り立たない（例えば $1+80=81$ では $\rad(abc)=30$）。したがって、この通りの $N$ はいつも存在するわけではない。論文によれば、実際の証明はこの評価を $H$ の任意に小さな定数倍の誤差つきで、整数ではなく各組ごとに3つの整数行列（probe）で実現し、多数の組を同時に使う [@openai2026abc, §1.6]。誤差を許すと結論は $R\ge(1-\delta)H-O(1)$ の形になり、$R\le(1-\eta)H$ となる組（$\eta>\delta$）が大きな $H$ で存在することと矛盾する。この段落は論文の概略の要約で、ここでは確かめていない。
+
+</Remark>
 
 <Remark title="位置づけ">
 

@@ -31,6 +31,7 @@ ids:
   - "wronskian-symmetric"
   - "abc-eta-form"
   - "distinct-root-count"
+  - "abc-arithmetic-saving"
   - "nonzero-integer-not-small"
   - "p-adic-absolute-value"
   - "p-adic-absolute-value-properties"
