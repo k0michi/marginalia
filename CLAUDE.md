@@ -60,6 +60,9 @@ A note's page shows what each block uses and where the block and its terms are u
 - One note per concept or topic. `content/notes/a/b.mdx` is the note `a/b`; `content/notes/a/index.mdx` is the note `a`, the parent of every note in the folder `a`. A folder must have its own `index.mdx`.
 - File and folder names are lowercase kebab-case, in English or romanised Japanese: `divisibility-theory/gcd.mdx`.
 - A parent note gives an overview of its folder: what the area is about and where to start.
+- A folder holds one area. When an area builds on a general theory, the general theory gets its own folder and the area's folder keeps only what is specific to it: link to the general notes and list them in `requires` instead of repeating them.
+- Dependencies between folders run one way. A note on a general theory does not mention the areas built on it; their notes point back to it.
+- Notes do not describe how folders are organised or what belongs where; those rules live in this guide.
 
 ### Frontmatter
 
@@ -142,6 +145,7 @@ Block ids are permanent. Self-assessment kept in the browser is stored under the
 - The owner's explanations are theirs. Fix mistakes and say why, but do not rewrite their wording or reasoning wholesale; suggest instead.
 - Check the mathematics. Write proofs that can be followed step by step, and mark anything uncertain in a `Remark` instead of stating it as fact.
 - Never invent references, page numbers or results. Cite only what has been checked.
+- State a result from an unrefereed paper as that paper's claim, with its citation, and prove only what you derive from it.
 - Prefer `[=?term=]` and a new small note to a long digression.
 
 ### Interactive components
