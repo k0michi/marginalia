@@ -1,0 +1,126 @@
+---
+title: p 進絶対値と積公式
+aliases: [p 進絶対値, 積公式]
+tags: [数論]
+requires: [整除]
+---
+
+素数 $p$ ごとに「$p$ で何回割れるか」を大きさとして測る絶対値。$p$ で何度も割れる数ほど小さい。普通の絶対値と全ての $p$ 進絶対値を掛けると $1$ になる（積公式）ので、$0$ でない有理数がどの物差しでも小さい、ということは起こらない。
+
+以下 $p$ は[=?素数=]を表す。
+
+## p 進付値
+
+<Definition id="p-adic-valuation" title="p 進付値">
+
+$0$ でない整数 $n$ について、$p^e$ が $n$ を[=割る=]ような最大の整数 $e\ge0$ を $n$ の <dfn lt="p 進付値">$p$ 進付値</dfn>といい、$\operatorname{ord}_p(n)$ と書く。$0$ でない有理数 $x=m/n$（$m,n$ は $0$ でない整数）には $\operatorname{ord}_p(x)=\operatorname{ord}_p(m)-\operatorname{ord}_p(n)$ と定める。
+
+</Definition>
+
+<Example title="72 の p 進付値">
+
+$72=2^3\cdot3^2$ なので $\operatorname{ord}_2(72)=3$、$\operatorname{ord}_3(72)=2$、$p\ge5$ では $\operatorname{ord}_p(72)=0$。$\operatorname{ord}_2(3/8)=0-3=-3$。
+
+</Example>
+
+<Lemma id="p-adic-valuation-multiplicative" title="p 進付値は積を和にする">
+
+$0$ でない整数 $m,n$ について $\operatorname{ord}_p(mn)=\operatorname{ord}_p(m)+\operatorname{ord}_p(n)$。特に、有理数の [=p 進付値=] は分数の表し方によらない。
+
+</Lemma>
+
+<Proof>
+
+$m=p^{e}u$、$n=p^{f}v$（$e=\operatorname{ord}_p(m)$、$f=\operatorname{ord}_p(n)$、$p\nmid u$、$p\nmid v$）とおくと $mn=p^{e+f}uv$。[=?Euclid の補題=]より $p\nmid uv$ なので、$p^{e+f+1}$ は $mn$ を割らない。よって $\operatorname{ord}_p(mn)=e+f$。
+
+後半：$m/n=m'/n'$ なら $mn'=m'n$ なので、前半より $\operatorname{ord}_p(m)+\operatorname{ord}_p(n')=\operatorname{ord}_p(m')+\operatorname{ord}_p(n)$。移項すれば $\operatorname{ord}_p(m)-\operatorname{ord}_p(n)=\operatorname{ord}_p(m')-\operatorname{ord}_p(n')$。
+
+</Proof>
+
+## p 進絶対値
+
+<Definition id="p-adic-absolute-value" title="p 進絶対値">
+
+有理数 $x$ の <dfn lt="p 進絶対値">$p$ 進絶対値</dfn>を、$x\ne0$ なら $|x|_p=p^{-\operatorname{ord}_p(x)}$、$x=0$ なら $|0|_p=0$ で定める。普通の絶対値は $|x|_\infty$ と書く。
+
+</Definition>
+
+<Example title="72 の大きさ">
+
+$|72|_2=1/8$、$|72|_3=1/9$、$p\ge5$ では $|72|_p=1$、そして $|72|_\infty=72$。$2^{100}$ は普通の絶対値では巨大だが、$|2^{100}|_2=2^{-100}$ はとても小さい。
+
+</Example>
+
+<Proposition id="p-adic-absolute-value-properties" title="p 進絶対値の性質">
+
+有理数 $x,y$ について次が成り立つ。
+
+1. $|xy|_p=|x|_p|y|_p$。
+2. $|x+y|_p\le\max(|x|_p,|y|_p)$。
+3. $x$ が整数なら $|x|_p\le1$。$p^e$ が整数 $x$ を[=割る=]ことと $|x|_p\le p^{-e}$ は同値。
+
+</Proposition>
+
+<Proof>
+
+1. どちらかが $0$ なら両辺 $0$。そうでなければ [[#p-adic-valuation-multiplicative]] より $\operatorname{ord}_p(xy)=\operatorname{ord}_p(x)+\operatorname{ord}_p(y)$ なので両辺は等しい。
+2. $x,y,x+y$ のどれかが $0$ なら明らか。そうでないとき、共通の分母 $n$ で $x=m/n$、$y=m'/n$ と表す。$e=\min(\operatorname{ord}_p(m),\operatorname{ord}_p(m'))$ とおくと、$p^e$ は $m$ と $m'$ を割るので $m+m'$ も割り、$\operatorname{ord}_p(m+m')\ge e$。$n$ で割ると $\operatorname{ord}_p(x+y)\ge\min(\operatorname{ord}_p(x),\operatorname{ord}_p(y))$ となり、$p^{-(\cdot)}$ をとれば主張を得る。
+3. $0$ でない整数では $\operatorname{ord}_p(x)\ge0$ なので $|x|_p\le1$。後半：$x=0$ なら両側とも成り立つ。$x\ne0$ のとき、$p^e\mid x$ なら定義の最大性から $e\le\operatorname{ord}_p(x)$。逆に $e\le\operatorname{ord}_p(x)$ なら $p^e$ は $p^{\operatorname{ord}_p(x)}$ を割り、それが $x$ を割る。$e\le\operatorname{ord}_p(x)$ は $|x|_p\le p^{-e}$ と同値。
+
+</Proof>
+
+<Remark>
+
+3 が言うように、$p$ 進絶対値では「$p$ の高い冪で割り切れる」ことが「小さい」ことになる。2 は普通の三角不等式 $|x+y|\le|x|+|y|$ より強い。
+
+</Remark>
+
+## 積公式
+
+<Theorem id="product-formula" title="積公式">
+
+$0$ でない有理数 $x$ について、$|x|_p\ne1$ となる $p$ は有限個で、
+
+$$
+|x|_\infty\prod_{p}|x|_p=1.
+$$
+
+対数をとれば $\log|x|_\infty+\sum_p\log|x|_p=0$。
+
+</Theorem>
+
+<Proof>
+
+$x=\pm m/n$（$m,n$ は正の整数）とする。[=?素因数分解=]により、$m$ と $n$ を割る素数は有限個で、$p$ がそのどちらも割らなければ $\operatorname{ord}_p(x)=0$、つまり $|x|_p=1$。素因数分解と [[#p-adic-valuation]] から
+
+$$
+|x|_\infty=\frac{m}{n}=\prod_p p^{\operatorname{ord}_p(m)-\operatorname{ord}_p(n)}=\prod_p p^{\operatorname{ord}_p(x)}.
+$$
+
+一方 $\prod_p|x|_p=\prod_p p^{-\operatorname{ord}_p(x)}$ なので、掛ければ $1$。
+
+</Proof>
+
+<Corollary id="nonzero-integer-not-small" title="0 でない整数はどこでも小さくはなれない">
+
+$N$ を $0$ でない整数、$S$ を素数の有限集合とする。このとき
+
+$$
+\log|N|_\infty+\sum_{p\in S}\log|N|_p\ge0.
+$$
+
+したがって、$\log|N|_\infty\le A$ かつ各 $p\in S$ で $\log|N|_p\le-B_p$ となる $N\ne0$ があれば、$A-\sum_{p\in S}B_p\ge0$ でなければならない。
+
+</Corollary>
+
+<Proof>
+
+[[#product-formula]] より $0=\log|N|_\infty+\sum_p\log|N|_p$。$N$ は整数なので [[#p-adic-absolute-value-properties]] の 3 より、$p\notin S$ の項は $\log|N|_p\le0$。したがって $0\le\log|N|_\infty+\sum_{p\in S}\log|N|_p$。後半はこれに仮定の評価を代入したもの。
+
+</Proof>
+
+<Remark>
+
+この系は「$N$ が $\prod_{p\in S}p^{e_p}$ で割り切れるなら $|N|\ge\prod_{p\in S}p^{e_p}$」という初等的な事実の言い換えでもある。積公式の形にしておくと、普通の絶対値と $p$ 進絶対値を同じ「[=?素点=]ごとの大きさ」として並べて扱える。[[openai-2026]] の証明の方針はこの形で書かれている。
+
+</Remark>

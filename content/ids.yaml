@@ -31,6 +31,12 @@ ids:
   - "wronskian-symmetric"
   - "abc-eta-form"
   - "distinct-root-count"
+  - "nonzero-integer-not-small"
+  - "p-adic-absolute-value"
+  - "p-adic-absolute-value-properties"
+  - "p-adic-valuation"
+  - "p-adic-valuation-multiplicative"
+  - "product-formula"
 
 renamed: {}
 
