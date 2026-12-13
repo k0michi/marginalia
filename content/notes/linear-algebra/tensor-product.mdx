@@ -230,13 +230,18 @@ $(v,w)\mapsto Lv\otimes Mw$ は [[#tensor-product-bilinear]] より双線形な�
 
 <Example title="辞書式の並べ方とブロック">
 
-辞書式の並べ方は、組 $(i,j)$ をまず $i$ で比べ、$i$ が同じなら $j$ で比べる順である。$m=2$、$n=2$ なら
+辞書式の並べ方は、組 $(i,j)$ をまず $i$ で比べ、$i$ が同じなら $j$ で比べる順である。$m=2$、$n=2$ なら $V\otimes W$ の元は $2\times2$ の配列で、[[#tensor-product-standard-basis]] より基底は1か所だけが $1$ の配列である。これを辞書式に並べると
 
 $$
-e_1\otimes f_1,\ e_1\otimes f_2,\ e_2\otimes f_1,\ e_2\otimes f_2
+\underset{e_1\otimes f_1}{\begin{pmatrix}1&0\\0&0\end{pmatrix}},\quad
+\underset{e_1\otimes f_2}{\begin{pmatrix}0&1\\0&0\end{pmatrix}},\quad
+\underset{e_2\otimes f_1}{\begin{pmatrix}0&0\\1&0\end{pmatrix}},\quad
+\underset{e_2\otimes f_2}{\begin{pmatrix}0&0\\0&1\end{pmatrix}}
 $$
 
-の順になる。$(L\otimes M)(e_i\otimes f_j)$ の $e'_a\otimes f'_b$ の係数は $L_{ai}M_{bj}$ なので（[[#linear-map-tensor-product]] の証明）、この順で並べると $L$ の各成分に $M$ を掛けたブロックが並ぶ。例えば
+の順で、$1$ の位置が配列を1行目から横に読む順に動く。つまり配列 $T$ を縦ベクトル $(T_{11},T_{12},T_{21},T_{22})$ に並べ直すことにあたる。
+
+$(L\otimes M)(e_i\otimes f_j)$ の $e'_a\otimes f'_b$ の係数は $L_{ai}M_{bj}$ なので（[[#linear-map-tensor-product]] の証明）、この順で並べると $L$ の各成分に $M$ を掛けたブロックが並ぶ。例えば
 
 $$
 L=\begin{pmatrix}1&2\\3&4\end{pmatrix},\quad
