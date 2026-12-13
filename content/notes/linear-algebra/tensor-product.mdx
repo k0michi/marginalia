@@ -13,16 +13,25 @@ requires: [ベクトル空間]
 
 <Definition id="vector-space-tensor-product" title="ベクトル空間のテンソル積">
 
-$V$ の[=基底=]を $e_1,\dots,e_m$、$W$ の基底を $f_1,\dots,f_n$ とする。写像 $T:\{1,\dots,m\}\times\{1,\dots,n\}\to k$ の全体は、値ごとの和とスカラー倍で $k$ [=ベクトル空間=]をなす（[[vector-space#functions-form-vector-space]]）。これを $V$ と $W$ の<dfn lt="空間のテンソル積">ベクトル空間のテンソル積</dfn>といい、$V\otimes W$ と書く。$T$ の $(i,j)$ での値を $T_{ij}$ と書く。
-
-1. $(i,j)$ で $1$、それ以外で $0$ をとる写像を $e_i\otimes f_j$ と書く。
-2. $v=\sum_ia_ie_i\in V$、$w=\sum_jb_jf_j\in W$ に対し、$(i,j)\mapsto a_ib_j$ で定まる写像を $v\otimes w$ と書き、この形の元を<dfn lt="純テンソル">単純テンソル</dfn>という。
+$V$ の[=基底=]を $e_1,\dots,e_m$、$W$ の基底を $f_1,\dots,f_n$ とする。写像 $T:\{1,\dots,m\}\times\{1,\dots,n\}\to k$ の全体は、値ごとの和とスカラー倍で $k$ [=ベクトル空間=]をなす（[[vector-space#functions-form-vector-space]]）。これを $V$ と $W$ の<dfn lt="空間のテンソル積">ベクトル空間のテンソル積</dfn>といい、$V\otimes W$ と書く。$T$ の $(i,j)$ での値を $T_{ij}$ と書く。$v=\sum_ia_ie_i\in V$、$w=\sum_jb_jf_j\in W$ に対し、$(i,j)\mapsto a_ib_j$ で定まる写像を $v\otimes w$ と書き、この形の元を<dfn lt="純テンソル">単純テンソル</dfn>という。
 
 </Definition>
 
+<Proposition id="tensor-product-standard-basis" title="テンソル積の標準基底">
+
+$e_i\otimes f_j$ は、$(i,j)$ で $1$、それ以外で $0$ をとる写像である。これら $mn$ 個は $V\otimes W$ の[=基底=]をなし、$T=\sum_{i,j}T_{ij}\,e_i\otimes f_j$。特に $\dim(V\otimes W)=\dim V\cdot\dim W$。
+
+</Proposition>
+
+<Proof>
+
+$e_i$ の係数は、[[vector-space#basis-coordinates-unique]] より $i$ 番目が $1$、他が $0$ である。$f_j$ も同様なので、[[#vector-space-tensor-product]] の写像 $(l,l')\mapsto a_lb_{l'}$ は $(l,l')=(i,j)$ のときだけ $1$ で、他は $0$ になる。残りは [[vector-space#indicator-basis]] から従う。
+
+</Proof>
+
 <Example title="数で計算する：掛け算の表">
 
-$V=k^2$（基底 $e_1,e_2$）、$W=k^3$（基底 $f_1,f_2,f_3$）とする。[[#vector-space-tensor-product|定義]]の基底は次の $6$ 個で、表の形に並べると見やすい。
+$V=k^2$（基底 $e_1,e_2$）、$W=k^3$（基底 $f_1,f_2,f_3$）とする。[[#tensor-product-standard-basis]] より $V\otimes W$ の基底は次の $6$ 個で、表の形に並べると見やすい。
 
 | | $f_1$ | $f_2$ | $f_3$ |
 | --- | --- | --- | --- |
@@ -71,7 +80,7 @@ $$
 
 <Remark>
 
-$V\otimes W$ の元 $T$ は、値を並べた $m\times n$ 配列 $(T_{ij})$ と同じものである。[[vector-space#indicator-basis]] より $e_i\otimes f_j$ は $V\otimes W$ の[=基底=]をなし、$T=\sum_{i,j}T_{ij}\,e_i\otimes f_j$ と書ける。特に $v\otimes w=\sum_{i,j}a_ib_j\,e_i\otimes f_j$。単純テンソル $v\otimes w$ の配列は $(a_ib_j)$、つまり行列 $ab^{\mathsf T}$。$\dim(V\otimes W)=\dim V\cdot\dim W$ で、次元は和ではなく積になる。
+$V\otimes W$ の元 $T$ は、値を並べた $m\times n$ 配列 $(T_{ij})$ と同じものである。[[#tensor-product-standard-basis]] の展開を $v\otimes w$ に使うと $v\otimes w=\sum_{i,j}a_ib_j\,e_i\otimes f_j$ で、その配列は $(a_ib_j)$、つまり行列 $ab^{\mathsf T}$。次元は和ではなく積になる。
 
 </Remark>
 
@@ -85,12 +94,21 @@ $$
 
 を与える。
 
-添字の組 $(i_x)_{x\in S}$（$1\le i_x\le n_x$）の全体を $I$ とする。写像 $T:I\to k$ の全体がなす $k$ [=ベクトル空間=]（[[vector-space#functions-form-vector-space]]）を $\bigotimes_{x\in S}V_x$ と書く。
-
-1. 組 $(i_x)_{x\in S}$ で $1$、それ以外で $0$ をとる写像を $\bigotimes_{x\in S}e^{x}_{i_x}$ と書く。
-2. $v_x=a^{x}_1e^{x}_1+\dots+a^{x}_{n_x}e^{x}_{n_x}\in V_x$（$x\in S$）に対し、$(i_x)_{x\in S}\mapsto\prod_{x\in S}a^{x}_{i_x}$ で定まる写像を $\bigotimes_{x\in S}v_x$ と書く。
+添字の組 $(i_x)_{x\in S}$（$1\le i_x\le n_x$）の全体を $I$ とする。写像 $T:I\to k$ の全体がなす $k$ [=ベクトル空間=]（[[vector-space#functions-form-vector-space]]）を $\bigotimes_{x\in S}V_x$ と書く。$v_x=a^{x}_1e^{x}_1+\dots+a^{x}_{n_x}e^{x}_{n_x}\in V_x$（$x\in S$）に対し、$(i_x)_{x\in S}\mapsto\prod_{x\in S}a^{x}_{i_x}$ で定まる写像を $\bigotimes_{x\in S}v_x$ と書く。
 
 </Definition>
+
+<Proposition id="iterated-tensor-standard-basis" title="多重テンソル積の標準基底">
+
+$\bigotimes_{x\in S}e^{x}_{i_x}$ は、組 $(i_x)_{x\in S}$ で $1$、それ以外で $0$ をとる写像である。これらは $\bigotimes_{x\in S}V_x$ の[=基底=]をなし、$\dim\bigotimes_{x\in S}V_x=\prod_{x\in S}\dim V_x$。
+
+</Proposition>
+
+<Proof>
+
+$e^{x}_{i_x}$ の係数は $i_x$ 番目が $1$、他が $0$ なので（[[vector-space#basis-coordinates-unique]]）、[[#iterated-tensor-product]] の積 $\prod_xa^{x}_{l_x}$ は、全ての $x$ で $l_x=i_x$ のときだけ $1$ で、他は $0$ になる。残りは [[vector-space#indicator-basis]] から従う。
+
+</Proof>
 
 <Example title="3点の場合：掛け算の立方体">
 

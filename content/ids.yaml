@@ -92,6 +92,8 @@ ids:
   - "indicator-basis"
   - "vector-space"
   - "vector-space-basis"
+  - "iterated-tensor-standard-basis"
+  - "tensor-product-standard-basis"
 
 renamed: {}
 
