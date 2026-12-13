@@ -22,7 +22,7 @@ The development server shows the same problems in an overlay.
 
 ## Deployment
 
-`.github/workflows/pages.yml` publishes to GitHub Pages when run manually.
+`.github/workflows/pages.yml` publishes to GitHub Pages on every push to `main`, or when run manually.
 It builds with `BASE_PATH=/<repository>/`; set `BASE_PATH` the same way to build for any other sub-path.
 
 ## Content
