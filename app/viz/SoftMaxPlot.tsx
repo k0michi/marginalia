@@ -1,5 +1,6 @@
 import { useId, useState } from "react";
 import { softMax, softMaxCurve, type Point } from "./softmax";
+import { Tex } from "./Tex";
 
 type Props = {
   /** Largest w on the slider. */
@@ -58,14 +59,14 @@ export function SoftMaxPlot({ maxW = 2, initialW = 0.5 }: Props) {
         <circle className="plot-point" cx={sx(0)} cy={sy(softMax([0, 0], w))} r={3.5} />
       </svg>
       <div className="plot-controls">
-        <label htmlFor={sliderId}>w = {w.toFixed(2)}</label>
+        <label htmlFor={sliderId}><Tex>{`w=${w.toFixed(2)}`}</Tex></label>
         <input id={sliderId} type="range" min={0} max={maxW} step={0.01} value={w} onChange={(event) => setW(Number(event.currentTarget.value))} />
       </div>
       <figcaption className="viz-caption">
-        <span className="plot-key plot-key-curve">soft<sub>w</sub>(x, 0)</span>
-        <span className="plot-key plot-key-max">max(x, 0)</span>
-        <span className="plot-key plot-key-bound">max(x, 0) + w log 2</span>
-        <span>x = 0 での値 w log 2 = {lift.toFixed(3)}</span>
+        <span className="plot-key plot-key-curve"><Tex>{String.raw`\operatorname{soft}_w(x,0)`}</Tex></span>
+        <span className="plot-key plot-key-max"><Tex>{String.raw`\max(x,0)`}</Tex></span>
+        <span className="plot-key plot-key-bound"><Tex>{String.raw`\max(x,0)+w\log2`}</Tex></span>
+        <span><Tex>x=0</Tex> での値 <Tex>{String.raw`w\log2=` + lift.toFixed(3)}</Tex></span>
       </figcaption>
     </figure>
   );
