@@ -127,3 +127,36 @@ test("term problems", async () => {
     'Undefined term "環"; write [=?環=] until it is defined',
   ]);
 });
+
+test("blocks use what they and their proofs link to or take terms from", async () => {
+  const wiki = await loadWiki(await fixture({
+    "notes/a.mdx": note("title: A", [
+      '<Definition id="coprime">\n\n<dfn>互いに素</dfn>\n\n</Definition>',
+      '<Theorem id="t">\n\n[=互いに素=]なら\n\n</Theorem>',
+      "<Example>\n\n[[#t]] と [[#coprime]]\n\n</Example>",
+    ].join("\n\n")),
+    "notes/b.mdx": note("title: B", [
+      '<Lemma id="l">\n\nx\n\n</Lemma>',
+      "<Proof>\n\n[[a#t]] と [[a]] と [=互いに素=]\n\n</Proof>",
+      "[[a#coprime]] outside any block",
+    ].join("\n\n")),
+  }));
+  const uses = (slug: string) => wiki.notes.get(slug)!.blocks.map(({ id, uses }) => [id, uses ?? []]);
+  assert.deepEqual(uses("a"), [
+    ["coprime", []],
+    ["t", [{ slug: "a", id: "coprime" }]],
+    ["example-3", [{ slug: "a", id: "t" }, { slug: "a", id: "coprime" }]],
+  ]);
+  assert.deepEqual(uses("b"), [
+    ["l", [{ slug: "a", id: "t" }, { slug: "a", id: "coprime" }]],
+    [undefined, []],
+  ]);
+  assert.deepEqual(wiki.resolveTerm("互いに素"), { slug: "a", id: "dfn-互いに素", block: "coprime" });
+});
+
+test("circular use is reported", async () => {
+  const found = await problems({
+    "notes/a.mdx": note("title: A", '<Theorem id="p">\n\n[[#q]]\n\n</Theorem>\n\n<Theorem id="q">\n\nx\n\n</Theorem>\n\n<Proof>\n\n[[#p]]\n\n</Proof>'),
+  });
+  assert.deepEqual(found, ["Circular use: a#p → a#q → a#p"]);
+});

@@ -4,7 +4,7 @@ import path from "node:path";
 import { parse as parseYaml } from "yaml";
 import { analyze, parseNote, type Analysis } from "./analyze.ts";
 import { WikiError, type Problem } from "./errors.ts";
-import { findAnchor, type Note, type NoteMeta, type Reference, type WikiIndex } from "./model.ts";
+import { findAnchor, type BlockRef, type Note, type NoteMeta, type Reference, type WikiIndex } from "./model.ts";
 
 export type Wiki = {
   index: WikiIndex;
@@ -14,8 +14,11 @@ export type Wiki = {
   /** Resolves a slug, title or alias to a slug. */
   resolve(name: string): string | undefined;
   /** Finds where a term is defined. */
-  resolveTerm(name: string): { slug: string; id: string } | undefined;
+  resolveTerm(name: string): TermTarget | undefined;
 };
+
+/** Where a term is defined: its anchor and the block it is defined in, if any. */
+export type TermTarget = { slug: string; id: string; block?: string };
 
 export const contentPaths = (root: string) => ({
   dir: path.join(root, "content"),
@@ -95,21 +98,21 @@ export async function loadWiki(root: string): Promise<Wiki> {
     parent: parentOf(slug),
     ...meta,
     headings: analysis.headings,
-    blocks: analysis.blocks,
+    blocks: analysis.blocks.map((block) => ({ ...block })),
     links: [],
     citations: [],
-    terms: analysis.terms,
+    terms: analysis.terms.map(({ owner, ...term }) => withBlock(term, blockIdAt(analysis, owner))),
     wanted: [],
   }]));
 
   // Every name of a term is defined once in the whole wiki.
-  const termNames = new Map<string, { slug: string; id: string }>();
-  for (const { slug, file, analysis } of sources) {
-    for (const term of analysis.terms) {
+  const termNames = new Map<string, TermTarget>();
+  for (const { slug, file } of sources) {
+    for (const term of notes.get(slug)!.terms) {
       for (const name of new Set(term.names.map(normalize))) {
         const other = termNames.get(name);
         if (other) problems.push({ file, line: term.line, message: `Term "${name}" is also defined in ${other.slug}` });
-        else termNames.set(name, { slug, id: term.id });
+        else termNames.set(name, withBlock({ slug, id: term.id }, term.block));
       }
     }
   }
@@ -143,7 +146,24 @@ export async function loadWiki(root: string): Promise<Wiki> {
     note.citations = [...new Set([...(meta.paper ? [meta.paper] : []), ...cited])];
   }
 
-  problems.push(...findCycles(notes, (slug) => fileOf.get(slug)!));
+  for (const { slug, analysis } of sources) collectUses(notes.get(slug)!, analysis, notes, resolve, resolveTerm);
+
+  problems.push(...findCycles(
+    [...notes.keys()],
+    (slug) => notes.get(slug)!.requires,
+    (cycle) => ({ file: fileOf.get(cycle[0])!, message: `Prerequisite cycle: ${cycle.join(" → ")}` }),
+  ));
+  const blockKey = ({ slug, id }: BlockRef) => `${slug}#${id}`;
+  const blocks = new Map([...notes.values()].flatMap((note) =>
+    note.blocks.flatMap((block) => block.id ? [[blockKey({ slug: note.slug, id: block.id }), { note, block }] as const] : [])));
+  problems.push(...findCycles(
+    [...blocks.keys()],
+    (key) => (blocks.get(key)!.block.uses ?? []).map(blockKey),
+    (cycle) => {
+      const { note, block } = blocks.get(cycle[0])!;
+      return { file: fileOf.get(note.slug)!, line: block.line, message: `Circular use: ${cycle.join(" → ")}` };
+    },
+  ));
   if (problems.length > 0) throw new WikiError(problems);
 
   const index: WikiIndex = { notes: [...notes.values()], bibliography };
@@ -183,21 +203,56 @@ function resolveLinks(
   });
 }
 
-function findCycles(notes: Map<string, Note>, fileOf: (slug: string) => string): Problem[] {
+// Leaves the key out rather than storing undefined.
+const withBlock = <T extends object>(value: T, block?: string): T & { block?: string } =>
+  (block === undefined ? value : { ...value, block });
+
+const blockIdAt = (analysis: Analysis, index?: number) => (index === undefined ? undefined : analysis.blocks[index].id);
+
+/**
+ * A numbered block uses the blocks that it or its proof links to, and the
+ * blocks that define the terms it references.
+ */
+function collectUses(
+  note: Note,
+  analysis: Analysis,
+  notes: Map<string, Note>,
+  resolve: (name: string) => string | undefined,
+  resolveTerm: (name: string) => TermTarget | undefined,
+) {
+  const uses = new Map<number, Map<string, BlockRef>>();
+  const add = (owner: number | undefined, target: BlockRef) => {
+    if (owner === undefined || (target.slug === note.slug && target.id === note.blocks[owner].id)) return;
+    if (!uses.has(owner)) uses.set(owner, new Map());
+    uses.get(owner)!.set(`${target.slug}#${target.id}`, target);
+  };
+  for (const { target, anchor, owner } of analysis.links) {
+    const slug = target ? resolve(target) : note.slug;
+    const found = slug && anchor !== undefined ? findAnchor(notes.get(slug)!, anchor) : undefined;
+    if (found?.type === "block" && found.block.number !== undefined) add(owner, { slug: slug!, id: anchor! });
+  }
+  for (const { term, wanted, owner } of analysis.termRefs) {
+    const found = wanted ? undefined : resolveTerm(term);
+    if (found?.block) add(owner, { slug: found.slug, id: found.block });
+  }
+  for (const [owner, targets] of uses) note.blocks[owner].uses = [...targets.values()];
+}
+
+/** Reports one problem for each cycle found by following `next` from every node. */
+function findCycles(nodes: string[], next: (node: string) => string[], problem: (cycle: string[]) => Problem): Problem[] {
   const problems: Problem[] = [];
   const state = new Map<string, "visiting" | "done">();
-  const visit = (slug: string, trail: string[]) => {
-    if (state.get(slug) === "done") return;
-    if (state.get(slug) === "visiting") {
-      const cycle = [...trail.slice(trail.indexOf(slug)), slug];
-      problems.push({ file: fileOf(slug), message: `Prerequisite cycle: ${cycle.join(" → ")}` });
+  const visit = (node: string, trail: string[]) => {
+    if (state.get(node) === "done") return;
+    if (state.get(node) === "visiting") {
+      problems.push(problem([...trail.slice(trail.indexOf(node)), node]));
       return;
     }
-    state.set(slug, "visiting");
-    for (const next of notes.get(slug)!.requires) visit(next, [...trail, slug]);
-    state.set(slug, "done");
+    state.set(node, "visiting");
+    for (const following of next(node)) visit(following, [...trail, node]);
+    state.set(node, "done");
   };
-  for (const slug of notes.keys()) visit(slug, []);
+  for (const node of nodes) visit(node, []);
   return problems;
 }
 

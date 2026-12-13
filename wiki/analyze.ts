@@ -1,5 +1,5 @@
 import GithubSlugger from "github-slugger";
-import type { Root } from "mdast";
+import type { Node, Root } from "mdast";
 import type { MdxJsxAttribute, MdxJsxFlowElement, MdxJsxTextElement } from "mdast-util-mdx-jsx";
 import type {} from "mdast-util-to-hast";
 import { toString } from "mdast-util-to-string";
@@ -23,23 +23,31 @@ const parser = unified().use(remarkParse).use(remarkMdx).use(markdownPlugins);
 export const parseNote = (source: string): Root => parser.parse(source);
 
 type Located<T> = T & { line?: number };
+/** `owner` is the index in `blocks` of the numbered block the item is part of, if any. */
+type Owned<T> = T & { owner?: number };
 
 export type Analysis = {
   frontmatter: unknown;
   headings: Heading[];
   blocks: Block[];
-  links: Located<WikiLinkSyntax>[];
+  links: Owned<Located<WikiLinkSyntax>>[];
   citations: Located<CitationItem>[];
-  terms: Term[];
-  termRefs: Located<TermSyntax>[];
+  terms: Owned<Term>[];
+  termRefs: Owned<Located<TermSyntax>>[];
   problems: Problem[];
 };
 
 const blockId = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 /**
- * Collects what the index needs from a parsed note. Heading ids and block
- * numbers are also written into the tree so compiled output matches the index.
+ * Collects what the index needs from a parsed note. Heading ids, block
+ * numbers and block ids are also written into the tree so compiled output
+ * matches the index.
+ *
+ * Links and terms inside a numbered block belong to it; those in a proof
+ * belong to the numbered block before the proof, the statement it proves.
+ * A numbered block without an id gets one from its kind and number, such as
+ * `example-4`, so that the blocks using it can be linked back to.
  */
 export function analyze(tree: Root, file: string): Analysis {
   const analysis: Analysis = { frontmatter: {}, headings: [], blocks: [], links: [], citations: [], terms: [], termRefs: [], problems: [] };
@@ -48,9 +56,14 @@ export function analyze(tree: Root, file: string): Analysis {
   const defined = new Set<string>();
   const used: { name: string; line?: number }[] = [];
   let counter = 0;
+  // The block each node belongs to, set for parents before their children.
+  const ownerOf = new Map<Node, number>();
+  let statement: number | undefined;
 
-  visit(tree, (node) => {
+  visit(tree, (node, _index, parent) => {
     const line = node.position?.start.line;
+    const owner = parent && ownerOf.get(parent);
+    if (owner !== undefined) ownerOf.set(node, owner);
     switch (node.type) {
       case "yaml":
         try {
@@ -79,7 +92,7 @@ export function analyze(tree: Root, file: string): Analysis {
       case "mdxJsxFlowElement":
       case "mdxJsxTextElement": {
         if (node.name === "dfn") {
-          analysis.terms.push(readTerm(node, slugger, report));
+          analysis.terms.push({ ...readTerm(node, slugger, report), owner });
           break;
         }
         if (!node.name || !/^[A-Z]/.test(node.name)) break;
@@ -91,6 +104,14 @@ export function analyze(tree: Root, file: string): Analysis {
         if (blockKinds[block.kind].numbered) {
           block.number = ++counter;
           node.attributes.push({ type: "mdxJsxAttribute", name: "number", value: String(block.number) });
+          if (block.id === undefined) {
+            block.id = `${block.kind.toLowerCase()}-${block.number}`;
+            node.attributes.push({ type: "mdxJsxAttribute", name: "id", value: block.id });
+          }
+          statement = analysis.blocks.length;
+          ownerOf.set(node, statement);
+        } else if (statement !== undefined) {
+          ownerOf.set(node, statement);
         }
         analysis.blocks.push(block);
         break;
@@ -98,9 +119,9 @@ export function analyze(tree: Root, file: string): Analysis {
       case "text":
         try {
           for (const segment of scan(node.value)) {
-            if (segment.type === "link") analysis.links.push({ ...segment, line });
+            if (segment.type === "link") analysis.links.push({ ...segment, line, owner });
             if (segment.type === "cite") analysis.citations.push(...segment.items.map((item) => ({ ...item, line })));
-            if (segment.type === "term") analysis.termRefs.push({ ...segment, line });
+            if (segment.type === "term") analysis.termRefs.push({ ...segment, line, owner });
           }
         } catch (error) {
           report((error as Error).message, line);

@@ -16,11 +16,21 @@ export type BlockKind = keyof typeof blockKinds;
 
 export const isBlockKind = (name: string): name is BlockKind => Object.hasOwn(blockKinds, name);
 
-/** `line` is where the item starts in the note, so headings and blocks can be listed in order. */
-export type Block = { kind: BlockKind; id?: string; number?: number; title?: string; line?: number };
+/** A block in a note, as a link target. */
+export type BlockRef = { slug: string; id: string };
+
+/**
+ * `line` is where the item starts in the note, so headings and blocks can be listed in order.
+ * Every numbered block has an id. `uses` are the blocks it and its proof
+ * link to or take terms from.
+ */
+export type Block = { kind: BlockKind; id?: string; number?: number; title?: string; line?: number; uses?: BlockRef[] };
 export type Heading = { id: string; depth: number; text: string; line?: number };
-/** A term defined with <dfn>; `names` are every form it can be referenced by. */
-export type Term = { id: string; text: string; names: string[]; line?: number };
+/**
+ * A term defined with <dfn>; `names` are every form it can be referenced by.
+ * `block` is the id of the block that defines it, if any.
+ */
+export type Term = { id: string; text: string; names: string[]; line?: number; block?: string };
 
 export type Reference = {
   author: string;
