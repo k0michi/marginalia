@@ -2,6 +2,7 @@
 title: テンソルと制限
 aliases: [テンソルの制限, 切断ランク]
 tags: [テンソル, 線形代数]
+requires: [ベクトル空間のテンソル積]
 ---
 
 [[数論的テンソル幾何]]の土台になる線形代数。テンソルを「添字がたくさんある配列」とみなし、添字の置き場所（点）ごとに線形写像を掛ける操作を考える。行列のランクは、この操作で増えない量の一番簡単な例である。
@@ -12,7 +13,7 @@ tags: [テンソル, 線形代数]
 
 <Definition id="tensor-on-points" title="点の上のテンソル">
 
-各点 $x\in S$ に基底つきの有限次元 $k$ ベクトル空間 $V_x$ を与えたとき、$\bigotimes_{x\in S}V_x$ の元を $S$ 上の<dfn lt="テンソル">点の上のテンソル</dfn>という。基底で成分表示すると、$T$ は添字の組 $(i_x)_{x\in S}$ を受け取る配列 $T(i_x:x\in S)$ である。全ての $V_x$ が $1$ 次元のとき、$T$ はただの数（スカラー）である。
+各点 $x\in S$ に基底つきの有限次元 $k$ ベクトル空間 $V_x$ を与えたとき、[[tensor-product#iterated-tensor-product|多重テンソル積]] $\bigotimes_{x\in S}V_x$ の元を $S$ 上の<dfn lt="テンソル">点の上のテンソル</dfn>という。基底で成分表示すると、$T$ は添字の組 $(i_x)_{x\in S}$ を受け取る配列 $T(i_x:x\in S)$ である。全ての $V_x$ が $1$ 次元のとき、$T$ はただの数（スカラー）である。
 
 </Definition>
 
@@ -74,7 +75,7 @@ $S=A\sqcup B$（$A,B$ はどちらも空でない）を $S$ の切断という�
 
 <Proof>
 
-$L_A=\bigotimes_{x\in A}L_x$、$L_B=\bigotimes_{x\in B}L_x$（クロネッカー積）とおく。
+$L_A=\bigotimes_{x\in A}L_x$、$L_B=\bigotimes_{x\in B}L_x$（[=クロネッカー積=]）とおく。
 
 1. 成分の式から $M^{A|B}_{LT}=L_AM^{A|B}_TL_B^{\mathsf T}$。行列の積の階数は各因子の階数以下なので主張が従う。
 2. 行と列の並べ方を揃えると $M^{A|B}_{T\otimes T'}=M^{A|B}_T\otimes M^{A|B}_{T'}$（クロネッカー積）。階数 $r$ の行列は可逆行列 $P,Q$ と $D=\begin{pmatrix}I_r&0\\0&0\end{pmatrix}$ で $PDQ$ と表せる。$X=PDQ$、$X'=P'D'Q'$ なら $X\otimes X'=(P\otimes P')(D\otimes D')(Q\otimes Q')$ で、可逆行列のクロネッカー積は可逆、$D\otimes D'$ の階数は $rr'$。
