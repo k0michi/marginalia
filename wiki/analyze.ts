@@ -61,7 +61,7 @@ export function analyze(tree: Root, file: string): Analysis {
         const text = toString(node);
         const id = slugger.slug(text);
         node.data = { ...node.data, hProperties: { ...node.data?.hProperties, id } };
-        analysis.headings.push({ id, depth: node.depth, text });
+        analysis.headings.push({ id, depth: node.depth, text, line });
         break;
       }
       case "mdxjsEsm":
@@ -117,8 +117,8 @@ function readBlock(
   kind: Block["kind"],
   report: (message: string, line?: number) => void,
 ): Block {
-  const block: Block = { kind };
   const line = node.position?.start.line;
+  const block: Block = { kind, line };
   for (const attribute of node.attributes) {
     if (attribute.type !== "mdxJsxAttribute" || typeof attribute.value !== "string") {
       report(`<${kind}> attributes must be plain strings`, line);

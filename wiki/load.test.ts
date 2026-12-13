@@ -40,7 +40,8 @@ test("builds an index with numbering, links and citations", async () => {
   const base = wiki.notes.get("base")!;
   assert.deepEqual(base.blocks.map(({ kind, number }) => [kind, number]),
     [["Definition", 1], ["Proof", undefined], ["Theorem", 2]]);
-  assert.deepEqual(base.headings, [{ id: "準備", depth: 2, text: "準備" }]);
+  assert.deepEqual(base.headings, [{ id: "準備", depth: 2, text: "準備", line: 6 }]);
+  assert.deepEqual(base.blocks.map(({ line }) => line), [8, 14, 20]);
   assert.deepEqual(base.citations, ["smith"]);
   const top = wiki.notes.get("top")!;
   assert.deepEqual(top.requires, ["base"]);

@@ -16,8 +16,9 @@ export type BlockKind = keyof typeof blockKinds;
 
 export const isBlockKind = (name: string): name is BlockKind => Object.hasOwn(blockKinds, name);
 
-export type Block = { kind: BlockKind; id?: string; number?: number; title?: string };
-export type Heading = { id: string; depth: number; text: string };
+/** `line` is where the item starts in the note, so headings and blocks can be listed in order. */
+export type Block = { kind: BlockKind; id?: string; number?: number; title?: string; line?: number };
+export type Heading = { id: string; depth: number; text: string; line?: number };
 
 export type Reference = {
   author: string;
