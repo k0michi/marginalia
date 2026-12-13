@@ -34,10 +34,10 @@ $$
 
 <Example id="juxtaposed-two-matrices" title="2つの行列を並べる">
 
-$X=\begin{pmatrix}1&2\\3&4\end{pmatrix}$ を $\{a,b\}$ 上の、$Y=\begin{pmatrix}5&6\\7&8\end{pmatrix}$ を $\{c,d\}$ 上のテンソルとみる。テンソルを、点ごとに1本の足をもつ箱で描くと、[=並べた積=] $X\boxtimes Y$ は2つの箱を何もつながずに置いたもので、足は $a,b,c,d$ の4本ある。
+$X=\begin{pmatrix}1&2\\3&4\end{pmatrix}$ を $\{a,b\}$ 上の、$Y=\begin{pmatrix}5&6\\7&8\end{pmatrix}$ を $\{c,d\}$ 上のテンソルとみる。図では、テンソルを箱で描き、そのテンソルが載っている点ごとに、箱から線を1本出す。線は、その点の添字を表す。$X$ は点 $a,b$ の上にあるので線が2本、$Y$ も2本である。[=並べた積=] $X\boxtimes Y$ は2つの箱を何もつながずに置いたもので、線は $a,b,c,d$ の4本ある。
 
 <figure className="leg-figure">
-<svg viewBox="0 0 360 64" role="img" aria-label="X と Y を並べた図。足 a, b をもつ箱 X と、足 c, d をもつ箱 Y がつながらずに並ぶ" style={{width: "100%", maxWidth: "22rem", display: "block", margin: "0 auto"}}>
+<svg viewBox="0 0 360 64" role="img" aria-label="X と Y を並べた図。線 a, b を出す箱 X と、線 c, d を出す箱 Y がつながらずに並ぶ" style={{width: "100%", maxWidth: "22rem", display: "block", margin: "0 auto"}}>
 <text x="28" y="39" textAnchor="middle" fill="currentColor" fontStyle="italic" fontSize="22" fontFamily="KaTeX_Main, serif">a</text>
 <line x1="40" y1="32" x2="90" y2="32" stroke="currentColor" strokeWidth="1.5" />
 <rect x="90" y="17" width="40" height="30" fill="none" stroke="currentColor" strokeWidth="1.5" />
@@ -112,12 +112,12 @@ $\{a,d\}$ の添字の組 $(i,l)$ で、[[#tensor-contraction]] と [[#juxtapose
 
 </Proof>
 
-<Example id="contraction-joins-legs" title="足をつなぐ">
+<Example id="contraction-joins-legs" title="線をつなぐ">
 
-[[#juxtaposed-two-matrices]] の $X\boxtimes Y$ を $b,c$ で縮約するのは、足 $b$ と足 $c$ をつないで添字を同じ $j$ にし、$j$ について足すことである。つないだ足は外から見えなくなり、残る足は $a,d$ の2本になる。
+[[#juxtaposed-two-matrices]] の $X\boxtimes Y$ を $b,c$ で縮約するのは、図では、線 $b$ と線 $c$ を1本につなぎ、両方の添字を同じ $j$ にして、$j$ について足すことである。つないだ線は両端が箱なので外に出ておらず、外に出ている線は $a,d$ の2本になる。結果が点 $a,d$ の上のテンソルになることと対応している。
 
 <figure className="leg-figure">
-<svg viewBox="0 0 360 64" role="img" aria-label="足 b と c をつないだ図。箱 X と箱 Y が添字 j の線で結ばれ、外に足 a, d が残る" style={{width: "100%", maxWidth: "22rem", display: "block", margin: "0 auto"}}>
+<svg viewBox="0 0 360 64" role="img" aria-label="線 b と c をつないだ図。箱 X と箱 Y が添字 j の線で結ばれ、外に線 a, d が残る" style={{width: "100%", maxWidth: "22rem", display: "block", margin: "0 auto"}}>
 <text x="38" y="39" textAnchor="middle" fill="currentColor" fontStyle="italic" fontSize="22" fontFamily="KaTeX_Main, serif">a</text>
 <line x1="50" y1="32" x2="100" y2="32" stroke="currentColor" strokeWidth="1.5" />
 <rect x="100" y="17" width="40" height="30" fill="none" stroke="currentColor" strokeWidth="1.5" />
@@ -140,7 +140,7 @@ $$
 \end{aligned}
 $$
 
-で、全体は $\begin{pmatrix}19&22\\43&50\end{pmatrix}=XY$ になる。[[#contraction-trace|トレース]]は、1つの行列の2本の足を互いにつなぐ場合である。
+で、全体は $\begin{pmatrix}19&22\\43&50\end{pmatrix}=XY$ になる。[[#contraction-trace|トレース]]は、1つの行列から出る2本の線を互いにつなぐ場合である。
 
 </Example>
 
