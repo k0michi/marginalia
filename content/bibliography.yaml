@@ -36,3 +36,10 @@ openai2026adelic:
   year: 2026
   venue: OpenAI Math Release preprint, December 11, 2026 edition
   url: https://github.com/openai/math/blob/main/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf
+
+strassen1969gaussian:
+  author: V. Strassen
+  title: Gaussian elimination is not optimal
+  year: 1969
+  venue: Numerische Mathematik 13(4), 354–356
+  doi: 10.1007/BF02165411

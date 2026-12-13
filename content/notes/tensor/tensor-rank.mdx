@@ -1,0 +1,141 @@
+---
+title: テンソルのランク
+aliases: [テンソルランク, 行列乗算テンソル]
+tags: [テンソル, 線形代数]
+requires: [テンソルと制限]
+---
+
+行列の階数は「階数 $1$ の行列何個の和で書けるか」とも言える。これを点が3つ以上のテンソルに広げたものがテンソルのランクである。行列の積を計算するのに要る掛け算の回数は、行列乗算テンソルのランクで測れる。
+
+以下 $k$ は体、$S$ は空でない有限集合とする。
+
+## ランク
+
+<Definition id="tensor-rank" title="テンソルのランク">
+
+$S$ 上の[=テンソル=] $T$ について、$T=\sum_{j=1}^{r}\bigotimes_{x\in S}v^{(j)}_x$（$v^{(j)}_x\in V_x$）と[=単純テンソル=] $r$ 個の和で書ける最小の $r$ を、$T$ の<dfn lt="ランク">テンソルのランク</dfn> $\operatorname{R}(T)$ という。零テンソルのランクは $0$ とする。
+
+</Definition>
+
+<Proposition id="matrix-rank-is-tensor-rank" title="2点ならランクは行列の階数">
+
+$S=\{a,b\}$ のとき、$T$ の[=テンソルのランク=]は、$T$ を行列とみたときの階数に等しい。
+
+</Proposition>
+
+<Proof>
+
+[[linear-algebra/tensor-product#simple-tensor-rank-one]] より、単純テンソルは階数 $1$ 以下の行列である。行列の階数は和について劣加法的なので、単純テンソル $r$ 個の和の階数は $r$ 以下で、階数 $\le\operatorname R(T)$。逆に階数 $r$ の行列は階数 $1$ の行列 $r$ 個の和で、階数 $1$ の行列は縦ベクトルと横ベクトルの積、つまり単純テンソルなので、$\operatorname R(T)\le$ 階数。
+
+</Proof>
+
+<Proposition id="cut-rank-at-most-rank" title="切断ランクはランク以下">
+
+全ての切断 $A|B$ について $\operatorname{rk}_{A|B}(T)\le\operatorname R(T)$。
+
+</Proposition>
+
+<Proof>
+
+単純テンソル $\bigotimes_{x\in S}v_x$ の行列 $M^{A|B}$ の成分は、行の組での $\prod_{x\in A}$ の値と列の組での $\prod_{x\in B}$ の値の積なので、$M^{A|B}$ は縦ベクトルと横ベクトルの積で、階数は $1$ 以下である。$T$ が単純テンソル $r$ 個の和なら、$M^{A|B}_T$ は階数 $1$ 以下の行列 $r$ 個の和で、[=切断ランク=]は $r$ 以下。
+
+</Proof>
+
+<Proposition id="rank-restriction-monotone" title="ランクは制限で増えない">
+
+$\operatorname R(LT)\le\operatorname R(T)$。
+
+</Proposition>
+
+<Proof>
+
+$T=\sum_{j=1}^{r}\bigotimes_xv^{(j)}_x$ なら、[=制限=]は線形なので、[[tensor-restriction#restriction-of-simple-tensors]] より $LT=\sum_{j=1}^{r}\bigotimes_xL_xv^{(j)}_x$ で、単純テンソル $r$ 個の和である。
+
+</Proof>
+
+<Example title="共有ラベルのランク">
+
+[[tensor-restriction#shared-label-tensor]] の $D_S(q)=\sum_{j=1}^{q}\bigotimes_{x\in S}e_j$ は単純テンソル $q$ 個の和なので $\operatorname R(D_S(q))\le q$。$S$ が2点以上なら、切断 $\{a\}|(S\setminus\{a\})$ の行列は、行 $j$ が列 $(j,\dots,j)$ にだけ $1$ をもつので階数 $q$ で、[[#cut-rank-at-most-rank]] より $\operatorname R(D_S(q))\ge q$。よって $\operatorname R(D_S(q))=q$。
+
+</Example>
+
+## 行列乗算テンソル
+
+<Definition id="matrix-multiplication-tensor" title="行列乗算テンソル">
+
+$n\ge1$ とし、$S=\{a,b,c\}$ の各点に、$n$ 次正方行列の空間 $k^{n\times n}$ を、行列単位 $E_{ij}$（$(i,j)$ 成分だけが $1$）を基底として置く。
+
+$$
+\langle n,n,n\rangle=\sum_{i,j,l=1}^{n}E_{ij}\otimes E_{jl}\otimes E_{li}
+$$
+
+を $n$ 次の<dfn>行列乗算テンソル</dfn>という。
+
+</Definition>
+
+<Remark>
+
+$\langle n,n,n\rangle$ の各項 $E_{ij}\otimes E_{jl}\otimes E_{li}$ は、積 $AB$ の $(i,l)$ 成分 $\sum_jA_{ij}B_{jl}$ の1つの項 $A_{ij}B_{jl}$ に当たる。3つ目の添字を $(l,i)$ と逆順にしておくと、$a,b,c$ を巡回的に入れ替えても形が変わらない。$\langle n,n,n\rangle$ を単純テンソル $r$ 個の和に書くことは、$n$ 次の行列の積を $r$ 回の掛け算（それぞれ「$A$ の成分の線形結合」×「$B$ の成分の線形結合」）で計算する方法に当たる。定義どおりの計算は $n^3$ 回である。
+
+</Remark>
+
+<Proposition id="matrix-multiplication-cut-rank" title="行列乗算テンソルの切断ランク">
+
+$\langle n,n,n\rangle$ の3つの切断の[=切断ランク=]は全て $n^2$ で、$n^2\le\operatorname R(\langle n,n,n\rangle)\le n^3$。
+
+</Proposition>
+
+<Proof>
+
+上限は定義の和が $n^3$ 項であることから。切断 $\{a\}|\{b,c\}$ の行列を考える。行 $(i,j)$ は、列 $\bigl((j,l),(l,i)\bigr)$（$l=1,\dots,n$）にだけ $1$ をもつ。列 $\bigl((p,q),(r,s)\bigr)$ は $p=j$、$s=i$ から行 $(i,j)$ を決めるので、異なる行の $1$ は異なる列にあり、$n^2$ 個の行は[=線形独立=]である。よって切断ランクは $n^2$。他の2つの切断も、$a,b,c$ を巡回的に入れ替えれば同じ。下限は [[#cut-rank-at-most-rank]] から。
+
+</Proof>
+
+<Proposition id="strassen-rank-seven" title="Strassen の掛け算">
+
+$\operatorname R(\langle2,2,2\rangle)\le7$ [@strassen1969gaussian]。
+
+</Proposition>
+
+<Proof>
+
+$2$ 次の行列 $A=(A_{ij})$、$B=(B_{ij})$ について
+
+$$
+\begin{aligned}
+M_1&=(A_{11}+A_{22})(B_{11}+B_{22}),\\
+M_2&=(A_{21}+A_{22})B_{11},\\
+M_3&=A_{11}(B_{12}-B_{22}),\\
+M_4&=A_{22}(B_{21}-B_{11}),\\
+M_5&=(A_{11}+A_{12})B_{22},\\
+M_6&=(A_{21}-A_{11})(B_{11}+B_{12}),\\
+M_7&=(A_{12}-A_{22})(B_{21}+B_{22})
+\end{aligned}
+$$
+
+とおくと、展開して比べれば
+
+$$
+\begin{aligned}
+(AB)_{11}&=M_1+M_4-M_5+M_7,\\
+(AB)_{12}&=M_3+M_5,\\
+(AB)_{21}&=M_2+M_4,\\
+(AB)_{22}&=M_1-M_2+M_3+M_6.
+\end{aligned}
+$$
+
+$M_r=\bigl(\sum u_{ij}A_{ij}\bigr)\bigl(\sum v_{jl}B_{jl}\bigr)$ に、$U_r=\sum u_{ij}E_{ij}$、$V_r=\sum v_{jl}E_{jl}$、$W_r=\sum_{(i,l)}w_{il}E_{li}$（$w_{il}$ は $(AB)_{il}$ の式での $M_r$ の係数）を対応させると、上の等式は $A$、$B$ の成分の多項式として恒等的に成り立つので、両辺の $A_{ij}B_{jl}$ の係数を比べて
+
+$$
+\langle2,2,2\rangle=\sum_{r=1}^{7}U_r\otimes V_r\otimes W_r.
+$$
+
+これは単純テンソル $7$ 個の和である。
+
+</Proof>
+
+<Remark>
+
+[[#matrix-multiplication-cut-rank]] の下限は $4$ で、Strassen の掛け算の $7$ とは開きがある。$2$ 次の場合の正確なランクや、大きな $n$ での $\operatorname R(\langle n,n,n\rangle)$ の増え方は、ここでは扱わない。
+
+</Remark>

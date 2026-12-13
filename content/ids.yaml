@@ -103,6 +103,18 @@ ids:
   - "disjoint-union-of-subsets"
   - "disjoint-union-size"
   - "restriction-of-simple-tensors"
+  - "cut-rank-at-most-rank"
+  - "matrix-multiplication-cut-rank"
+  - "matrix-multiplication-tensor"
+  - "matrix-rank-is-tensor-rank"
+  - "rank-restriction-monotone"
+  - "strassen-rank-seven"
+  - "tensor-rank"
+  - "contraction-of-simple-tensors"
+  - "juxtaposed-tensor-product"
+  - "matrix-product-as-contraction"
+  - "tensor-contraction"
+  - "tensors-on-few-points"
 
 renamed: {}
 

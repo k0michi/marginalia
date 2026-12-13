@@ -1,0 +1,87 @@
+---
+title: 縮約
+aliases: [テンソルの縮約, contraction]
+tags: [テンソル, 線形代数]
+requires: [テンソルと制限]
+---
+
+2つの点の添字を等しくして足し合わせ、その2点を取り除く操作。行列のトレースと行列の積は、どちらも縮約で書ける。
+
+以下 $k$ は体とする。
+
+## 並べた積と縮約
+
+<Definition id="juxtaposed-tensor-product" title="並べた積">
+
+[=非交和=] $S=A\sqcup B$ について、$A$ 上の[=テンソル=] $X\in\bigotimes_{x\in A}V_x$ と $B$ 上のテンソル $Y\in\bigotimes_{x\in B}V_x$ から、$S$ 上のテンソル $X\boxtimes Y$ を、添字の組 $i=(i_x)_{x\in S}$ について
+
+$$
+\begin{aligned}
+&(X\boxtimes Y)(i)\\
+&=X\bigl((i_x)_{x\in A}\bigr)\,Y\bigl((i_x)_{x\in B}\bigr)
+\end{aligned}
+$$
+
+で定め、$X$ と $Y$ の<dfn>並べた積</dfn>という。
+
+</Definition>
+
+<Remark>
+
+[[tensor-restriction#tensor-product-and-direct-sum]] の[=テンソル積=]は同じ点の集合の上の2つのテンソルを各点で掛けるが、[=並べた積=]は別々の点の上のテンソルを並べて1つにする。$X,Y$ が単純テンソルなら $X\boxtimes Y$ も単純テンソルで、各点のベクトルを並べたものである。
+
+</Remark>
+
+<Definition id="tensor-contraction" title="縮約">
+
+有限集合 $S$ の相異なる2点 $a,b$ に同じ次元 $n$ の空間 $V_a,V_b$ が置かれているとする。$S$ 上の[=テンソル=] $T$ に対し、$S'=S\setminus\{a,b\}$ が空でないとき、$S'$ 上のテンソル $C_{ab}T$ を、$S'$ の添字の組 $i'$ について
+
+$$
+(C_{ab}T)(i')=\sum_{j=1}^{n}T(i',\,i_a=j,\,i_b=j)
+$$
+
+で定める。ここで右辺は、$S'$ の点では $i'$ の添字、$a$ と $b$ では添字 $j$ をとる組での $T$ の成分である。$S=\{a,b\}$ のときは $C_{ab}T=\sum_{j=1}^{n}T(j,j)\in k$ とする。$C_{ab}T$ を $T$ の $a,b$ での<dfn lt="テンソルの縮約">縮約</dfn>という。
+
+</Definition>
+
+<Example title="トレース">
+
+$S=\{a,b\}$ なら $T$ は $n$ 次正方行列で、$C_{ab}T=\sum_jT(j,j)=\operatorname{tr}T$ である。例えば $T=\begin{pmatrix}2&3\\5&7\end{pmatrix}$ なら $C_{ab}T=2+7=9$。
+
+</Example>
+
+<Proposition id="contraction-of-simple-tensors" title="単純テンソルの縮約">
+
+$v_x=\sum_ia^{x}_ie^{x}_i$（$x\in S$）について
+
+$$
+C_{ab}\Bigl(\bigotimes_{x\in S}v_x\Bigr)=\Bigl(\sum_{j=1}^{n}a^{a}_ja^{b}_j\Bigr)\bigotimes_{x\in S'}v_x.
+$$
+
+$S=\{a,b\}$ のときは右辺の単純テンソルを $1$ と読む。
+
+</Proposition>
+
+<Proof>
+
+$\bigotimes_xv_x$ の値は $\prod_xa^{x}_{i_x}$ なので、$i'$ での縮約は $\sum_j\bigl(\prod_{x\in S'}a^{x}_{i'_x}\bigr)a^{a}_ja^{b}_j$。これは右辺の $i'$ での値である。
+
+</Proof>
+
+<Proposition id="matrix-product-as-contraction" title="行列の積は縮約">
+
+$S=\{a,b,c,d\}$、$V_a=k^m$、$V_b=V_c=k^n$、$V_d=k^p$ とし、$m\times n$ 行列 $X$ を $\{a,b\}$ 上の、$n\times p$ 行列 $Y$ を $\{c,d\}$ 上のテンソルとみる。$C_{bc}(X\boxtimes Y)$ は、$\{a,d\}$ 上のテンソルとして行列の積 $XY$ に等しい。
+
+</Proposition>
+
+<Proof>
+
+$\{a,d\}$ の添字の組 $(i,l)$ で、[[#tensor-contraction]] と [[#juxtaposed-tensor-product]] より $\bigl(C_{bc}(X\boxtimes Y)\bigr)(i,l)=\sum_{j=1}^{n}X(i,j)\,Y(j,l)=(XY)_{il}$。
+
+</Proof>
+
+<Remark title="縮約と制限">
+
+$a$ と $b$ を1つの点 $o$ にまとめ、そこに $V_a\otimes V_b$ を置くと、$T$ は $S'\cup\{o\}$ 上のテンソルとみなせる。このとき縮約は、点 $o$ で線形写像 $V_a\otimes V_b\to k$、$e_i\otimes e_j\mapsto[i=j]$（$i=j$ なら $1$、違えば $0$）を、他の点で恒等写像を掛ける[=制限=]で、点 $o$ には $1$ 次元の空間 $k$ が残る。[[tensor-restriction#tensors-on-few-points]] の項目 5 のとおり、$1$ 次元の点はないのと同じなので、これは $S'$ 上の $C_{ab}T$ と同じものである。
+
+</Remark>
