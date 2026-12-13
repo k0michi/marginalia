@@ -6,5 +6,6 @@ export default [
   route("graph/blocks", "routes/graph-blocks.tsx"),
   route("terms", "routes/terms.tsx"),
   route("marks", "routes/marks.tsx"),
+  route("about", "routes/about.tsx"),
   route("notes/*", "routes/note.tsx"),
 ] satisfies RouteConfig;
