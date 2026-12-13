@@ -158,6 +158,10 @@ dfn.preview-target { background: var(--highlight); }
 .block-uses summary:hover { color: var(--text); }
 .block-uses .count { margin-inline-start: .35rem; font-size: inherit; }
 .block-uses p { margin: .15rem 0 .2rem; }
+.block-uses dl { margin: .15rem 0 .2rem; }
+.block-uses dl > div { display: flex; gap: .6rem; }
+.block-uses dt { flex: none; color: var(--muted); }
+.block-uses dd { margin: 0; }
 .block-uses a { text-decoration: none; }
 .block-uses a:hover { text-decoration: underline; }
 .block .block { background: color-mix(in srgb, var(--bg) 55%, transparent); }
@@ -230,6 +234,16 @@ dfn.preview-target { background: var(--highlight); }
 /* Terms: definitions, references to them, and terms not defined yet */
 dfn { font-style: normal; font-weight: 700; }
 dfn:is(:target, .is-target) { background: var(--highlight); }
+.dfn-anchor { position: relative; }
+.dfn-anchor dfn { cursor: pointer; }
+.dfn-anchor dfn:hover { text-decoration: underline dotted var(--muted); text-underline-offset: .2em; }
+.dfn-panel { position: absolute; top: calc(100% + .3rem); left: 0; z-index: 30; display: block; width: max-content; max-width: min(24rem, 80vw); padding: .5rem .7rem; color: var(--text); background: var(--bg); border: 1px solid var(--rule); box-shadow: 0 10px 28px rgb(0 0 0 / .16); font-family: var(--font-sans); font-size: .8rem; font-weight: 400; line-height: 1.6; text-indent: 0; }
+.dfn-panel-head { display: block; margin-bottom: .2rem; color: var(--muted); }
+.dfn-panel .count { margin-inline-start: .35rem; font-size: inherit; }
+.dfn-panel-list { display: block; }
+.dfn-panel a, .block-uses a { text-decoration: none; }
+.dfn-panel a:hover { text-decoration: underline; }
+.usage-count { color: var(--muted); }
 .term-ref { color: inherit; text-decoration: underline dotted var(--link); text-decoration-thickness: 1.5px; text-underline-offset: .2em; }
 .term-ref:hover { color: var(--link); }
 .term-undefined { color: light-dark(#a3361e, #f19a80); text-decoration: underline dashed; text-underline-offset: .2em; cursor: help; }

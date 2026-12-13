@@ -1,6 +1,6 @@
 import { createContext, useContext, type ReactNode } from "react";
-import { Link } from "react-router";
-import { blockLabel, getBlock, getNote, linkText, notePath, usersOf, type BlockRef } from "~/wiki";
+import { blockLabel, blockUsages, getNote, linkText, referencesFrom, type BlockRef } from "~/wiki";
+import { TargetLinks, UsageLinks } from "./Usages";
 import type { BlockKind } from "../../wiki/model.ts";
 
 /** The slug of the note being rendered, for blocks to find themselves in the index. */
@@ -20,30 +20,32 @@ function Block({ kind, id, title, number, children }: BlockProps & { kind: Block
   </section>;
 }
 
-/** What the block (with its proof) uses and where it is used, both closed until opened. */
+/**
+ * What the block (with its proof) refers to, and where the block and each
+ * term it defines are referenced; both closed until opened.
+ */
 function BlockUses({ self }: { self: BlockRef }) {
-  const uses = getBlock(self)?.block.uses ?? [];
-  const usedBy = usersOf(self);
-  if (uses.length === 0 && usedBy.length === 0) return null;
+  const uses = referencesFrom(self);
+  const groups = blockUsages(self);
+  const total = groups.reduce((sum, { usages }) => sum + usages.length, 0);
+  if (uses.length === 0 && total === 0) return null;
+  // Group by target only when something other than the block itself is referenced.
+  const grouped = groups.length > 1 || groups[0]?.target.id !== self.id;
   return <div className="block-uses">
-    {uses.length > 0 && <UseList label="使う" from={self.slug} refs={uses} />}
-    {usedBy.length > 0 && <UseList label="使われる" from={self.slug} refs={usedBy} />}
+    {uses.length > 0 && <details>
+      <summary>使う<span className="count">{uses.length}</span></summary>
+      <p><TargetLinks from={self.slug} refs={uses} /></p>
+    </details>}
+    {total > 0 && <details>
+      <summary>使われる<span className="count">{total}</span></summary>
+      {grouped
+        ? <dl>{groups.map(({ target, usages }) => <div key={target.id}>
+          <dt>{linkText(getNote(self.slug)!, getNote(self.slug)!, target.id)}</dt>
+          <dd><UsageLinks from={self.slug} usages={usages} /></dd>
+        </div>)}</dl>
+        : <p><UsageLinks from={self.slug} usages={groups[0].usages} /></p>}
+    </details>}
   </div>;
-}
-
-function UseList({ label, from, refs }: { label: string; from: string; refs: BlockRef[] }) {
-  return <details>
-    <summary>{label}<span className="count">{refs.length}</span></summary>
-    <p><BlockLinks from={from} refs={refs} /></p>
-  </details>;
-}
-
-function BlockLinks({ from, refs }: { from: string; refs: BlockRef[] }) {
-  const note = getNote(from)!;
-  return refs.map((ref, index) => <span key={`${ref.slug}#${ref.id}`}>
-    {index > 0 && "、"}
-    <Link to={notePath(ref.slug, ref.id)}>{linkText(note, getNote(ref.slug)!, ref.id)}</Link>
-  </span>);
 }
 
 const block = (kind: BlockKind) => (props: BlockProps) => <Block kind={kind} {...props} />;

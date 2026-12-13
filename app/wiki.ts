@@ -1,7 +1,7 @@
 import index from "virtual:wiki";
-import type { Block, BlockRef, Note } from "../wiki/model.ts";
+import type { BlockRef, Note } from "../wiki/model.ts";
 
-export { blockLabel, linkText, notePath, type Block, type BlockRef, type Note, type Reference } from "../wiki/model.ts";
+export { blockLabel, linkText, notePath, type Block, type BlockRef, type Use, type Note, type Reference } from "../wiki/model.ts";
 
 export const byTitle = (a: Note, b: Note) => a.title.localeCompare(b.title, "ja");
 
@@ -60,12 +60,37 @@ export const allBlocks = notes.flatMap((note) =>
   note.blocks.filter((block) => block.id && block.number !== undefined).map((block) => ({ note, block })));
 
 const blockKey = ({ slug, id }: BlockRef) => `${slug}#${id}`;
-const byKey = new Map(allBlocks.map((entry) => [blockKey({ slug: entry.note.slug, id: entry.block.id! }), entry]));
-export const getBlock = (ref: BlockRef): { note: Note; block: Block } | undefined => byKey.get(blockKey(ref));
 
-const users = Map.groupBy(
-  allBlocks.flatMap(({ note, block }) => (block.uses ?? []).map((used) => ({ used, user: { slug: note.slug, id: block.id! } }))),
-  ({ used }) => blockKey(used),
+const usesTo = Map.groupBy(
+  notes.flatMap((note) => note.uses.map((use) => ({ note, use }))),
+  ({ use }) => blockKey(use.to),
 );
-/** Blocks that use this one, in reading order of their notes. */
-export const usersOf = (ref: BlockRef): BlockRef[] => (users.get(blockKey(ref)) ?? []).map(({ user }) => user);
+
+/** A place a block or term is referenced from: a block, a section or the top of a note. */
+export type Usage = { slug: string; block?: string; section?: string; count: number };
+
+/** Where a block or term is referenced, each place once with how often. */
+export function usagesOf(ref: BlockRef): Usage[] {
+  const places = new Map<string, Usage>();
+  for (const { note, use } of usesTo.get(blockKey(ref)) ?? []) {
+    const key = `${note.slug}#${use.from ?? use.section ?? ""}`;
+    const place = places.get(key);
+    if (place) place.count++;
+    else places.set(key, { slug: note.slug, block: use.from, section: use.section, count: 1 });
+  }
+  return [...places.values()];
+}
+
+/** References to a block itself and to each term it defines, leaving out the unreferenced. */
+export function blockUsages(ref: BlockRef) {
+  const terms = getNote(ref.slug)!.terms.filter((term) => term.block === ref.id);
+  return [ref.id, ...terms.map((term) => term.id)]
+    .map((id) => ({ target: { slug: ref.slug, id }, usages: usagesOf({ slug: ref.slug, id }) }))
+    .filter(({ usages }) => usages.length > 0);
+}
+
+/** The blocks and terms a block (with its proof) refers to, each once. */
+export function referencesFrom(ref: BlockRef): BlockRef[] {
+  const targets = new Map(getNote(ref.slug)!.uses.filter((use) => use.from === ref.id).map(({ to }) => [blockKey(to), to]));
+  return [...targets.values()];
+}
