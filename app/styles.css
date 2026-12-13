@@ -1,0 +1,76 @@
+:root {
+  --text: #1f1f1f;
+  --muted: #666;
+  --rule: #ddd;
+  --link: #1d4f8a;
+  --definition: #1d4f8a;
+  --statement: #333;
+  --soft: #f5f5f3;
+  /* Interactive notes use these, so reduced motion turns every animation off at once. */
+  --motion-fast: 150ms;
+  --motion-slow: 300ms;
+  font-family: system-ui, "Hiragino Sans", "Yu Gothic UI", sans-serif;
+  color: var(--text);
+  background: #fff;
+  line-height: 1.8;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --motion-fast: 0ms; --motion-slow: 0ms; }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+a { color: var(--link); text-underline-offset: .16em; }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+
+.site-header { border-bottom: 1px solid var(--rule); }
+.site-header-inner, .shell { width: min(46rem, calc(100% - 2rem)); margin-inline: auto; }
+.site-header-inner { display: flex; align-items: baseline; gap: 1.5rem; padding-block: .6rem; font-size: .9rem; }
+.site-name { color: inherit; font-weight: 700; text-decoration: none; }
+.site-header nav { display: flex; gap: 1rem; }
+.site-header nav a[aria-current="page"] { color: inherit; text-decoration: none; }
+.shell { padding-block: 2rem 5rem; }
+
+h1, h2, h3 { line-height: 1.4; }
+h1 { margin: 0 0 .5rem; font-size: 1.8rem; }
+h2 { margin: 2.25rem 0 .75rem; font-size: 1.3rem; }
+h3 { margin: 1.75rem 0 .5rem; font-size: 1.1rem; }
+p, ul, ol { margin: .75rem 0; }
+ul, ol { padding-inline-start: 1.4rem; }
+
+/* Note page */
+.note-meta { margin: .25rem 0; color: var(--muted); font-size: .9rem; }
+.tags { display: flex; flex-wrap: wrap; gap: .25rem .75rem; }
+.prerequisites, .toc { margin: 1.25rem 0; font-size: .9rem; }
+.prerequisites { display: flex; gap: .75rem; padding: .5rem .75rem; background: var(--soft); }
+.nav-label { color: var(--muted); white-space: nowrap; }
+.prerequisites ol { display: flex; flex-wrap: wrap; gap: 0 .4rem; margin: 0; padding: 0; list-style: none; }
+.prerequisites li + li::before { content: "→"; margin-inline-end: .4rem; color: var(--muted); }
+.prerequisites a:not(.direct) { color: var(--muted); }
+.toc ol { margin: 0; padding-inline-start: 1.2rem; }
+.toc .depth-3 { margin-inline-start: 1rem; list-style: circle; }
+
+.prose .katex-display { overflow-x: auto; overflow-y: hidden; padding-block: .25rem; }
+.prose table { border-collapse: collapse; margin: 1rem 0; font-size: .92rem; }
+.prose :is(td, th) { padding: .3rem .6rem; border: 1px solid var(--rule); text-align: left; }
+
+/* Mathematical blocks */
+.block { margin: 1.5rem 0; padding: .1rem 0 .1rem 1rem; border-inline-start: 3px solid var(--rule); }
+.block > :last-child { margin-bottom: 0; }
+.block-head { margin: 0 0 .25rem; }
+.block-label { font-weight: 700; }
+.block-title { color: var(--muted); }
+.block-definition { border-color: var(--definition); }
+.block-theorem, .block-proposition, .block-lemma, .block-corollary { border-color: var(--statement); }
+.block-conjecture { border-inline-start-style: dashed; border-color: var(--statement); }
+.block-proof { border-color: transparent; }
+.block-proof .block-label { font-weight: 400; font-style: italic; }
+.block-proof > :last-child::after { content: "∎"; float: right; color: var(--muted); }
+:target { scroll-margin-top: 1rem; }
+.block:is(:target, .is-target) { background: var(--soft); }
+
+.cite { white-space: nowrap; }
+.references ol { font-size: .9rem; }
+.references li:target { background: var(--soft); }
+.related { margin-top: 3rem; border-top: 1px solid var(--rule); }
+.note-links { padding-inline-start: 1.2rem; }

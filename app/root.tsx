@@ -1,5 +1,8 @@
 import type { ReactNode } from "react";
-import { Links, Meta, Outlet, Scripts, ScrollRestoration } from "react-router";
+import { isRouteErrorResponse, Link, Links, Meta, NavLink, Outlet, Scripts, ScrollRestoration } from "react-router";
+import "katex/dist/katex.min.css";
+import "./styles.css";
+import type { Route } from "./+types/root";
 
 export function Layout({ children }: { children: ReactNode }) {
   return <html lang="ja">
@@ -10,7 +13,16 @@ export function Layout({ children }: { children: ReactNode }) {
       <Links />
     </head>
     <body>
-      {children}
+      <header className="site-header">
+        <div className="site-header-inner">
+          <Link to="/" className="site-name">数学 Wiki</Link>
+          <nav aria-label="サイト">
+            <NavLink to="/" end>索引</NavLink>
+            <NavLink to="/graph">依存グラフ</NavLink>
+          </nav>
+        </div>
+      </header>
+      <main className="shell">{children}</main>
       <ScrollRestoration />
       <Scripts />
     </body>
@@ -19,4 +31,12 @@ export function Layout({ children }: { children: ReactNode }) {
 
 export default function App() {
   return <Outlet />;
+}
+
+export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
+  const message = isRouteErrorResponse(error) ? String(error.data) : (error as Error)?.message ?? "エラー";
+  return <>
+    <h1>{message}</h1>
+    <p><Link to="/">索引へ</Link></p>
+  </>;
 }
