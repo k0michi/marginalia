@@ -1,19 +1,27 @@
+/*
+ * Colours are tokens defined with light-dark(): they follow the system
+ * setting unless the theme toggle sets data-theme on <html>.
+ */
 :root {
-  --text: #1f1f1f;
-  --muted: #666;
-  --rule: #ddd;
-  --link: #1d4f8a;
-  --definition: #1d4f8a;
-  --statement: #333;
-  --soft: #f5f5f3;
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #0f1217);
+  --surface: light-dark(#f6f7f9, #161a21);
+  --text: light-dark(#1b1f24, #e6e9ee);
+  --muted: light-dark(#5b6470, #9aa3af);
+  --rule: light-dark(#e3e7ec, #272d36);
+  --link: light-dark(#2155c0, #80a8ff);
+  --accent-text: light-dark(#ffffff, #0f1217);
+  --highlight: light-dark(#fff6d6, #3a3214);
   /* Interactive notes use these, so reduced motion turns every animation off at once. */
   --motion-fast: 150ms;
   --motion-slow: 300ms;
-  font-family: system-ui, "Hiragino Sans", "Yu Gothic UI", sans-serif;
+  font-family: system-ui, "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", sans-serif;
   color: var(--text);
-  background: #fff;
+  background: var(--bg);
   line-height: 1.8;
 }
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
 @media (prefers-reduced-motion: reduce) {
   :root { --motion-fast: 0ms; --motion-slow: 0ms; }
 }
@@ -42,7 +50,7 @@ ul, ol { padding-inline-start: 1.4rem; }
 .note-meta { margin: .25rem 0; color: var(--muted); font-size: .9rem; }
 .tags { display: flex; flex-wrap: wrap; gap: .25rem .75rem; }
 .prerequisites, .toc { margin: 1.25rem 0; font-size: .9rem; }
-.prerequisites { display: flex; gap: .75rem; padding: .5rem .75rem; background: var(--soft); }
+.prerequisites { display: flex; gap: .75rem; padding: .5rem .75rem; background: var(--surface); }
 .nav-label { color: var(--muted); white-space: nowrap; }
 .prerequisites ol { display: flex; flex-wrap: wrap; gap: 0 .4rem; margin: 0; padding: 0; list-style: none; }
 .prerequisites li + li::before { content: "→"; margin-inline-end: .4rem; color: var(--muted); }
@@ -60,26 +68,23 @@ ul, ol { padding-inline-start: 1.4rem; }
 .block-head { margin: 0 0 .25rem; }
 .block-label { font-weight: 700; }
 .block-title { color: var(--muted); }
-.block-definition { border-color: var(--definition); }
-.block-theorem, .block-proposition, .block-lemma, .block-corollary { border-color: var(--statement); }
-.block-conjecture { border-inline-start-style: dashed; border-color: var(--statement); }
 .block-proof { border-color: transparent; }
 .block-proof .block-label { font-weight: 400; font-style: italic; }
 .block-proof > :last-child::after { content: "∎"; float: right; color: var(--muted); }
 :target { scroll-margin-top: 1rem; }
-.block:is(:target, .is-target) { background: var(--soft); }
+.block:is(:target, .is-target) { outline: 2px solid var(--link); outline-offset: 2px; }
 
 .cite { white-space: nowrap; }
 .references ol { font-size: .9rem; }
-.references li:target { background: var(--soft); }
+.references li:target { background: var(--highlight); }
 .related { margin-top: 3rem; border-top: 1px solid var(--rule); }
 .note-links { padding-inline-start: 1.2rem; }
 
 /* Index */
-.search { width: 100%; padding: .45rem .6rem; font: inherit; border: 1px solid var(--rule); border-radius: 2px; }
+.search { width: 100%; padding: .45rem .6rem; font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--rule); border-radius: 6px; }
 .tag-filter { display: flex; flex-wrap: wrap; gap: .4rem; }
 .tag-filter button { padding: .05rem .5rem; font: inherit; font-size: .85rem; color: var(--link); background: none; border: 1px solid var(--rule); border-radius: 2px; cursor: pointer; }
-.tag-filter button[aria-pressed="true"] { color: #fff; background: var(--link); border-color: var(--link); }
+.tag-filter button[aria-pressed="true"] { color: var(--accent-text); background: var(--link); border-color: var(--link); }
 .count { color: var(--muted); font-size: .85rem; }
 .index { padding: 0; list-style: none; }
 .index li { display: flex; flex-wrap: wrap; gap: 0 .75rem; padding-block: .3rem; border-bottom: 1px solid var(--rule); }
@@ -88,10 +93,14 @@ ul, ol { padding-inline-start: 1.4rem; }
 /* Dependency graph */
 .graph { overflow-x: auto; margin: 1.5rem 0; }
 .graph svg { display: block; max-width: none; margin-inline: auto; }
-.graph-edge { fill: none; stroke: #aaa; stroke-width: 1.2; }
-.graph-arrow { fill: #aaa; }
-.graph-node rect { fill: #fff; stroke: var(--rule); transition: stroke var(--motion-fast); }
+.graph-edge { fill: none; stroke: var(--muted); stroke-width: 1.2; }
+.graph-arrow { fill: var(--muted); }
+.graph-node rect { fill: var(--bg); stroke: var(--rule); transition: stroke var(--motion-fast); }
 .graph-node text { fill: var(--link); }
 .graph-node:hover rect, .graph-node:focus-visible rect { stroke: var(--link); }
 .graph-node.is-current rect { fill: var(--link); stroke: var(--link); }
-.graph-node.is-current text { fill: #fff; }
+.graph-node.is-current text { fill: var(--accent-text); }
+
+.icon-button { display: inline-grid; place-items: center; width: 2.25rem; height: 2.25rem; padding: 0; color: var(--muted); background: none; border: 1px solid transparent; border-radius: 6px; cursor: pointer; }
+.icon-button:hover { color: var(--text); border-color: var(--rule); }
+.site-header .icon-button { margin-left: auto; align-self: center; }
