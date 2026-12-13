@@ -1,0 +1,81 @@
+/** Data model shared by the build-time index and the client. */
+
+export const blockKinds = {
+  Definition: { label: "定義", numbered: true },
+  Theorem: { label: "定理", numbered: true },
+  Proposition: { label: "命題", numbered: true },
+  Lemma: { label: "補題", numbered: true },
+  Corollary: { label: "系", numbered: true },
+  Conjecture: { label: "予想", numbered: true },
+  Example: { label: "例", numbered: true },
+  Remark: { label: "注意", numbered: true },
+  Proof: { label: "証明", numbered: false },
+} as const;
+
+export type BlockKind = keyof typeof blockKinds;
+
+export const isBlockKind = (name: string): name is BlockKind => Object.hasOwn(blockKinds, name);
+
+export type Block = { kind: BlockKind; id?: string; number?: number; title?: string };
+export type Heading = { id: string; depth: number; text: string };
+
+export type Reference = {
+  author: string;
+  title: string;
+  year: number;
+  venue?: string;
+  url?: string;
+  doi?: string;
+  arxiv?: string;
+};
+
+export type NoteMeta = {
+  title: string;
+  aliases: string[];
+  tags: string[];
+  /** Slugs of notes that should be understood first. */
+  requires: string[];
+  /** Bibliography key of the paper this note reads, if it is a paper note. */
+  paper?: string;
+};
+
+export type Note = NoteMeta & {
+  slug: string;
+  headings: Heading[];
+  blocks: Block[];
+  /** Slugs of other notes this note links to. */
+  links: string[];
+  /** Bibliography keys in citation order. */
+  citations: string[];
+};
+
+export type WikiIndex = {
+  notes: Note[];
+  bibliography: Record<string, Reference>;
+};
+
+export const notePath = (slug: string, anchor?: string) =>
+  `/notes/${slug}${anchor ? `#${anchor}` : ""}`;
+
+export function blockLabel(block: Block) {
+  const { label } = blockKinds[block.kind];
+  return block.number === undefined ? label : `${label} ${block.number}`;
+}
+
+export function findAnchor(note: Note, anchor: string) {
+  const block = note.blocks.find((entry) => entry.id === anchor);
+  if (block) return { type: "block" as const, block };
+  const heading = note.headings.find((entry) => entry.id === anchor);
+  if (heading) return { type: "heading" as const, heading };
+  return undefined;
+}
+
+/** Default text for a link from one note to another note or to an anchor in it. */
+export function linkText(from: Note, to: Note, anchor?: string) {
+  const found = anchor === undefined ? undefined : findAnchor(to, anchor);
+  if (!found) return to.title;
+  const local = from.slug === to.slug;
+  if (found.type === "heading") return local ? found.heading.text : `${to.title} § ${found.heading.text}`;
+  const label = blockLabel(found.block);
+  return local ? label : `${label}（${found.block.title ?? to.title}）`;
+}
