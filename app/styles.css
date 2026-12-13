@@ -53,6 +53,10 @@ a { color: var(--link); text-underline-offset: .16em; }
   min-height: 100vh;
 }
 .topbar { grid-column: 1 / -1; position: sticky; top: 0; z-index: 20; display: grid; grid-template-columns: subgrid; align-items: center; height: 3.25rem; background: var(--bg); border-bottom: 1px solid var(--rule); }
+/* Frosted glass: the text scrolling under the bar shows through, blurred. */
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .topbar { background: color-mix(in srgb, var(--bg) 68%, transparent); -webkit-backdrop-filter: blur(14px) saturate(1.6); backdrop-filter: blur(14px) saturate(1.6); }
+}
 .topbar-start { grid-column: 2; justify-self: end; display: flex; align-items: center; gap: .5rem; width: 100%; max-width: var(--side); }
 .site-name { color: inherit; font-weight: 700; text-decoration: none; }
 .search-button { grid-column: 3; }
