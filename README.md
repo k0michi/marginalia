@@ -1,4 +1,4 @@
-# Math Wiki
+# Marginalia
 
 A personal mathematics wiki built from MDX notes with React Router and KaTeX.
 
