@@ -1,0 +1,61 @@
+---
+title: 素点
+aliases: [place]
+tags: [数論]
+requires: [p 進絶対値と積公式, 数体]
+---
+
+体の上の「大きさの測り方」を一つずつ数えたもの。$\mathbb Q$ では普通の絶対値と各素数 $p$ の [=p 進絶対値=]の全体で、[[p-adic-absolute-value#product-formula]] や[=高さ=]の定義に出てくる和 $\sum_v$ は素点にわたる和である。素数を「点」とみなす見方（[[p-adic-absolute-value|p 進絶対値のノート]]の多項式との類似）に、無限遠の点を一つ加えたものと思えばよい。
+
+## Q の素点
+
+<Definition id="rational-place" title="有理数体の素点">
+
+$\mathbb Q$ の<dfn lt="素点">素点</dfn>とは、記号 $\infty$ と各[=?素数=] $p$ のことである。素点 $v$ に対し、$v=\infty$ なら普通の絶対値、$v=p$ なら [=p 進絶対値=] を $|\cdot|_v$ と書く。
+
+</Definition>
+
+<Example title="積公式を素点で書く">
+
+[[p-adic-absolute-value#product-formula]] は、$0$ でない有理数 $x$ について $\prod_v|x|_v=1$（$v$ は $\mathbb Q$ の全ての[=素点=]）と書ける。$x=-12$ なら $|x|_\infty=12$、$|x|_2=1/4$、$|x|_3=1/3$、他は $1$ で、積は $1$。
+
+</Example>
+
+<Remark title="なぜ「点」なのか">
+
+[[p-adic-absolute-value|p 進絶対値のノート]]の多項式との類似では、素数 $p$ が点 $\alpha\in\mathbb C$ に、普通の絶対値が無限遠点 $\infty$ にあたった。多項式の世界では $\mathbb C$ に $\infty$ を加えた射影直線で零点と極の個数がつり合う。整数の世界でも、素数に $\infty$ を加えた全体で[[p-adic-absolute-value#product-formula|積公式]]が成り立つ。素点はこの「点」の全体である。
+
+</Remark>
+
+## 数体の素点
+
+<Definition id="number-field-place" title="数体の素点">
+
+[=数体=] $K$ の[=素点=]を次のように定める。$K=\mathbb Q$ なら [[#rational-place]] に一致する。
+
+- <dfn>無限素点</dfn>：実[=埋め込み=] $\sigma$ の一つ一つと、虚埋め込みの組 $\{\sigma,\bar\sigma\}$ の一つ一つ。$|x|_v=|\sigma(x)|$ と定め、局所次数を実なら $n_v=1$、虚なら $n_v=2$ とする。
+- <dfn>有限素点</dfn>：[=整数環=] $\mathcal O_K$ の $0$ でない[=?素イデアル=] $\mathfrak p$ の一つ一つ。$\mathfrak p\cap\mathbb Z=p\mathbb Z$ となる素数 $p$ がただ一つあり、$\mathfrak p$ は $p$ の上にあるという。
+
+</Definition>
+
+<Remark title="数体の素点の性質（ここでは証明しない）">
+
+- 有限素点 $\mathfrak p$ には、$\mathbb Q$ 上では [=p 進絶対値=] $|\cdot|_p$ に一致する $K$ 上の絶対値 $|\cdot|_{\mathfrak p}$ がただ一つあり、局所次数 $n_{\mathfrak p}\ge1$ が決まる。各素数 $p$ について、$p$ の上の素点の局所次数の和は $[K:\mathbb Q]$ に等しい。無限素点についても、局所次数の和は $r_1+2r_2=[K:\mathbb Q]$。
+- $0$ でない $x\in K$ について $\prod_v|x|_v^{n_v}=1$（数体の積公式）。
+- 点 $P=(x_0:\dots:x_n)$ の高さは $\frac1{[K:\mathbb Q]}\sum_v n_v\log\max_i|x_i|_v$ で、$K=\mathbb Q$ なら [[height#height-product-formula]] に一致する。
+- 論文の[=切断計数=] $N^{(1)}_K(F,P)$ は、$\bar F(\bar P)=0$ となる有限素点 $\mathfrak p$ について $\log N\mathfrak p/[K:\mathbb Q]$ を足したもので [@openai2026abc, §1.1]、$N\mathfrak p=\#(\mathcal O_K/\mathfrak p)$ は $\mathfrak p$ のノルム。$K=\mathbb Q$ なら $N(p\mathbb Z)=p$ で、[[openai-2026#truncated-count-rational]] に一致する。
+
+</Remark>
+
+<Example title="Q(i) の素点">
+
+$K=\mathbb Q(i)$、$\mathcal O_K=\mathbb Z[i]$ とする。
+
+- [=無限素点=]は虚埋め込みの組 $\{i\mapsto i,\ i\mapsto-i\}$ の1つだけで、$|a+bi|_v=\sqrt{a^2+b^2}$、$n_v=2$。
+- $5=(2+i)(2-i)$ と分解する。$5$ の上には $(2+i)$ と $(2-i)$ の2つの[=有限素点=]がある。
+- $2=-i(1+i)^2$（$(1+i)^2=2i$ による）。$2$ の上の有限素点は $(1+i)$ の1つだけで、$2$ は[=判別式=] $-4$ を割る。
+- $3$ は $\mathbb Z[i]$ でも分解せず、$3$ の上の有限素点は $(3)$ の1つ。
+
+これらの分解で現れる単項イデアルが素イデアルであることは、ここでは証明しない。
+
+</Example>

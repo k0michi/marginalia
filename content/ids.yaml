@@ -50,7 +50,9 @@ ids:
   - "number-field"
   - "number-field-discriminant"
   - "number-field-embedding"
+  - "number-field-place"
   - "rational-algebraic-integer"
+  - "rational-place"
 
 renamed: {}
 
