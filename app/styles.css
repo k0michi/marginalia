@@ -194,6 +194,12 @@ dfn.preview-target { background: var(--highlight); }
 .graph-node:hover rect, .graph-node:focus-visible rect { stroke: var(--link); }
 .graph-node.is-current rect { fill: var(--link); stroke: var(--link); }
 .graph-node.is-current text { fill: var(--accent-text); }
+.graph-node.is-external .graph-box { stroke-dasharray: 4 3; stroke: var(--muted); }
+.graph-node.is-external text { fill: var(--muted); }
+.graph-node.is-external:hover text { fill: var(--link); }
+.local-graph { margin-top: 2.5rem; padding-top: .5rem; border-top: 1px solid var(--rule); }
+.local-graph h2 { margin-top: .5rem; font-size: 1rem; }
+.local-graph .graph { margin-top: .75rem; }
 .graph-node .graph-stripe { fill: var(--block-label, var(--muted)); stroke: none; }
 .graph-tabs { display: flex; gap: 1.25rem; margin: .5rem 0 1rem; border-bottom: 1px solid var(--rule); font-family: var(--font-sans); font-size: .9rem; }
 .graph-tabs a { margin-bottom: -1px; padding: .3rem 0; color: var(--muted); text-decoration: none; border-bottom: 2px solid transparent; }

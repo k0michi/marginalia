@@ -11,7 +11,8 @@ const stripe = 4;
 const textWidth = (text: string) =>
   [...text].reduce((sum, char) => sum + (/[　-鿿＀-￯]/.test(char) ? 1 : 0.6), 0) * fontSize;
 
-type GraphNode = { id: string; label: string; to: string; tooltip?: string; kind?: string };
+/** `external` nodes are context around the ones the graph is about. */
+type GraphNode = { id: string; label: string; to: string; tooltip?: string; kind?: string; external?: boolean };
 
 /** Each edge points downwards, from what is needed to what needs it. */
 function Graph({ nodes, edges, current, label }: {
@@ -55,9 +56,9 @@ function Graph({ nodes, edges, current, label }: {
         const node = byId.get(id)!;
         const left = x - width / 2;
         return <Link key={id} to={node.to}
-          className={`graph-node${node.kind ? ` kind-${node.kind}` : ""}${id === current ? " is-current" : ""}`}>
+          className={`graph-node${node.kind ? ` kind-${node.kind}` : ""}${node.external ? " is-external" : ""}${id === current ? " is-current" : ""}`}>
           {node.tooltip && <title>{node.tooltip}</title>}
-          <rect x={left} y={y - nodeHeight / 2} width={width} height={nodeHeight} />
+          <rect className="graph-box" x={left} y={y - nodeHeight / 2} width={width} height={nodeHeight} />
           {node.kind && <rect className="graph-stripe" x={left} y={y - nodeHeight / 2} width={stripe} height={nodeHeight} />}
           <text x={x + extra(node) / 2} y={y} textAnchor="middle" dominantBaseline="central" fontSize={fontSize}>{node.label}</text>
         </Link>;
@@ -87,19 +88,35 @@ export function DependencyGraph({ notes, current }: { notes: Note[]; current?: s
   />;
 }
 
-/** Blocks point downwards to the blocks that use them; blocks that use nothing and are not used are left out. */
-export function BlockGraph() {
-  const key = (slug: string, id: string) => `${slug}#${id}`;
-  const edges = allBlocks.flatMap(({ note, block }) =>
-    (block.uses ?? []).map((used) => ({ from: key(used.slug, used.id), to: key(note.slug, block.id!) })));
+const blockKey = (slug: string, id: string) => `${slug}#${id}`;
+const blockEdges = allBlocks.flatMap(({ note, block }) =>
+  (block.uses ?? []).map((used) => ({ from: blockKey(used.slug, used.id), to: blockKey(note.slug, block.id!) })));
+
+/**
+ * Blocks point downwards to the blocks that use them; blocks that use
+ * nothing and are not used are left out. `around` narrows the graph to the
+ * blocks of one note and the blocks right before and after them.
+ */
+export function BlockGraph({ around }: { around?: string }) {
+  let edges = blockEdges;
+  if (around !== undefined) {
+    const local = (key: string) => key.startsWith(`${around}#`);
+    const near = new Set(edges.filter(({ from, to }) => local(from) || local(to)).flatMap(({ from, to }) => [from, to]));
+    edges = edges.filter(({ from, to }) => near.has(from) && near.has(to));
+  }
   const linked = new Set(edges.flatMap(({ from, to }) => [from, to]));
-  const nodes = allBlocks.filter(({ note, block }) => linked.has(key(note.slug, block.id!))).map(({ note, block }) => ({
-    id: key(note.slug, block.id!),
-    label: block.title ?? `${blockLabel(block)}（${note.title}）`,
-    to: notePath(note.slug, block.id),
-    tooltip: `${blockLabel(block)}${block.title ? ` ${block.title}` : ""} — ${note.title}`,
-    kind: block.kind.toLowerCase(),
-  }));
-  if (nodes.length === 0) return <p className="note-meta">まだ他を使っている定理や定義がありません。</p>;
-  return <Graph nodes={nodes} edges={edges} label="定理と定義の依存関係" />;
+  const nodes = allBlocks.filter(({ note, block }) => linked.has(blockKey(note.slug, block.id!))).map(({ note, block }) => {
+    const here = note.slug === around;
+    return {
+      id: blockKey(note.slug, block.id!),
+      label: block.title ?? (here ? blockLabel(block) : `${blockLabel(block)}（${note.title}）`),
+      to: notePath(note.slug, block.id),
+      kind: block.kind.toLowerCase(),
+      external: around !== undefined && !here,
+    };
+  });
+  if (nodes.length === 0) {
+    return around === undefined ? <p className="note-meta">まだ他を使っている定理や定義がありません。</p> : null;
+  }
+  return <Graph nodes={nodes} edges={edges} label={around === undefined ? "定理と定義の依存関係" : "このノートの定理と定義の依存関係"} />;
 }

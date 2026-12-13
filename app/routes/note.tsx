@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { data, Link, useLocation } from "react-router";
 import { CurrentNote } from "~/components/Block";
+import { BlockGraph } from "~/components/DependencyGraph";
 import { mdxComponents } from "~/components/mdx";
 import { NoteRail } from "~/components/NoteRail";
 import { References, ReferenceText } from "~/components/References";
@@ -36,6 +37,7 @@ export default function NotePage({ params }: Route.ComponentProps) {
         {note.paper && <p className="note-meta">論文：<ReferenceText reference={bibliography[note.paper]} /></p>}
       </header>
       <div className="prose"><CurrentNote value={note.slug}><Content components={mdxComponents} /></CurrentNote></div>
+      <LocalGraph slug={note.slug} />
       {note.citations.length > 0 && <References keys={note.citations} />}
     </article>
     <NoteRail
@@ -46,6 +48,17 @@ export default function NotePage({ params }: Route.ComponentProps) {
       linkedFrom={backlinks(note.slug).filter((entry) => !usedBy.includes(entry))}
     />
   </div>;
+}
+
+/** The blocks of this note with the blocks right before and after them, if any are linked. */
+function LocalGraph({ slug }: { slug: string }) {
+  const graph = BlockGraph({ around: slug });
+  if (!graph) return null;
+  return <section className="local-graph" aria-labelledby="local-graph">
+    <h2 id="local-graph">依存関係</h2>
+    <p className="note-meta">矢印は「使われる側 → 使う側」。破線は他のノートのもの。</p>
+    {graph}
+  </section>;
 }
 
 // Client-side navigation does not update :target, so the linked element is marked explicitly.
