@@ -7,6 +7,8 @@ export const byTitle = (a: Note, b: Note) => a.title.localeCompare(b.title, "ja"
 
 export const notes = [...index.notes].sort(byTitle);
 export const bibliography = index.bibliography;
+/** Renamed and retired block ids, for stored marks to follow. */
+export const idLedger = index.ids;
 
 const bySlug = new Map(notes.map((note) => [note.slug, note]));
 export const getNote = (slug: string) => bySlug.get(slug);

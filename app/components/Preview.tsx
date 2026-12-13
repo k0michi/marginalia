@@ -66,7 +66,7 @@ function previewHtml({ slug, id }: Target) {
   for (const part of parts) wrapper.append(part.cloneNode(true));
   target?.classList.remove("preview-target");
   // Previews are excerpts: no nested lists of uses, and no ids that clash with the page.
-  for (const element of wrapper.querySelectorAll(".block-uses")) element.remove();
+  for (const element of wrapper.querySelectorAll(".block-uses, .mark")) element.remove();
   for (const element of wrapper.querySelectorAll("[id]")) element.removeAttribute("id");
   return wrapper.innerHTML;
 }

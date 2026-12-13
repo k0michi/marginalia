@@ -1,5 +1,6 @@
 import { createContext, useContext, type ReactNode } from "react";
 import { blockLabel, blockUsages, getNote, linkText, referencesFrom, type BlockRef } from "~/wiki";
+import { MarkButton } from "./MarkButton";
 import { TargetLinks, UsageLinks } from "./Usages";
 import type { BlockKind } from "../../wiki/model.ts";
 
@@ -10,10 +11,14 @@ type BlockProps = { id?: string; title?: string; number?: string; children?: Rea
 
 function Block({ kind, id, title, number, children }: BlockProps & { kind: BlockKind }) {
   const slug = useContext(CurrentNote);
+  // Only ids written in the note are permanent, so only those blocks can be marked.
+  const markable = slug !== undefined && id !== undefined
+    && getNote(slug)?.blocks.some((block) => block.id === id && block.number !== undefined && !block.generated);
   return <section id={id} className={`block block-${kind.toLowerCase()}`}>
     <p className="block-head">
       <span className="block-label">{blockLabel({ kind, number: number ? Number(number) : undefined })}</span>
       {title && <span className="block-title">{title}</span>}
+      {markable && <MarkButton id={id} />}
     </p>
     {children}
     {slug !== undefined && id !== undefined && <BlockUses self={{ slug, id }} />}
