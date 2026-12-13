@@ -47,7 +47,7 @@ export function DependencyGraph({ notes, current }: { notes: Note[]; current?: s
       })}
       {layout.nodes.map(({ id, x, y, width }) => <Link key={id} to={notePath(id)}
         className={`graph-node${id === current ? " is-current" : ""}`}>
-        <rect x={x - width / 2} y={y - nodeHeight / 2} width={width} height={nodeHeight} rx="3" />
+        <rect x={x - width / 2} y={y - nodeHeight / 2} width={width} height={nodeHeight} />
         <text x={x} y={y} textAnchor="middle" dominantBaseline="central" fontSize={fontSize}>{titles.get(id)}</text>
       </Link>)}
     </svg>
