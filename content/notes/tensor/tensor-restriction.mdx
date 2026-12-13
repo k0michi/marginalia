@@ -84,35 +84,80 @@ $$
 
 </Example>
 
-<Definition id="tensor-restriction" title="制限">
+<Proposition id="iterated-linear-map-tensor-product" title="線形写像の多重テンソル積">
 
-各点 $x\in S$ に、[=基底=] $e^{x}_1,\dots,e^{x}_{n_x}$ をもつ $V_x$ と、基底 $f^{x}_1,\dots,f^{x}_{m_x}$ をもつ $U_x$ と、線形写像 $L_x:V_x\to U_x$ を与える。$L_x$ の行列の成分 $(L_x)_{u i}\in k$ を
+各点 $x\in S$ に、[=基底=]つきの[=有限次元=] $k$ [=ベクトル空間=] $V_x$、$U_x$ と線形写像 $L_x:V_x\to U_x$ を与える。このとき線形写像 $\Phi:\bigotimes_{x\in S}V_x\to\bigotimes_{x\in S}U_x$ で、全ての $v_x\in V_x$（$x\in S$）について
 
 $$
-L_xe^{x}_i=\sum_{u=1}^{m_x}(L_x)_{u i}\,f^{x}_u
+\Phi\Bigl(\bigotimes_{x\in S}v_x\Bigr)=\bigotimes_{x\in S}L_xv_x
 $$
 
-（$1\le i\le n_x$）で定める。添字の組の集合を
+となるものがただ一つある。
+
+</Proposition>
+
+<Proof>
+
+$V_x$ の基底を $e^{x}_1,\dots,e^{x}_{n_x}$、$U_x$ の基底を $f^{x}_1,\dots,f^{x}_{m_x}$ とし、$L_xe^{x}_i=\sum_{u=1}^{m_x}(L_x)_{ui}f^{x}_u$ とおく。$V_x$ 側の添字の組の集合を $I$、$U_x$ 側を $J$ とおき、$i\in I$、$u\in J$ の $x$ 成分を $i_x$、$u_x$ とおく。
+
+一意性。[=単純テンソル=] $\bigotimes_xe^{x}_{i_x}$（$i\in I$）は $\bigotimes_xV_x$ の[=基底=]である（[[tensor-product#iterated-tensor-standard-basis]]）。条件を満たす $\Phi$ はこれらを $\bigotimes_xL_xe^{x}_{i_x}$ に送り、線形なので、基底での値から全体が決まる。
+
+存在。$T:I\to k$ に対し、$\Phi T:J\to k$ を
+
+$$
+(\Phi T)(u)=\sum_{i\in I}\Bigl(\prod_{x\in S}(L_x)_{u_xi_x}\Bigr)T(i)
+$$
+
+とおく。各成分が $T$ の値の線形結合なので、$\Phi$ は線形である。$v_x=\sum_{i=1}^{n_x}a^{x}_ie^{x}_i$ とおくと、$\bigotimes_xv_x$ は $i\mapsto\prod_xa^{x}_{i_x}$ なので、
 
 $$
 \begin{aligned}
-I&=\bigl\{(i_x)_{x\in S}:1\le i_x\le n_x\bigr\},\\
-J&=\bigl\{(u_x)_{x\in S}:1\le u_x\le m_x\bigr\}
+&\Bigl(\Phi\bigotimes_xv_x\Bigr)(u)\\
+&=\sum_{i\in I}\prod_{x\in S}(L_x)_{u_xi_x}a^{x}_{i_x}\\
+&=\prod_{x\in S}\Bigl(\sum_{i=1}^{n_x}(L_x)_{u_xi}a^{x}_i\Bigr).
 \end{aligned}
 $$
 
-とし、$i\in I$、$u\in J$ の $x$ 成分を $i_x$、$u_x$ とする。$S$ 上の[=テンソル=] $T\in\bigotimes_{x\in S}V_x$（写像 $T:I\to k$）に対し、写像 $LT:J\to k$ を、$u\in J$ について
+$2$ つ目の等号は、右辺の積を分配法則で展開すると、各点 $x$ から項を $1$ つずつ選ぶ選び方、つまり $i\in I$ についての和になることによる。一方 $L_xv_x=\sum_ia^{x}_iL_xe^{x}_i=\sum_u\bigl(\sum_i(L_x)_{ui}a^{x}_i\bigr)f^{x}_u$ なので、$\bigotimes_xL_xv_x$ の $u$ での値も右辺に等しい。
+
+</Proof>
+
+<Definition id="tensor-restriction" title="制限">
+
+[[#iterated-linear-map-tensor-product]] の線形写像 $\Phi$ を $\bigotimes_{x\in S}L_x$ と書く。$S$ 上の[=テンソル=] $T\in\bigotimes_{x\in S}V_x$ に対し、$LT=\bigl(\bigotimes_{x\in S}L_x\bigr)T$ を、$T$ の $(L_x)_{x\in S}$ による<dfn lt="制限">テンソルの制限</dfn>という。
+
+</Definition>
+
+<Example title="単純テンソルの和で見る">
+
+[=テンソル=] $T$ を単純テンソルの和 $T=\sum_{j=1}^{r}\bigotimes_{x\in S}v^{(j)}_x$ に書くと、$\bigotimes_xL_x$ は線形なので
+
+$$
+LT=\sum_{j=1}^{r}\bigotimes_{x\in S}L_xv^{(j)}_x.
+$$
+
+各項の各点のベクトルに、その点の写像を掛けるだけである。例えば $S=\{a,b\}$、$V_a=V_b=k^2$、$T=e_1\otimes e_1+e_2\otimes e_2$、$L_a=\begin{pmatrix}1&1\end{pmatrix}:k^2\to k$、$L_b$ を恒等写像とすると、$L_ae_1=L_ae_2=1$ なので $LT=1\otimes e_1+1\otimes e_2$ である。
+
+</Example>
+
+<Proposition id="tensor-restriction-components" title="制限の成分">
+
+[[#iterated-linear-map-tensor-product]] の証明の記号で、$u\in J$ について
 
 $$
 \begin{aligned}
 &(LT)(u)\\
-&=\sum_{i\in I}\Bigl(\prod_{x\in S}(L_x)_{u_x i_x}\Bigr)\,T(i)
+&=\sum_{i\in I}\Bigl(\prod_{x\in S}(L_x)_{u_x i_x}\Bigr)\,T(i).
 \end{aligned}
 $$
 
-で定める。$LT\in\bigotimes_{x\in S}U_x$ を、$T$ の $(L_x)_{x\in S}$ による<dfn lt="制限">テンソルの制限</dfn>という。
+</Proposition>
 
-</Definition>
+<Proof>
+
+[[#iterated-linear-map-tensor-product]] の存在の証明で作った写像は条件を満たすので、一意性より $\bigotimes_xL_x$ に等しい。その定義の式が求める式である。
+
+</Proof>
 
 <Example title="行を足す、行を取り出す、層を足す">
 
@@ -129,7 +174,7 @@ $$
 \end{aligned}
 $$
 
-$1$ つ目の等号は定義の式で、$S=\{a,b\}$ なので積は $(L_a)_{ui}(L_b)_{vj}$ の $2$ つ。$2$ つ目の等号は $i$ についての和を先にとるようにまとめ直したもの。$3$ つ目の等号は、内側の和が行列の積 $L_aT$ の $(u,j)$ 成分であること。$4$ つ目の等号は転置の定義 $(L_b^{\top})_{jv}=(L_b)_{vj}$ で、和をとる $j$ を右の行列の行の添字に移している。$5$ つ目の等号は再び行列の積の定義 $(AB)_{uv}=\sum_jA_{uj}B_{jv}$ である。
+$1$ つ目の等号は [[#tensor-restriction-components]] の式で、$S=\{a,b\}$ なので積は $(L_a)_{ui}(L_b)_{vj}$ の $2$ つ。$2$ つ目の等号は $i$ についての和を先にとるようにまとめ直したもの。$3$ つ目の等号は、内側の和が行列の積 $L_aT$ の $(u,j)$ 成分であること。$4$ つ目の等号は転置の定義 $(L_b^{\top})_{jv}=(L_b)_{vj}$ で、和をとる $j$ を右の行列の行の添字に移している。$5$ つ目の等号は再び行列の積の定義 $(AB)_{uv}=\sum_jA_{uj}B_{jv}$ である。
 
 つまり[=制限|テンソルの制限=]は、行に $L_a$ を左から、列に $L_b$ を右から掛けることである。$T=\begin{pmatrix}2&3\\5&7\end{pmatrix}$、$L_b$ を恒等写像として：
 

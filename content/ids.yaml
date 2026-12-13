@@ -96,6 +96,8 @@ ids:
   - "tensor-product-standard-basis"
   - "direct-sum-basis"
   - "vector-space-direct-sum"
+  - "iterated-linear-map-tensor-product"
+  - "tensor-restriction-components"
 
 renamed: {}
 
