@@ -2,7 +2,7 @@
 title: スペクトル点
 aliases: [漸近スペクトル, spectral point]
 tags: [テンソル, 線形代数]
-requires: [テンソルと制限]
+requires: [テンソルと制限, テンソルのランク]
 ---
 
 import { SoftMaxPlot } from "~/viz/SoftMaxPlot";
@@ -31,6 +31,18 @@ $S$ の切断 $A|B$ ごとに、[=切断ランク=] $\operatorname{rk}_{A|B}$ �
 <Proof>
 
 [[tensor-restriction#cut-rank-properties]] の 1〜4 がそのまま定義の 1〜4。
+
+</Proof>
+
+<Proposition id="spectral-point-at-most-rank" title="スペクトル点はランク以下">
+
+全ての[=スペクトル点=] $F$ と[=テンソル=] $T$ について $F(T)\le\operatorname R(T)$（[=テンソルのランク=]）。
+
+</Proposition>
+
+<Proof>
+
+$r=\operatorname R(T)$ とする。$r=0$ なら $T=0$ で $F(0)=0$。$r\ge1$ なら $T=\sum_{j=1}^r\bigotimes_xv^{(j)}_x$ と書け、各点 $x$ で $e_j\mapsto v^{(j)}_x$ となる線形写像 $L_x:k^r\to V_x$ をとると、[[tensor-restriction#restriction-of-simple-tensors]] より $T=L\,D_S(r)$（[[tensor-restriction#shared-label-tensor]]）。$D_S(r)$ はスカラー $1$ の $r$ 個の[=直和=]なので、定義の 1、3、4 より $F(T)\le F(D_S(r))=r$。
 
 </Proof>
 

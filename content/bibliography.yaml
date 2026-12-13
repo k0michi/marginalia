@@ -43,3 +43,10 @@ strassen1969gaussian:
   year: 1969
   venue: Numerische Mathematik 13(4), 354–356
   doi: 10.1007/BF02165411
+
+openai2026ninefourths:
+  author: OpenAI
+  title: The matrix multiplication exponent is nine fourths
+  year: 2026
+  venue: OpenAI Math Release preprint, November 24, 2026 edition
+  url: https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf

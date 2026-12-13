@@ -1,0 +1,126 @@
+---
+title: 行列乗算の指数
+aliases: [行列乗算の計算量, ω]
+tags: [行列乗算, テンソル]
+requires: [テンソルのランク]
+---
+
+$n$ 次の行列の積が、$n$ のおよそ何乗の手間で計算できるかを表す指数 $\omega$。[=行列乗算テンソル=]の[=テンソルのランク|ランク=]の増え方で測る。
+
+以下 $k$ は体、$\langle n\rangle=\langle n,n,n\rangle$ とする。
+
+<Definition id="matrix-multiplication-exponent" title="行列乗算の指数">
+
+ある $C>0$ について全ての $n\ge1$ で $\operatorname R(\langle n\rangle)\le Cn^\tau$ となる実数 $\tau$ の下限を、$k$ 上の<dfn>行列乗算の指数</dfn> $\omega_k$ という。
+
+</Definition>
+
+<Remark>
+
+[[tensor-rank#matrix-multiplication-cut-rank]] より $\tau=3$ はこの条件を満たすので、下限は有限である。算術回路の掛け算・割り算の個数で数える定義もある。[[nine-fourths]] の論文はそちらを使い、回路からランクの評価を出す手順（論文の補題 2.4）と、ランクの分解から再帰で回路を作る手順を述べている [@openai2026ninefourths, §2.3–2.4]。2つの定義の関係は、ここではまだ扱わない。
+
+</Remark>
+
+## 小さな分解から指数へ
+
+<Lemma id="matrix-multiplication-tensor-product" title="行列乗算テンソルの積">
+
+$\langle nm\rangle$ は $\langle n\rangle\otimes\langle m\rangle$ の[=制限=]である。
+
+</Lemma>
+
+<Proof>
+
+[=テンソル積=]の各点の空間 $k^{n\times n}\otimes k^{m\times m}$ の基底 $E_{ij}\otimes E_{i'j'}$ を、$k^{nm\times nm}$ の基底 $E_{(i,i'),(j,j')}$（行と列の添字は組 $(i,i')$、$(j,j')$）に移す線形同型を、各点で掛ける。$\langle n\rangle\otimes\langle m\rangle$ の成分は $\langle n\rangle$ と $\langle m\rangle$ の成分の積なので、$1$ になるのは添字が $(ij,jl,li)$ と $(i'j',j'l',l'i')$ の形のときだけで、移した先では $\bigl((i,i')(j,j'),\,(j,j')(l,l'),\,(l,l')(i,i')\bigr)$ の形になる。これは $\langle nm\rangle$ の成分が $1$ になる添字と同じである。
+
+</Proof>
+
+<Lemma id="rank-submultiplicative" title="ランクは積で劣乗法的">
+
+$\operatorname R(T\otimes T')\le\operatorname R(T)\operatorname R(T')$。
+
+</Lemma>
+
+<Proof>
+
+[=テンソル積=]の成分は $T(i)T'(i')$ なので、[=単純テンソル=]どうしの積は $\bigl(\bigotimes_xv_x\bigr)\otimes\bigl(\bigotimes_xv'_x\bigr)=\bigotimes_x(v_x\otimes v'_x)$ で、単純テンソルである。$T$ と $T'$ をそれぞれ単純テンソル $r$ 個、$r'$ 個の和に書いて展開すると、$T\otimes T'$ は単純テンソル $rr'$ 個の和になる。
+
+</Proof>
+
+<Lemma id="matrix-multiplication-padding" title="小さい行列は大きい行列に埋め込める">
+
+$n\le m$ なら $\langle n\rangle$ は $\langle m\rangle$ の[=制限=]である。
+
+</Lemma>
+
+<Proof>
+
+各点で $E_{ij}\mapsto E_{ij}$（$i,j\le n$）、$E_{ij}\mapsto0$（それ以外）となる線形写像 $k^{m\times m}\to k^{n\times n}$ を掛ける。$\langle m\rangle$ の項 $E_{ij}\otimes E_{jl}\otimes E_{li}$ は、$i,j,l$ のどれかが $n$ を超えると、その添字をもつ因子が $0$ になって消え、残る項の和が $\langle n\rangle$ である。
+
+</Proof>
+
+<Proposition id="exponent-from-one-decomposition" title="1つの分解から指数の上界">
+
+$n\ge2$ で $\operatorname R(\langle n\rangle)\le r$ なら、$\omega_k\le\log_nr$。
+
+</Proposition>
+
+<Proof>
+
+[[#matrix-multiplication-tensor-product]]、[[tensor-rank#rank-restriction-monotone]]、[[#rank-submultiplicative]] より $\operatorname R(\langle n^j\rangle)\le\operatorname R(\langle n^{j-1}\rangle)\,r$ で、帰納的に $\operatorname R(\langle n^j\rangle)\le r^j$。[[tensor-rank#matrix-multiplication-cut-rank]] より $r\ge n^2>1$ である。
+
+$m\ge2$ に対し $n^{j-1}<m\le n^j$ となる $j\ge1$ をとると、[[#matrix-multiplication-padding]] より
+
+$$
+\operatorname R(\langle m\rangle)\le r^j=r\,(n^{j-1})^{\log_nr}<r\,m^{\log_nr}.
+$$
+
+$m=1$ でも $\operatorname R(\langle1\rangle)=1\le r$。よって $C=r$、$\tau=\log_nr$ が[[#matrix-multiplication-exponent]] の条件を満たす。
+
+</Proof>
+
+<Corollary id="strassen-exponent" title="Strassen の指数">
+
+$\omega_k\le\log_27<2.81$。
+
+</Corollary>
+
+<Proof>
+
+[[tensor-rank#strassen-rank-seven]] と [[#exponent-from-one-decomposition]] から。
+
+</Proof>
+
+<Corollary id="rank-at-least-n-to-omega" title="各サイズのランクの下界">
+
+$n\ge2$ なら $\operatorname R(\langle n\rangle)\ge n^{\omega_k}$。
+
+</Corollary>
+
+<Proof>
+
+$r=\operatorname R(\langle n\rangle)<n^{\omega_k}$ なら [[#exponent-from-one-decomposition]] より $\omega_k\le\log_nr<\omega_k$ で矛盾。
+
+</Proof>
+
+<Proposition id="exponent-at-least-two" title="指数は2以上">
+
+$2\le\omega_k$。
+
+</Proposition>
+
+<Proof>
+
+[[tensor-rank#matrix-multiplication-cut-rank]] より $\operatorname R(\langle n\rangle)\ge n^2$。$\tau<2$ なら $n^2\le Cn^\tau$ は大きな $n$ で成り立たない。
+
+</Proof>
+
+<Remark title="知られている評価">
+
+$\omega=2$ かどうかは長く未解決とされてきた。[[nine-fourths]] の論文は、上界側の歴史（Strassen から Coppersmith–Winograd、レーザー法へ）をまとめ、どの体の上でも $\omega<2.371055$ が知られていたと述べる [@openai2026ninefourths, §1.5]。各文献はここではまだ確認していない。
+
+</Remark>
+
+## ノート
+
+- [[nine-fourths]]：$\omega=9/4$ を主張するプレプリント。

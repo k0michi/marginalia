@@ -115,6 +115,20 @@ ids:
   - "matrix-product-as-contraction"
   - "tensor-contraction"
   - "tensors-on-few-points"
+  - "exponent-at-least-two"
+  - "exponent-from-one-decomposition"
+  - "matrix-multiplication-exponent"
+  - "matrix-multiplication-padding"
+  - "matrix-multiplication-tensor-product"
+  - "matrix-multiplication-three-wires"
+  - "nine-fourths-exponent"
+  - "nine-fourths-rank-bound"
+  - "nine-fourths-rank-exponent"
+  - "rank-at-least-n-to-omega"
+  - "rank-submultiplicative"
+  - "spectral-point-at-most-rank"
+  - "strassen-exponent"
+  - "wire-values-bound-rank"
 
 renamed: {}
 
