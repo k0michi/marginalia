@@ -27,26 +27,33 @@ export function Sidebar() {
     return next;
   });
 
-  return <nav className="sidebar-nav" aria-label="ノート">
-    <ul className="sidebar-links">
-      <li><NavLink to="/" end>索引</NavLink></li>
-      <li><NavLink to="/terms">用語</NavLink></li>
-      <li><NavLink to="/graph">依存グラフ</NavLink></li>
-    </ul>
-    <input
-      type="search"
-      className="sidebar-filter"
-      placeholder="ノートを絞り込む"
-      aria-label="ノートを絞り込む"
-      value={filter}
-      onChange={(event) => setFilter(event.target.value)}
-    />
-    {query
-      ? <ul className="tree">{notes.filter((note) => matches(note, query)).map((note) => <li key={note.slug}>
-        <div className="tree-row"><NavLink to={notePath(note.slug)}>{note.title}</NavLink></div>
-      </li>)}</ul>
-      : <Tree parent={undefined} expanded={expanded} toggle={toggle} />}
-  </nav>;
+  // Same sections as the rail on the other side of the text.
+  return <>
+    <nav className="rail-section" aria-labelledby="side-pages">
+      <h2 id="side-pages">ページ</h2>
+      <ul className="rail-notes">
+        <li><NavLink to="/" end>索引</NavLink></li>
+        <li><NavLink to="/terms">用語</NavLink></li>
+        <li><NavLink to="/graph">依存グラフ</NavLink></li>
+      </ul>
+    </nav>
+    <nav className="rail-section" aria-labelledby="side-notes">
+      <h2 id="side-notes">ノート</h2>
+      <input
+        type="search"
+        className="sidebar-filter"
+        placeholder="絞り込む"
+        aria-label="ノートを絞り込む"
+        value={filter}
+        onChange={(event) => setFilter(event.target.value)}
+      />
+      {query
+        ? <ul className="tree">{notes.filter((note) => matches(note, query)).map((note) => <li key={note.slug}>
+          <div className="tree-row"><NavLink to={notePath(note.slug)}>{note.title}</NavLink></div>
+        </li>)}</ul>
+        : <Tree parent={undefined} expanded={expanded} toggle={toggle} />}
+    </nav>
+  </>;
 }
 
 function Tree({ parent, expanded, toggle }: { parent?: string; expanded: Set<string>; toggle: (slug: string) => void }) {
