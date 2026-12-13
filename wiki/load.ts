@@ -36,7 +36,7 @@ export async function loadWiki(root: string): Promise<Wiki> {
   const bibliography = readBibliography(paths.bibliography, relative(paths.bibliography), problems);
   const macros = readMacros(paths.macros, relative(paths.macros), problems);
 
-  const files = (await readdir(paths.notes)).filter((file) => file.endsWith(".mdx")).sort();
+  const files = (existsSync(paths.notes) ? await readdir(paths.notes) : []).filter((file) => file.endsWith(".mdx")).sort();
   const sources = await Promise.all(files.map(async (file) => {
     const absolute = path.join(paths.notes, file);
     const name = relative(absolute);

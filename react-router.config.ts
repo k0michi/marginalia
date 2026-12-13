@@ -1,7 +1,11 @@
 import type { Config } from "@react-router/dev/config";
+import { loadWiki } from "./wiki/load.ts";
 
 export default {
   basename: process.env.BASE_PATH ?? "/",
   ssr: false,
-  prerender: ["/"],
+  async prerender() {
+    const { index } = await loadWiki(process.cwd());
+    return ["/", ...index.notes.map(({ slug }) => `/notes/${slug}`)];
+  },
 } satisfies Config;

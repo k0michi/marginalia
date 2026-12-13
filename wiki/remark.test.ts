@@ -1,0 +1,30 @@
+import { compile } from "@mdx-js/mdx";
+import assert from "node:assert/strict";
+import { mkdir, mkdtemp, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { test } from "node:test";
+import { markdownPlugins } from "./analyze.ts";
+import { loadWiki, slugOf } from "./load.ts";
+import { remarkWiki } from "./remark.ts";
+
+test("wiki syntax compiles to components", async () => {
+  const root = await mkdtemp(path.join(tmpdir(), "wiki-"));
+  await mkdir(path.join(root, "content", "notes"), { recursive: true });
+  await writeFile(path.join(root, "content", "bibliography.yaml"), "k: { author: A, title: T, year: 1 }\n");
+  const base = '---\ntitle: 基礎\n---\n\n<Definition id="d" title="点">\n\nx\n\n</Definition>\n';
+  const top = "---\ntitle: 上\n---\n\n## 節\n\n[[基礎#d]]、[[#節|ここ]]、[[基礎]] [@k, p. 2]\n";
+  await writeFile(path.join(root, "content", "notes", "base.mdx"), base);
+  await writeFile(path.join(root, "content", "notes", "top.mdx"), top);
+  const wiki = await loadWiki(root);
+
+  const output = String(await compile(
+    { path: path.join(root, "content", "notes", "top.mdx"), value: top },
+    { remarkPlugins: [...markdownPlugins, [remarkWiki, { getWiki: () => wiki, slugOf }]] },
+  ));
+  assert.match(output, /WikiLink, \{\s*to: "\/notes\/base#d",\s*children: "定義 1（点）"/);
+  assert.match(output, /to: "\/notes\/top#節",\s*children: "ここ"/);
+  assert.match(output, /to: "\/notes\/base",\s*children: "基礎"/);
+  assert.match(output, /items: "\[\{\\"key\\":\\"k\\",\\"locator\\":\\"p\. 2\\",\\"number\\":1\}\]"/);
+  assert.match(output, /id: "節"/);
+});

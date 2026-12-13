@@ -1,0 +1,48 @@
+import type { PhrasingContent, Root } from "mdast";
+import type { MdxJsxTextElement } from "mdast-util-mdx-jsx";
+import { SKIP, visit } from "unist-util-visit";
+import type { VFile } from "vfile";
+import { analyze } from "./analyze.ts";
+import type { Wiki } from "./load.ts";
+import { linkText, notePath } from "./model.ts";
+import { scan } from "./syntax.ts";
+
+/**
+ * Compiles wiki syntax in a note into components:
+ * `[[…]]` becomes `<WikiLink to>` and `[@…]` becomes `<Cite items>`.
+ * Headings get ids and numbered blocks get a `number` prop.
+ */
+export function remarkWiki({ getWiki, slugOf }: { getWiki: () => Wiki; slugOf: (file: string) => string }) {
+  return (tree: Root, file: VFile) => {
+    const wiki = getWiki();
+    const note = wiki.notes.get(slugOf(file.path));
+    if (!note) file.fail(`Note is missing from the index: ${file.path}`);
+    analyze(tree, file.path);
+
+    visit(tree, "text", (node, index, parent) => {
+      if (!parent || index === undefined) return;
+      const segments = scan(node.value);
+      if (segments.every((segment) => segment.type === "text")) return;
+
+      const replacement: PhrasingContent[] = segments.map((segment) => {
+        if (segment.type === "text") return { type: "text", value: segment.value };
+        if (segment.type === "cite") {
+          const items = segment.items.map(({ key, locator }) => ({ key, locator, number: note.citations.indexOf(key) + 1 }));
+          return element("Cite", { items: JSON.stringify(items) }, []);
+        }
+        const slug = segment.target ? wiki.resolve(segment.target) : note.slug;
+        const target = slug && wiki.notes.get(slug);
+        if (!target) file.fail(`Unknown note "${segment.target}"`, node);
+        const text = segment.text ?? linkText(note, target, segment.anchor);
+        return element("WikiLink", { to: notePath(target.slug, segment.anchor) }, [{ type: "text", value: text }]);
+      });
+      parent.children.splice(index, 1, ...replacement);
+      return [SKIP, index + replacement.length];
+    });
+  };
+}
+
+function element(name: string, props: Record<string, string>, children: PhrasingContent[]): MdxJsxTextElement {
+  const attributes = Object.entries(props).map(([key, value]) => ({ type: "mdxJsxAttribute" as const, name: key, value }));
+  return { type: "mdxJsxTextElement", name, attributes, children };
+}
