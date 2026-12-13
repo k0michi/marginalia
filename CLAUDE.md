@@ -36,6 +36,8 @@ npm run build
 
 Check visible changes in the browser with `npm run dev`, in both themes and at a narrow width.
 
+After writing or changing notes, also run `npm run lint`. It lists defined terms that a block or its proof writes without linking them. Its suggestions do not fail the build, because some are false: decide each one, and link the term where its definition matters.
+
 ## Writing notes
 
 ### Syntax at a glance
@@ -98,7 +100,7 @@ $\gcd(a,b)=ax+by$ となる整数 $x,y$ が存在する。
 ```
 
 - Kinds: `Definition`, `Theorem`, `Proposition`, `Lemma`, `Corollary`, `Conjecture`, `Example`, `Remark` (numbered in order within a note) and `Proof` (unnumbered).
-- Put each definition in a `Definition` and each statement in a theorem-like block; keep motivation and discussion in plain text or a `Remark`.
+- Put each definition in a `Definition` and each statement in a theorem-like block; keep motivation and discussion in plain text or a `Remark`. The build fails on wording that defines something elsewhere (`と書く`, `と呼ぶ`, `と定める`, `と定義する`), except in a `Proof` or `Example` that sets notation for itself. Use `とおく` for a local variable.
 - Put the opening and closing tags on lines of their own, with a blank line on each side of the content, as above.
 - Every `Definition`, `Theorem`, `Proposition`, `Lemma`, `Corollary` and `Conjecture` needs an `id`; give one to any other block that is linked to. An `Example` or `Remark` without one gets an id such as `example-4` for internal use only: linking to it is an error, because it changes with the numbering. See "Block ids" below.
 - `title` is a short name for the result. It is plain text, not TeX.
@@ -122,6 +124,7 @@ Block ids are permanent. Self-assessment kept in the browser is stored under the
 ### Links and dependencies
 
 - `[[note]]`, `[[note#id]]`, `[[#id]]` and `[[target|text]]` link to notes, blocks, headings and terms.
+- Name a block with a link, never by its number in text: `[[#bezout|定理 2]]`, not `定理 2` or `上の注意`. The build fails on `定理 2`, `補題 A` and the like written as text. A paper's own numbering, for a result with no block of its own, is written `論文の定理 B`.
 - Links and term references inside a block, or inside its proof, make that block use the block they point to. These uses build the block graph, the "使う / 使われる" lists and the term panels, so link the results a proof actually uses. Circular use is an error.
 
 ### Mathematics
