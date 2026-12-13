@@ -1,0 +1,127 @@
+---
+title: ベクトル空間
+aliases: [体, 線形空間, 基底と次元]
+tags: [線形代数]
+---
+
+「足せて、数倍できて、普通に計算できるもの」の集まり。数倍に使う数の集まりが体である。$\mathbb R^n$ のほかに、多項式や関数の集まりもベクトル空間になる。
+
+## 体
+
+<Definition id="field" title="体">
+
+集合 $k$ に2つの演算 $+$ と $\times$ があり、次を満たすとき、$k$ を<dfn>体</dfn>という。
+
+1. $+$ について：結合法則と交換法則が成り立ち、$a+0=a$ となる元 $0$ があり、各 $a$ に $a+(-a)=0$ となる元 $-a$ がある。
+2. $\times$ について：結合法則と交換法則が成り立ち、$a\cdot1=a$ となる元 $1\ne0$ があり、$0$ でない各 $a$ に $a\cdot a^{-1}=1$ となる元 $a^{-1}$ がある。
+3. 分配法則 $a(b+c)=ab+ac$ が成り立つ。
+
+</Definition>
+
+<Example title="体の例">
+
+$\mathbb Q$、$\mathbb R$、$\mathbb C$ は体である。整数 $\mathbb Z$ は体ではない。$2$ の逆数 $\tfrac12$ が $\mathbb Z$ にないからである。
+
+</Example>
+
+<Example title="余りの計算">
+
+素数 $p$ について、$\mathbb F_p=\{0,1,\dots,p-1\}$ に「普通に計算して $p$ で割った余りをとる」和と積を入れると体になる。逆元以外の性質は整数の計算から従う。$0$ でない $a\in\mathbb F_p$ の逆元は、$\gcd(a,p)=1$ と [[gcd#bezout]] から $ax+py=1$ となる整数 $x,y$ をとれば、$x$ を $p$ で割った余りである。例えば $\mathbb F_5$ では $2\cdot3=6$ の余りが $1$ なので $2^{-1}=3$。
+
+</Example>
+
+## ベクトル空間
+
+<Definition id="vector-space" title="ベクトル空間">
+
+$k$ を[=体=]とする。集合 $V$ に、和 $v+w\in V$（$v,w\in V$）とスカラー倍 $cv\in V$（$c\in k$、$v\in V$）があり、次を満たすとき、$V$ を $k$ 上の<dfn lt="k ベクトル空間|線形空間">ベクトル空間</dfn>、または $k$ ベクトル空間という。$V$ の元をベクトル、$k$ の元をスカラーという。
+
+1. 和について：結合法則と交換法則が成り立ち、$v+0=v$ となる元 $0\in V$ があり、各 $v$ に $v+(-v)=0$ となる元 $-v$ がある。
+2. スカラー倍について：$c(v+w)=cv+cw$、$(c+d)v=cv+dv$、$(cd)v=c(dv)$、$1v=v$。
+
+</Definition>
+
+<Example title="数ベクトル">
+
+$k^n$ は、成分ごとの和 $(a_i)+(b_i)=(a_i+b_i)$ とスカラー倍 $c(a_i)=(ca_i)$ でベクトル空間である。各条件は、成分ごとに体の計算規則を使えば確かめられる。
+
+</Example>
+
+<Proposition id="functions-form-vector-space" title="写像の全体はベクトル空間">
+
+$I$ を集合、$k$ を[=体=]とする。写像 $T:I\to k$ の全体は、値ごとの和とスカラー倍
+
+$$
+(T+T')(i)=T(i)+T'(i),\qquad (cT)(i)=c\,T(i)
+$$
+
+で $k$ [=ベクトル空間=]になる。
+
+</Proposition>
+
+<Proof>
+
+[[#vector-space]] の各条件は、両辺を各 $i\in I$ で評価すると $k$ の中の等式になり、[[#field]] の計算規則から従う。例えば $c(T+T')$ と $cT+cT'$ の $i$ での値はどちらも $cT(i)+cT'(i)$ である。零ベクトルは全ての $i$ で $0$ をとる写像、$-T$ は $i\mapsto-T(i)$。
+
+</Proof>
+
+<Example title="多項式">
+
+$x$ の $n$ 次以下の多項式 $a_0+a_1x+\dots+a_nx^n$（$a_i\in k$）の全体は、係数ごとの和とスカラー倍でベクトル空間になる。「ちょうど $n$ 次」の多項式の全体はならない。$(x+1)+(-x)=1$ のように、和で次数が下がるからである。
+
+</Example>
+
+## 基底と次元
+
+<Definition id="vector-space-basis" title="基底と次元">
+
+$V$ を[=ベクトル空間=]、$v_1,\dots,v_n\in V$ とする。
+
+1. $c_1v_1+\dots+c_nv_n$（$c_i\in k$）の形の元を $v_1,\dots,v_n$ の<dfn>線形結合</dfn>という。
+2. $c_1v_1+\dots+c_nv_n=0$ ならば $c_1=\dots=c_n=0$ となるとき、$v_1,\dots,v_n$ は<dfn lt="一次独立">線形独立</dfn>であるという。
+3. $v_1,\dots,v_n$ が線形独立で、$V$ の全ての元がその線形結合で書けるとき、$v_1,\dots,v_n$ を $V$ の<dfn>基底</dfn>という。
+4. 有限個の元からなる基底をもつとき、$V$ は<dfn>有限次元</dfn>であるといい、基底の個数を $V$ の<dfn>次元</dfn>といって $\dim V$ と書く。
+
+</Definition>
+
+<Theorem id="basis-size-invariant" title="基底の個数は一定">
+
+[=有限次元=]の[=ベクトル空間=]の[=基底=]の個数は、基底の選び方によらない。
+
+</Theorem>
+
+<Remark>
+
+[[#basis-size-invariant]] があるので、[[#vector-space-basis]] の次元は基底の選び方によらずに定まる。証明は線形代数の標準的な事実（交換定理）で、ここでは省略する。
+
+</Remark>
+
+<Proposition id="basis-coordinates-unique" title="基底での表し方は一意">
+
+$v_1,\dots,v_n$ が $V$ の[=基底=]なら、各 $v\in V$ は $v=c_1v_1+\dots+c_nv_n$ とただ一通りに書ける。
+
+</Proposition>
+
+<Proof>
+
+書けることは基底の定義から。$\sum c_iv_i=\sum d_iv_i$ なら $\sum(c_i-d_i)v_i=0$ で、[=線形独立=]より $c_i=d_i$。
+
+</Proof>
+
+<Example title="標準基底">
+
+$k^n$ で $i$ 番目の成分だけが $1$ で他が $0$ のベクトルを $e_i$ とおくと、$e_1,\dots,e_n$ は基底で、$\dim k^n=n$。$x$ の $n$ 次以下の多項式の空間では $1,x,\dots,x^n$ が基底で、次元は $n+1$。係数を並べる対応 $a_0+\dots+a_nx^n\leftrightarrow(a_0,\dots,a_n)$ で、この空間は $k^{n+1}$ と同じものになる。
+
+</Example>
+
+<Proposition id="indicator-basis" title="写像の空間の基底">
+
+$I$ を有限集合とし、$i\in I$ に対し、$i$ で $1$、それ以外で $0$ をとる写像を $\delta_i:I\to k$ とおく。$\delta_i$（$i\in I$）は [[#functions-form-vector-space]] の空間の[=基底=]で、$T=\sum_{i\in I}T(i)\,\delta_i$。特にこの空間の[=次元=]は $I$ の元の個数である。
+
+</Proposition>
+
+<Proof>
+
+$j\in I$ で両辺を評価すると、$\sum_iT(i)\delta_i(j)=T(j)$ なので $T=\sum_iT(i)\delta_i$。$\sum_ic_i\delta_i=0$ なら、$j$ で評価して $c_j=0$。
+
+</Proof>

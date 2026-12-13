@@ -85,6 +85,13 @@ ids:
   - "tensor-product-bilinear"
   - "tensor-product-universal-property"
   - "vector-space-tensor-product"
+  - "basis-coordinates-unique"
+  - "basis-size-invariant"
+  - "field"
+  - "functions-form-vector-space"
+  - "indicator-basis"
+  - "vector-space"
+  - "vector-space-basis"
 
 renamed: {}
 
