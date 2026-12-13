@@ -10,6 +10,9 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { parse as parseYaml } from "yaml";
 import type { Problem } from "./errors.ts";
+import { follow } from "./model.ts";
+
+export { follow };
 
 export type Ledger = {
   /** Every block id ever issued, in the order it was added. */
@@ -84,17 +87,6 @@ export function checkLedger(ledger: Ledger, current: CurrentIds, file: string): 
   }
   for (const id of ledger.retired) if (!issued.has(id)) report(`retired: "${id}" was never issued`);
   return problems;
-}
-
-/** The id an old id ends up as after every rename, or undefined for a cycle. */
-export function follow(ledger: Pick<Ledger, "renamed">, id: string): string | undefined {
-  const seen = new Set<string>();
-  while (Object.hasOwn(ledger.renamed, id)) {
-    if (seen.has(id)) return undefined;
-    seen.add(id);
-    id = ledger.renamed[id];
-  }
-  return id;
 }
 
 /** Adds the ids in use that the ledger does not have yet. */

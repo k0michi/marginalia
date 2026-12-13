@@ -125,3 +125,14 @@ export function linkText(from: Note, to: Note, anchor?: string) {
   const label = blockLabel(found.block);
   return local ? label : `${label}（${found.block.title ?? to.title}）`;
 }
+
+/** The id an old id ends up as after every rename, or undefined for a cycle. */
+export function follow(ledger: { renamed: Record<string, string> }, id: string): string | undefined {
+  const seen = new Set<string>();
+  while (Object.hasOwn(ledger.renamed, id)) {
+    if (seen.has(id)) return undefined;
+    seen.add(id);
+    id = ledger.renamed[id];
+  }
+  return id;
+}
