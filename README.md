@@ -1,6 +1,6 @@
 # Marginalia
 
-A personal mathematics DeepWiki: the owner's own notes, built from MDX with React Router and KaTeX.
+A personal mathematics DeepWiki built from MDX notes with React Router and KaTeX.
 The notes are not checked by anyone else and may contain mistakes; they come with no warranty, and the author takes no responsibility for their use.
 
 - Site: https://k0michi.github.io/marginalia/

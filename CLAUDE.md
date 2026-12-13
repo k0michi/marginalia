@@ -3,8 +3,7 @@
 > **Keep in sync.** `AGENTS.md` and `CLAUDE.md` are identical copies of this guide, one for each kind of agent.
 > Change both in the same commit. `npm test` fails when they differ.
 
-Marginalia is a personal mathematics wiki. It is the owner's notebook, not a site of articles for readers:
-the owner's own understanding comes first, and every feature exists to help them see how definitions, theorems and notes depend on each other.
+Marginalia is a personal mathematics wiki. Every feature exists to show how definitions, theorems and notes depend on each other.
 
 ## Ground rules
 
