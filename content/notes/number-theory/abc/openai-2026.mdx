@@ -1,0 +1,85 @@
+---
+title: OpenAI「The abc conjecture」(2026)
+tags: [数論, 論文]
+requires: [ABC 予想]
+paper: openai2026abc
+---
+
+2026年12月11日版として OpenAI の数学リポジトリに置かれたプレプリント。[[ABC 予想]]を、明示的な定数つきで証明したと主張する。
+
+## 主張
+
+<Definition id="tower" title="塔関数">
+
+$\operatorname{tow}_0(t)=t$、$\operatorname{tow}_{j+1}(t)=2^{\operatorname{tow}_j(t)}$ で<dfn>塔関数</dfn> $\operatorname{tow}_j$ を定める。
+
+</Definition>
+
+<Theorem id="effective-abc" title="有効版 abc（論文の定理 A）">
+
+論文は次を主張する [@openai2026abc, Theorem A]。実数 $\varepsilon>0$ に対し $N=1+\lceil 1/\varepsilon\rceil$ とおく。$a+b=c$ を満たす[=互いに素な=]正整数 $a,b,c$ について（$\operatorname{tow}_6$ は[=塔関数=]）
+
+$$
+c\le\max\bigl\{\operatorname{tow}_6(10^{15}N),\ \rad(abc)^{1+\varepsilon}\bigr\}.
+$$
+
+さらに有理数 $\varepsilon>0$ に対しては、最小の $K_\varepsilon$ が計算可能である。
+
+</Theorem>
+
+<Corollary id="effective-abc-implies-abc" title="定理 A から abc 予想">
+
+[[#effective-abc]] が正しければ、[[abc#abc-conjecture]] は $K_\varepsilon=\operatorname{tow}_6(10^{15}N)$ で成り立つ。
+
+</Corollary>
+
+<Proof>
+
+$K=\operatorname{tow}_6(10^{15}N)\ge1$ と $\rad(abc)\ge1$ より、$\max\{K,\rad(abc)^{1+\varepsilon}\}\le K\rad(abc)^{1+\varepsilon}$。
+
+</Proof>
+
+論文は、これとは別に例外の個数を数える直接の証明も与える。
+
+<Definition id="exceptional-range" title="例外的な範囲">
+
+$\mathcal I_j=[2^{2^j},2^{2^{j+1}})$（$j=0,1,\dots$）とおく。$0<\eta<1$ について、$c\in\mathcal I_j$ かつ $\log\rad(abc)\le(1-\eta)\log c$ となる[=互いに素な=]組 $a+b=c$ があるとき、$j$ は<dfn lt="例外的">水準 η で例外的</dfn>という。
+
+</Definition>
+
+<Theorem id="exceptional-ranges" title="例外的な範囲の個数（論文の定理 D）">
+
+論文は次を主張する [@openai2026abc, Theorem D]。実効的に計算できる絶対定数 $C$（$C=10^{12}$ でよい）があり、水準 $\eta$ で[=例外的=]な $j$ の個数は高々 $\exp(\exp(\exp(C/\eta)))$。
+
+</Theorem>
+
+<Corollary id="exceptional-ranges-implies-abc" title="定理 D から abc 予想">
+
+[[#exceptional-ranges]] が正しければ [[abc#abc-conjecture]] が成り立つ。
+
+</Corollary>
+
+<Proof>
+
+$\varepsilon>0$ を固定し $\eta=\varepsilon/(1+\varepsilon)$ とおく。
+
+1. $c>\rad(abc)^{1+\varepsilon}$ となる組は $\log\rad(abc)<(1-\eta)\log c$ を満たす（[[abc]] の最後の注意）。
+2. $a,b\ge1$ より $c\ge2$。区間 $\mathcal I_j$ は $[2,\infty)$ を覆うので、そのような組の $c$ はある $\mathcal I_j$ に入り、その $j$ は[=例外的=]である。
+3. 定理 D より例外的な $j$ は有限個。各 $\mathcal I_j$ は有界で $a,b<c$ だから、$c\in\mathcal I_j$ となる組は有限個。よって $c>\rad(abc)^{1+\varepsilon}$ となる組は有限個。
+4. $\varepsilon$ は任意なので、[[abc#abc-finite-exceptions]] により予想が従う。
+
+この議論では $K_\varepsilon$ は計算できない。例外的な $j$ の個数は分かっても、その位置は分からないからである。
+
+</Proof>
+
+<Remark title="位置づけ">
+
+論文は他に、[=?数体=]上の abc（定理 B）と、曲線上の[=?高さ=]の不等式（定理 C、[=?Vojta 予想=]型）も主張する。定理 A の明示的な定数は、同時に公開された別のプレプリントの不等式に依っている [@openai2026abc, §1]。
+
+</Remark>
+
+<Remark title="状態（未確認）">
+
+査読前のプレプリントで、このノートを書いた時点では独立した検証を確認していない。上の定理 A と D は論文の主張をそのまま書いたもので、ここでは証明を確かめていない。確かめたのは、そこから abc 予想が従うという2つの系だけである。
+
+</Remark>
