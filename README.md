@@ -48,6 +48,6 @@ Frontmatter fields: `title` (required), `aliases`, `tags`, `requires` (prerequis
 | `[=?term=]` | A term with no definition yet, shown without a link |
 | `<Theorem id="name" title="…">` | Numbered block: `Definition`, `Theorem`, `Proposition`, `Lemma`, `Corollary`, `Conjecture`, `Example`, `Remark`; `Proof` is unnumbered |
 
-A numbered block uses the blocks that it or the `Proof` after it links to, and the blocks that define the terms it references. Each block lists the blocks that use it, `/graph/blocks` draws the whole graph, and circular use is an error. A numbered block without an `id` gets one from its kind and number, such as `example-4`; give it an `id` to link to it.
+Every `[[note#id]]` and `[=term=]` that points to a block or a term is recorded with where it is written: a numbered block (a `Proof` counts as part of the block before it), or else the section it is in. Each block lists what it refers to and where it and each term it defines are referenced, clicking a `<dfn>` lists where that term is referenced, and `/graph/blocks` draws the blocks with references counted per block. Circular use between blocks is an error. A numbered block without an `id` gets one from its kind and number, such as `example-4`; give it an `id` to link to it.
 
 Interactive components live in `app/` and are imported into notes with `import { Demo } from "~/…"`.
