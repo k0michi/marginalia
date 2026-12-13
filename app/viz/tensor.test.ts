@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { formatValue, tensorEntries } from "./tensor.ts";
+import { formatValue, markedKeys, tensorEntries } from "./tensor.ts";
 
 test("values are read in lexicographic order of the indices", () => {
   const entries = tensorEntries([2, 2, 2], [1, 0, 0, 0, 0, 0, 0, 1]);
@@ -27,4 +27,10 @@ test("values are shown as the notes write them", () => {
   assert.equal(formatValue(-2), "−2");
   assert.equal(formatValue(0.5), "0.5");
   assert.equal(formatValue(-1 / 3), "−0.333");
+});
+
+test("marked entries are checked against the shape", () => {
+  assert.deepEqual([...markedKeys([2, 2, 2], [[1, 1, 1], [2, 2, 2]])], ["1,1,1", "2,2,2"]);
+  assert.throws(() => markedKeys([2, 2, 2], [[1, 3, 1]]), /outside the shape/);
+  assert.throws(() => markedKeys([2, 2, 2], [[0, 1, 1]]), /outside the shape/);
 });

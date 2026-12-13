@@ -45,6 +45,19 @@ export function tensorEntries(shape: Shape3, values: number[]): Entry[] {
   return entries;
 }
 
+/**
+ * The entries to mark, as keys such as "1,2,2". Indices are 1-based, as in the notes.
+ * Throws on an index outside the shape, so a broken figure fails the prerender.
+ */
+export function markedKeys(shape: Shape3, marked: Shape3[]): Set<string> {
+  for (const index of marked) {
+    if (index.length !== 3 || index.some((value, axis) => !Number.isInteger(value) || value < 1 || value > shape[axis])) {
+      throw new Error(`TensorCube: marked index [${index.join(", ")}] is outside the shape ${shape.join("×")}`);
+    }
+  }
+  return new Set(marked.map((index) => index.join(",")));
+}
+
 /** A value as the notes write it: integers plainly, others with at most three decimals. */
 export function formatValue(value: number) {
   if (Number.isInteger(value)) return value < 0 ? `−${-value}` : String(value);

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Scene3D, type DrawContext } from "./Scene3D";
-import { formatValue, tensorEntries, type Shape3 } from "./tensor";
+import { formatValue, markedKeys, tensorEntries, type Shape3 } from "./tensor";
 
 export type TensorCubeProps = {
   /** Sizes of the three axes, at most 6 each. */
@@ -9,6 +9,8 @@ export type TensorCubeProps = {
   values: number[];
   /** Names of the three axes, such as the points a, b, c. */
   axes?: [string, string, string];
+  /** Entries to mark, by their 1-based indices, such as the ones a contraction adds up. */
+  marked?: Shape3[];
   height?: number;
   caption?: ReactNode;
 };
@@ -16,10 +18,12 @@ export type TensorCubeProps = {
 /**
  * A tensor with three indices drawn as a block of touching cells, one per entry: as in a matrix the
  * first axis runs down and the second right; the third runs away from the viewer. Non-zero entries
- * are filled, more strongly the larger they are.
+ * are filled, more strongly the larger they are; when some entries are marked, only those stand out.
  */
-export function TensorCube({ shape, values, axes = ["1", "2", "3"], height = 300, caption }: TensorCubeProps) {
+export function TensorCube({ shape, values, axes = ["1", "2", "3"], marked = [], height = 300, caption }: TensorCubeProps) {
   const entries = tensorEntries(shape, values);
+  const marks = markedKeys(shape, marked);
+  const isMarked = (index: Shape3) => marks.has(index.join(","));
   const largest = Math.max(...entries.map((entry) => Math.abs(entry.value)), 1);
   const [n1, n2, n3] = shape;
   const reach = Math.max(n1, n2, n3);
@@ -34,20 +38,21 @@ export function TensorCube({ shape, values, axes = ["1", "2", "3"], height = 300
         const fill = new THREE.Mesh(cell.clone(), new THREE.MeshBasicMaterial({
           color: palette.link,
           transparent: true,
-          opacity: 0.15 + 0.35 * Math.abs(entry.value) / largest,
+          opacity: marks.size === 0 ? 0.15 + 0.35 * Math.abs(entry.value) / largest : isMarked(entry.index) ? 0.5 : 0.04,
           depthWrite: false,
         }));
         fill.position.copy(at);
         group.add(fill);
       }
       const outline = new THREE.LineSegments(edges.clone(), new THREE.LineBasicMaterial({
-        color: entry.value !== 0 ? palette.link : palette.muted,
+        color: marks.size === 0 ? (entry.value !== 0 ? palette.link : palette.muted) : isMarked(entry.index) ? palette.link : palette.muted,
         transparent: entry.value === 0,
         opacity: entry.value === 0 ? 0.45 : 1,
       }));
       outline.position.copy(at);
       group.add(outline);
-      label(formatValue(entry.value), entry.position, entry.value !== 0 ? "viz-value viz-value-strong" : "viz-value");
+      const strength = entry.value !== 0 && (marks.size === 0 || isMarked(entry.index)) ? "viz-value viz-value-strong" : "viz-value";
+      label(formatValue(entry.value), entry.position, isMarked(entry.index) ? `${strength} viz-value-marked` : strength);
     }
     cell.dispose();
     edges.dispose();
@@ -58,7 +63,7 @@ export function TensorCube({ shape, values, axes = ["1", "2", "3"], height = 300
     for (let k = 0; k < n3; k++) label(`${axes[2]} ${k + 1}`, [-left + 0.85, -top - 0.35, front - k], "viz-axis");
   };
 
-  const fallback = <TensorSlices shape={shape} values={values} axes={axes} />;
+  const fallback = <TensorSlices shape={shape} values={values} axes={axes} isMarked={isMarked} />;
   const description = `${axes.join("・")} の添字をもつ ${n1}×${n2}×${n3} のテンソル`;
 
   return <Scene3D
@@ -72,7 +77,7 @@ export function TensorCube({ shape, values, axes = ["1", "2", "3"], height = 300
 }
 
 /** The same tensor as one table per value of the third index. */
-function TensorSlices({ shape, values, axes }: Required<Pick<TensorCubeProps, "shape" | "values" | "axes">>) {
+function TensorSlices({ shape, values, axes, isMarked }: Required<Pick<TensorCubeProps, "shape" | "values" | "axes">> & { isMarked: (index: Shape3) => boolean }) {
   const [n1, n2, n3] = shape;
   const entries = tensorEntries(shape, values);
   const at = (i: number, j: number, k: number) => entries[(i * n2 + j) * n3 + k].value;
@@ -81,7 +86,7 @@ function TensorSlices({ shape, values, axes }: Required<Pick<TensorCubeProps, "s
       <caption>{axes[2]} = {k + 1}</caption>
       <tbody>
         {Array.from({ length: n1 }, (_, i) => <tr key={i}>
-          {Array.from({ length: n2 }, (_, j) => <td key={j}>{formatValue(at(i, j, k))}</td>)}
+          {Array.from({ length: n2 }, (_, j) => <td key={j} className={isMarked([i + 1, j + 1, k + 1]) ? "viz-value-marked" : undefined}>{formatValue(at(i, j, k))}</td>)}
         </tr>)}
       </tbody>
     </table>)}

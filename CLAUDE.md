@@ -160,4 +160,4 @@ import { TensorCube } from "~/viz/TensorCube";
 <TensorCube shape={[2, 2, 2]} values={[1, 0, 0, 0, 0, 0, 0, 1]} axes={["a", "b", "c"]} />
 ```
 
-`values` lists the entries in lexicographic order of the indices; the first axis runs down, the second right and the third away from the viewer.
+`values` lists the entries in lexicographic order of the indices; the first axis runs down, the second right and the third away from the viewer. `marked` lists 1-based indices of entries to pick out, such as the ones a contraction adds up; only those are then filled. A tensor with four indices is drawn as one cube per value of an index.
