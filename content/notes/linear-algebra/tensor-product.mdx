@@ -12,13 +12,10 @@ tags: [線形代数, テンソル]
 
 <Definition id="vector-space-tensor-product" title="ベクトル空間のテンソル積">
 
-$V$ の基底を $e_1,\dots,e_m$、$W$ の基底を $f_1,\dots,f_n$ とする。$mn$ 個の記号 $e_i\otimes f_j$ を基底とするベクトル空間を $V$ と $W$ の<dfn lt="空間のテンソル積">ベクトル空間のテンソル積</dfn>といい、$V\otimes W$ と書く。$v=\sum_ia_ie_i\in V$、$w=\sum_jb_jf_j\in W$ に対し
+$V$ の基底を $e_1,\dots,e_m$、$W$ の基底を $f_1,\dots,f_n$ とする。写像 $T:\{1,\dots,m\}\times\{1,\dots,n\}\to k$ の全体は、値ごとの和とスカラー倍で $k$ ベクトル空間をなす。これを $V$ と $W$ の<dfn lt="空間のテンソル積">ベクトル空間のテンソル積</dfn>といい、$V\otimes W$ と書く。$T$ の $(i,j)$ での値を $T_{ij}$ と書く。
 
-$$
-v\otimes w=\sum_{i,j}a_ib_j\,e_i\otimes f_j
-$$
-
-と定め、この形の元を<dfn lt="純テンソル">単純テンソル</dfn>という。
+1. $(i,j)$ で $1$、それ以外で $0$ をとる写像を $e_i\otimes f_j$ と書く。
+2. $v=\sum_ia_ie_i\in V$、$w=\sum_jb_jf_j\in W$ に対し、$(i,j)\mapsto a_ib_j$ で定まる写像を $v\otimes w$ と書き、この形の元を<dfn lt="純テンソル">単純テンソル</dfn>という。
 
 </Definition>
 
@@ -73,7 +70,7 @@ $$
 
 <Remark>
 
-$V\otimes W$ の元 $T=\sum_{i,j}T_{ij}\,e_i\otimes f_j$ は、係数を並べた $m\times n$ 配列 $(T_{ij})$ と同じものである。単純テンソル $v\otimes w$ の配列は $(a_ib_j)$、つまり行列 $ab^{\mathsf T}$。$\dim(V\otimes W)=\dim V\cdot\dim W$ で、次元は和ではなく積になる。
+$V\otimes W$ の元 $T$ は、値を並べた $m\times n$ 配列 $(T_{ij})$ と同じものである。$e_i\otimes f_j$ は $V\otimes W$ の基底をなし、$T=\sum_{i,j}T_{ij}\,e_i\otimes f_j$ と書ける。特に $v\otimes w=\sum_{i,j}a_ib_j\,e_i\otimes f_j$。単純テンソル $v\otimes w$ の配列は $(a_ib_j)$、つまり行列 $ab^{\mathsf T}$。$\dim(V\otimes W)=\dim V\cdot\dim W$ で、次元は和ではなく積になる。
 
 </Remark>
 
@@ -87,8 +84,10 @@ $$
 
 を与える。
 
-1. 添字の組 $(i_x)_{x\in S}$（$1\le i_x\le n_x$）ごとに記号 $\bigotimes_{x\in S}e^{x}_{i_x}$ を考え、これらを基底とするベクトル空間を $\bigotimes_{x\in S}V_x$ と書く。
-2. ベクトル $v_x=a^{x}_1e^{x}_1+\dots+a^{x}_{n_x}e^{x}_{n_x}\in V_x$（$x\in S$）に対し、$\bigotimes_{x\in S}v_x$ を、基底 $\bigotimes_{x\in S}e^{x}_{i_x}$ の係数が $\prod_{x\in S}a^{x}_{i_x}$ であるベクトルと定める。
+添字の組 $(i_x)_{x\in S}$（$1\le i_x\le n_x$）の全体を $I$ とする。写像 $T:I\to k$ の全体がなす $k$ ベクトル空間を $\bigotimes_{x\in S}V_x$ と書く。
+
+1. 組 $(i_x)_{x\in S}$ で $1$、それ以外で $0$ をとる写像を $\bigotimes_{x\in S}e^{x}_{i_x}$ と書く。
+2. $v_x=a^{x}_1e^{x}_1+\dots+a^{x}_{n_x}e^{x}_{n_x}\in V_x$（$x\in S$）に対し、$(i_x)_{x\in S}\mapsto\prod_{x\in S}a^{x}_{i_x}$ で定まる写像を $\bigotimes_{x\in S}v_x$ と書く。
 
 </Definition>
 
