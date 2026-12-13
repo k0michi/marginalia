@@ -46,7 +46,7 @@ import { TensorCube } from "~/viz/TensorCube";
 $S$ 上の[=テンソル=] $T\in\bigotimes_xV_x$ と $T'\in\bigotimes_xV'_x$ について：
 
 - <dfn>テンソル積</dfn> $T\otimes T'$ は、各点に $V_x\otimes V'_x$ を置き、成分を $T(i)T'(i')$ とするテンソル。
-- <dfn>直和</dfn> $T\oplus T'$ は、各点に $V_x\oplus V'_x$ を置き、全ての点で $V_x$ 側の添字を選んだときは $T$ の成分、全ての点で $V'_x$ 側を選んだときは $T'$ の成分、点によって選ぶ側が混ざるときは $0$ とするテンソル。
+- <dfn>直和</dfn> $T\oplus T'$ は、各点に[=ベクトル空間の直和|直和=] $V_x\oplus V'_x$ を置いたテンソルで、$V_x$ の基底 $e^{x}_i$ と $V'_x$ の基底 $e'^{x}_j$ から [[vector-space#direct-sum-basis]] の基底 $(e^{x}_i,0)$、$(0,e'^{x}_j)$ をとって成分を定める。全ての点で $(e^{x}_{i_x},0)$ の形を選んだ組では $T(i_x:x\in S)$、全ての点で $(0,e'^{x}_{j_x})$ の形を選んだ組では $T'(j_x:x\in S)$、それ以外の組では $0$ とする。
 
 </Definition>
 
