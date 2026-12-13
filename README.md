@@ -47,7 +47,8 @@ Frontmatter fields: `title` (required), `aliases`, `tags`, `requires` (prerequis
 | `[=term=]`, `[=term\|text=]` | Link to a defined term |
 | `[=?term=]` | A term with no definition yet, shown without a link |
 | `<Theorem id="name" title="…">` | Numbered block: `Definition`, `Theorem`, `Proposition`, `Lemma`, `Corollary`, `Conjecture`, `Example`, `Remark`; `Proof` is unnumbered |
+| `<Proof>`, `<Proof of="name">` | Proof of the theorem, proposition, lemma or corollary right before it, or of the block named by `of` |
 
-Every `[[note#id]]` and `[=term=]` that points to a block or a term is recorded with where it is written: a numbered block (a `Proof` counts as part of the block before it), or else the section it is in. Each block lists what it refers to and where it and each term it defines are referenced, clicking a `<dfn>` lists where that term is referenced, and `/graph/blocks` draws the blocks with references counted per block. Circular use between blocks is an error. A numbered block without an `id` gets one from its kind and number, such as `example-4`; give it an `id` to link to it.
+Every `[[note#id]]` and `[=term=]` that points to a block or a term is recorded with where it is written: a numbered block (a `Proof` counts as part of the block it proves), or else the section it is in. Each block lists what it refers to and where it and each term it defines are referenced, clicking a `<dfn>` lists where that term is referenced, and `/graph/blocks` draws the blocks with references counted per block. Circular use between blocks is an error. A numbered block without an `id` gets one from its kind and number, such as `example-4`, for these lists only: linking to it is an error, so give the block an `id` to link to it.
 
 Interactive components live in `app/` and are imported into notes with `import { Demo } from "~/…"`.
