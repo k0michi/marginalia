@@ -35,6 +35,7 @@ export function Sidebar() {
         <li><NavLink to="/" end>索引</NavLink></li>
         <li><NavLink to="/terms">用語</NavLink></li>
         <li><NavLink to="/graph">依存グラフ</NavLink></li>
+        <li><NavLink to="/marks">評価履歴</NavLink></li>
       </ul>
     </nav>
     <nav className="rail-section" aria-labelledby="side-notes">

@@ -6,6 +6,6 @@ export default {
   ssr: false,
   async prerender() {
     const { index } = await loadWiki(process.cwd());
-    return ["/", "/graph", "/graph/blocks", "/terms", ...index.notes.map(({ slug }) => `/notes/${slug}`)];
+    return ["/", "/graph", "/graph/blocks", "/terms", "/marks", ...index.notes.map(({ slug }) => `/notes/${slug}`)];
   },
 } satisfies Config;
