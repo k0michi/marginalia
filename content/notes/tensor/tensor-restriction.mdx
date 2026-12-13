@@ -94,6 +94,35 @@ $$
 
 </Definition>
 
+<Example title="行を足す、行を取り出す、層を足す">
+
+$S=\{a,b\}$ なら、[=テンソル=] $T$ は行列で、成分の式は
+
+$$
+(LT)(u,v)=\sum_{i,j}(L_a)_{ui}\,T(i,j)\,(L_b)_{vj}=\bigl(L_aTL_b^{\top}\bigr)_{uv}
+$$
+
+となる。つまり[=制限|テンソルの制限=]は、行に $L_a$ を左から、列に $L_b$ を右から掛けることである。$T=\begin{pmatrix}2&3\\5&7\end{pmatrix}$、$L_b$ を恒等写像として：
+
+1. $L_a=\begin{pmatrix}1&1\end{pmatrix}:k^2\to k$ なら $L_aT=\begin{pmatrix}7&10\end{pmatrix}$。$2$ つの行を足して $1$ 行にしている。
+2. $L_a=\begin{pmatrix}1&0\end{pmatrix}:k^2\to k$ なら $L_aT=\begin{pmatrix}2&3\end{pmatrix}$。$1$ 行目だけを取り出している。
+3. $L_a=\begin{pmatrix}0&1\\1&0\end{pmatrix}$ なら $L_aT=\begin{pmatrix}5&7\\2&3\end{pmatrix}$。行を入れ替えているだけで、逆に戻せる。
+
+$S=\{a,b,c\}$ で各点に $k^2$ を置き、$L_a$、$L_b$ を恒等写像、$L_c=\begin{pmatrix}1&1\end{pmatrix}:k^2\to k$ とすると、$(LT)(i,j,1)=T(i,j,1)+T(i,j,2)$ で、立方体の奥行き方向の $2$ 層を足して $1$ 層の行列にする。例えば
+
+$$
+\begin{aligned}
+&T(1,1,1)=3,\ T(1,1,2)=-5,\ T(1,2,1)=8,\ T(1,2,2)=4,\\
+&T(2,1,1)=-7,\ T(2,1,2)=6,\ T(2,2,1)=9,\ T(2,2,2)=-4
+\end{aligned}
+$$
+
+なら、結果は行列 $\begin{pmatrix}-2&12\\-1&5\end{pmatrix}$ である。
+
+どの場合も、新しい成分は元の成分の線形結合で、制限で情報が増えることはない。
+
+</Example>
+
 <Example id="shared-label-tensor" title="共有ラベル（GHZ テンソル）">
 
 空でない $I\subseteq S$ と正の整数 $q$ について、$I$ の各点に $k^q$、他の点に $k$ を置き
