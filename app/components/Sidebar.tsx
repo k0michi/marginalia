@@ -1,27 +1,31 @@
-import { useState } from "react";
-import { NavLink } from "react-router";
-import { notePath, notes, type Note } from "~/wiki";
+import { useEffect, useState } from "react";
+import { NavLink, useLocation } from "react-router";
+import { ancestors, childrenOf, notePath, notes, type Note } from "~/wiki";
 
-const untagged = "未分類";
 const normalize = (text: string) => text.normalize("NFKC").toLowerCase();
-
-// A note appears under each of its tags, like a category in a wiki.
-const groups = (() => {
-  const byTag = new Map<string, Note[]>();
-  for (const note of notes) {
-    for (const tag of note.tags.length ? note.tags : [untagged]) {
-      byTag.set(tag, [...(byTag.get(tag) ?? []), note]);
-    }
-  }
-  return [...byTag].sort(([a], [b]) => (a === untagged ? 1 : b === untagged ? -1 : a.localeCompare(b, "ja")));
-})();
-
 const matches = (note: Note, query: string) =>
   [note.title, note.slug, ...note.aliases].some((text) => normalize(text).includes(query));
+
+/** The slug of the note shown at a path, if any. */
+const slugAt = (pathname: string) =>
+  pathname.startsWith("/notes/") ? decodeURIComponent(pathname.slice("/notes/".length)).replace(/\/+$/, "") : undefined;
 
 export function Sidebar() {
   const [filter, setFilter] = useState("");
   const query = normalize(filter.trim());
+  const current = slugAt(useLocation().pathname);
+
+  // The branch holding the current note opens; branches opened by hand stay open.
+  const [expanded, setExpanded] = useState<Set<string>>(new Set());
+  useEffect(() => {
+    if (!current) return;
+    setExpanded((open) => new Set([...open, current, ...ancestors(current).map(({ slug }) => slug)]));
+  }, [current]);
+  const toggle = (slug: string) => setExpanded((open) => {
+    const next = new Set(open);
+    if (!next.delete(slug)) next.add(slug);
+    return next;
+  });
 
   return <nav className="sidebar-nav" aria-label="ノート">
     <ul className="sidebar-links">
@@ -37,17 +41,32 @@ export function Sidebar() {
       onChange={(event) => setFilter(event.target.value)}
     />
     {query
-      ? <NoteList notes={notes.filter((note) => matches(note, query))} />
-      : groups.map(([tag, members]) => <details key={tag} open className="sidebar-group">
-        <summary>{tag}<span className="count">{members.length}</span></summary>
-        <NoteList notes={members} />
-      </details>)}
+      ? <ul className="tree">{notes.filter((note) => matches(note, query)).map((note) => <li key={note.slug}>
+        <div className="tree-row"><NavLink to={notePath(note.slug)}>{note.title}</NavLink></div>
+      </li>)}</ul>
+      : <Tree parent={undefined} expanded={expanded} toggle={toggle} />}
   </nav>;
 }
 
-function NoteList({ notes }: { notes: Note[] }) {
-  if (notes.length === 0) return <p className="sidebar-empty">該当なし</p>;
-  return <ul className="sidebar-notes">
-    {notes.map((note) => <li key={note.slug}><NavLink to={notePath(note.slug)}>{note.title}</NavLink></li>)}
+function Tree({ parent, expanded, toggle }: { parent?: string; expanded: Set<string>; toggle: (slug: string) => void }) {
+  const items = childrenOf(parent);
+  if (items.length === 0) return null;
+  return <ul className="tree">
+    {items.map((note) => {
+      const hasChildren = childrenOf(note.slug).length > 0;
+      const open = expanded.has(note.slug);
+      return <li key={note.slug}>
+        <div className="tree-row">
+          {hasChildren
+            ? <button type="button" className="tree-toggle" aria-expanded={open}
+              aria-label={`${note.title}を${open ? "閉じる" : "開く"}`} onClick={() => toggle(note.slug)}>
+              <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M3 1.5L7 5L3 8.5" fill="none" stroke="currentColor" strokeWidth="1.5" /></svg>
+            </button>
+            : <span className="tree-toggle" aria-hidden="true" />}
+          <NavLink to={notePath(note.slug)} end>{note.title}</NavLink>
+        </div>
+        {hasChildren && open && <Tree parent={note.slug} expanded={expanded} toggle={toggle} />}
+      </li>;
+    })}
   </ul>;
 }

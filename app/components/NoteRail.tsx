@@ -37,8 +37,9 @@ function useActiveId(ids: string[]) {
   return active;
 }
 
-export function NoteRail({ note, chain, usedBy, linkedFrom }: {
+export function NoteRail({ note, children, chain, usedBy, linkedFrom }: {
   note: Note;
+  children: Note[];
   chain: Note[];
   usedBy: Note[];
   linkedFrom: Note[];
@@ -55,6 +56,7 @@ export function NoteRail({ note, chain, usedBy, linkedFrom }: {
         </li>)}
       </ol>
     </nav>}
+    {children.length > 0 && <RailNotes title="下位ノート" notes={children} />}
     {chain.length > 0 && <RailNotes title="前提（読む順）" notes={chain} emphasise={note.requires} />}
     {usedBy.length > 0 && <RailNotes title="これを前提とするノート" notes={usedBy} />}
     {linkedFrom.length > 0 && <RailNotes title="リンク元" notes={linkedFrom} />}

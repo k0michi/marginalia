@@ -11,6 +11,16 @@ export const bibliography = index.bibliography;
 const bySlug = new Map(notes.map((note) => [note.slug, note]));
 export const getNote = (slug: string) => bySlug.get(slug);
 
+/** Notes directly under this one, or the top-level notes without a slug. */
+export const childrenOf = (slug?: string) => notes.filter((note) => note.parent === slug);
+
+/** Parents from the top down, not including the note itself. */
+export function ancestors(slug: string): Note[] {
+  const chain: Note[] = [];
+  for (let parent = getNote(slug)?.parent; parent; parent = getNote(parent)?.parent) chain.unshift(getNote(parent)!);
+  return chain;
+}
+
 /** Notes that list this note as a prerequisite. */
 export const dependents = (slug: string) => notes.filter((note) => note.requires.includes(slug));
 

@@ -4,7 +4,7 @@ import { mdxComponents } from "~/components/mdx";
 import { NoteRail } from "~/components/NoteRail";
 import { References, ReferenceText } from "~/components/References";
 import { noteContent } from "~/content";
-import { backlinks, bibliography, dependents, getNote, prerequisites } from "~/wiki";
+import { ancestors, backlinks, bibliography, childrenOf, dependents, getNote, notePath, prerequisites } from "~/wiki";
 import type { Route } from "./+types/note";
 
 // Prerendered pages are requested with a trailing slash.
@@ -24,6 +24,9 @@ export default function NotePage({ params }: Route.ComponentProps) {
   return <div className="note-layout">
     <article className="note">
       <header className="note-header">
+        {note.parent && <nav className="breadcrumbs" aria-label="階層">
+          <ol>{ancestors(note.slug).map((entry) => <li key={entry.slug}><Link to={notePath(entry.slug)}>{entry.title}</Link></li>)}</ol>
+        </nav>}
         {note.tags.length > 0 && <p className="note-tags">
           {note.tags.map((tag) => <Link key={tag} to={`/?tag=${encodeURIComponent(tag)}`}>#{tag}</Link>)}
         </p>}
@@ -36,6 +39,7 @@ export default function NotePage({ params }: Route.ComponentProps) {
     </article>
     <NoteRail
       note={note}
+      children={childrenOf(note.slug)}
       chain={prerequisites(note.slug)}
       usedBy={usedBy}
       linkedFrom={backlinks(note.slug).filter((entry) => !usedBy.includes(entry))}
