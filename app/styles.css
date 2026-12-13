@@ -328,7 +328,7 @@ dfn:is(:target, .is-target) { background: var(--highlight); }
 /* 2D plots */
 .plot-svg { display: block; width: 100%; height: auto; border: 1px solid var(--rule); background: var(--bg); }
 .plot-grid { stroke: var(--rule); stroke-width: 1; }
-.plot-tick { font-family: var(--font-sans); font-size: 14px; fill: var(--muted); }
+.plot-tick { font-family: KaTeX_Main, "Times New Roman", serif; font-size: 16px; fill: var(--muted); }
 .plot-max { fill: none; stroke: var(--muted); stroke-width: 1.5; }
 .plot-bound { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 5 4; }
 .plot-curve { fill: none; stroke: var(--link); stroke-width: 2.5; }

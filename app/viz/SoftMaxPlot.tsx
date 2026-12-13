@@ -15,6 +15,9 @@ const width = 480;
 const height = 300;
 const pad = { left: 36, right: 12, top: 12, bottom: 28 };
 
+/** A tick label as TeX would set it: a true minus sign, not a hyphen. */
+const tick = (value: number) => (value < 0 ? `\u2212${-value}` : `${value}`);
+
 /**
  * The graph of x ↦ soft_w(x, 0) with a slider for w, against max(x, 0) and
  * max(x, 0) + w log 2. Plain SVG, so the prerender draws it at the first w.
@@ -44,13 +47,13 @@ export function SoftMaxPlot({ maxW = 2, initialW = 0.5 }: Props) {
         {ticksY.map((y) => (
           <g key={`y${y}`}>
             <line className="plot-grid" x1={pad.left} x2={width - pad.right} y1={sy(y)} y2={sy(y)} />
-            <text className="plot-tick" x={pad.left - 6} y={sy(y)} textAnchor="end" dominantBaseline="middle">{y}</text>
+            <text className="plot-tick" x={pad.left - 6} y={sy(y)} textAnchor="end" dominantBaseline="middle">{tick(y)}</text>
           </g>
         ))}
         {ticksX.map((x) => (
           <g key={`x${x}`}>
             <line className="plot-grid" x1={sx(x)} x2={sx(x)} y1={pad.top} y2={height - pad.bottom} />
-            <text className="plot-tick" x={sx(x)} y={height - pad.bottom + 16} textAnchor="middle">{x}</text>
+            <text className="plot-tick" x={sx(x)} y={height - pad.bottom + 16} textAnchor="middle">{tick(x)}</text>
           </g>
         ))}
         <path className="plot-max" d={maxLine} />
