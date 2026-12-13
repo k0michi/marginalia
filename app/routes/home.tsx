@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import { notePath, notes, type Note } from "~/wiki";
+import { pageTitle } from "~/site";
 
-export const meta = () => [{ title: "数学 Wiki" }];
+export const meta = () => [{ title: pageTitle() }];
 
 const tags = [...new Set(notes.flatMap((note) => note.tags))].sort((a, b) => a.localeCompare(b, "ja"));
 const normalize = (text: string) => text.normalize("NFKC").toLowerCase();

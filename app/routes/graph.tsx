@@ -1,7 +1,8 @@
 import { DependencyGraph, GraphTabs } from "~/components/DependencyGraph";
 import { notes } from "~/wiki";
+import { pageTitle } from "~/site";
 
-export const meta = () => [{ title: "依存グラフ | 数学 Wiki" }];
+export const meta = () => [{ title: pageTitle("依存グラフ") }];
 
 export default function Graph() {
   return <div className="page">

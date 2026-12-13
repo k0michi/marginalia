@@ -4,6 +4,7 @@ import { CommandPalette, usePaletteShortcut } from "./CommandPalette";
 import { LinkPreview } from "./Preview";
 import { Sidebar } from "./Sidebar";
 import { ThemeToggle } from "./ThemeToggle";
+import { siteName } from "~/site";
 
 /**
  * Top bar, note sidebar (a drawer on narrow screens) and the page, laid out
@@ -24,7 +25,7 @@ export function Shell({ children }: { children: ReactNode }) {
           aria-controls="sidebar" onClick={() => setNavOpen(!navOpen)}>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
         </button>
-        <Link to="/" className="site-name">数学 Wiki</Link>
+        <Link to="/" className="site-name">{siteName}</Link>
       </div>
       <button type="button" className="search-button" onClick={openPalette}>
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>

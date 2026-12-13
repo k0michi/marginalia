@@ -8,11 +8,12 @@ import { References, ReferenceText } from "~/components/References";
 import { noteContent } from "~/content";
 import { ancestors, backlinks, bibliography, childrenOf, dependents, getNote, notePath, prerequisites } from "~/wiki";
 import type { Route } from "./+types/note";
+import { pageTitle } from "~/site";
 
 // Prerendered pages are requested with a trailing slash.
 const slugFromPath = (path = "") => path.replace(/\/+$/, "");
 
-export const meta = ({ params }: Route.MetaArgs) => [{ title: `${getNote(slugFromPath(params["*"]))?.title ?? "見つかりません"} | 数学 Wiki` }];
+export const meta = ({ params }: Route.MetaArgs) => [{ title: pageTitle(getNote(slugFromPath(params["*"]))?.title ?? "見つかりません") }];
 
 export default function NotePage({ params }: Route.ComponentProps) {
   useHashTarget();

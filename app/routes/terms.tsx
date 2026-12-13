@@ -1,7 +1,8 @@
 import { Link } from "react-router";
 import { notePath, terms, wantedTerms } from "~/wiki";
+import { pageTitle } from "~/site";
 
-export const meta = () => [{ title: "用語 | 数学 Wiki" }];
+export const meta = () => [{ title: pageTitle("用語") }];
 
 export default function Terms() {
   return <div className="page">

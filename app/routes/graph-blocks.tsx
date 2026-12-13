@@ -1,6 +1,7 @@
 import { BlockGraph, GraphTabs } from "~/components/DependencyGraph";
+import { pageTitle } from "~/site";
 
-export const meta = () => [{ title: "定理と定義の依存グラフ | 数学 Wiki" }];
+export const meta = () => [{ title: pageTitle("定理と定義の依存グラフ") }];
 
 export default function GraphBlocks() {
   return <div className="page">
