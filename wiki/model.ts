@@ -16,13 +16,20 @@ export type BlockKind = keyof typeof blockKinds;
 
 export const isBlockKind = (name: string): name is BlockKind => Object.hasOwn(blockKinds, name);
 
-/** A block in a note, as a link target. */
+/** A block, term or heading in a note, as a link target. */
 export type BlockRef = { slug: string; id: string };
+
+/**
+ * A link or term reference to a block or a term. `from` is the id of the
+ * numbered block it is part of (a proof counts as part of its statement);
+ * outside blocks, `section` is the heading it comes after.
+ */
+export type Use = { to: BlockRef; from?: string; section?: string };
 
 /**
  * `line` is where the item starts in the note, so headings and blocks can be listed in order.
  * Every numbered block has an id. `uses` are the blocks it and its proof
- * link to or take terms from.
+ * link to or take terms from: the note's `uses` counted per block.
  */
 export type Block = { kind: BlockKind; id?: string; number?: number; title?: string; line?: number; uses?: BlockRef[] };
 export type Heading = { id: string; depth: number; text: string; line?: number };
@@ -65,6 +72,8 @@ export type Note = NoteMeta & {
   terms: Term[];
   /** Terms referenced with [=?term=] because nothing defines them yet. */
   wanted: string[];
+  /** Every reference to a block or a term, in reading order, repeated as often as it is written. */
+  uses: Use[];
 };
 
 export type WikiIndex = {

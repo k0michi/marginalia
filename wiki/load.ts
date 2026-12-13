@@ -101,8 +101,9 @@ export async function loadWiki(root: string): Promise<Wiki> {
     blocks: analysis.blocks.map((block) => ({ ...block })),
     links: [],
     citations: [],
-    terms: analysis.terms.map(({ owner, ...term }) => withBlock(term, blockIdAt(analysis, owner))),
+    terms: analysis.terms.map(({ owner, section, ...term }) => withBlock(term, blockIdAt(analysis, owner))),
     wanted: [],
+    uses: [],
   }]));
 
   // Every name of a term is defined once in the whole wiki.
@@ -210,8 +211,9 @@ const withBlock = <T extends object>(value: T, block?: string): T & { block?: st
 const blockIdAt = (analysis: Analysis, index?: number) => (index === undefined ? undefined : analysis.blocks[index].id);
 
 /**
- * A numbered block uses the blocks that it or its proof links to, and the
- * blocks that define the terms it references.
+ * Records every reference to a block or a term. A numbered block uses the
+ * blocks that it or its proof links to, and the blocks that define the
+ * terms it references.
  */
 function collectUses(
   note: Note,
@@ -220,20 +222,30 @@ function collectUses(
   resolve: (name: string) => string | undefined,
   resolveTerm: (name: string) => TermTarget | undefined,
 ) {
+  type Found = { to: BlockRef; block?: string; line?: number; owner?: number; section?: string };
+  const found: Found[] = [
+    ...analysis.links.flatMap(({ target, anchor, line, owner, section }): Found[] => {
+      const slug = target ? resolve(target) : note.slug;
+      const at = slug && anchor !== undefined ? findAnchor(notes.get(slug)!, anchor) : undefined;
+      if (at?.type === "block" && at.block.number !== undefined) return [{ to: { slug: slug!, id: anchor! }, block: anchor, line, owner, section }];
+      if (at?.type === "term") return [{ to: { slug: slug!, id: anchor! }, block: at.term.block, line, owner, section }];
+      return [];
+    }),
+    ...analysis.termRefs.flatMap(({ term, wanted, line, owner, section }): Found[] => {
+      const at = wanted ? undefined : resolveTerm(term);
+      return at ? [{ to: { slug: at.slug, id: at.id }, block: at.block, line, owner, section }] : [];
+    }),
+  ].sort((a, b) => (a.line ?? 0) - (b.line ?? 0));
+
   const uses = new Map<number, Map<string, BlockRef>>();
-  const add = (owner: number | undefined, target: BlockRef) => {
-    if (owner === undefined || (target.slug === note.slug && target.id === note.blocks[owner].id)) return;
+  for (const { to, block, owner, section } of found) {
+    const from = blockIdAt(analysis, owner);
+    // A definition that mentions its own terms does not use itself.
+    if (to.slug === note.slug && from !== undefined && (to.id === from || block === from)) continue;
+    note.uses.push(from !== undefined ? { to, from } : section !== undefined ? { to, section } : { to });
+    if (owner === undefined || block === undefined) continue;
     if (!uses.has(owner)) uses.set(owner, new Map());
-    uses.get(owner)!.set(`${target.slug}#${target.id}`, target);
-  };
-  for (const { target, anchor, owner } of analysis.links) {
-    const slug = target ? resolve(target) : note.slug;
-    const found = slug && anchor !== undefined ? findAnchor(notes.get(slug)!, anchor) : undefined;
-    if (found?.type === "block" && found.block.number !== undefined) add(owner, { slug: slug!, id: anchor! });
-  }
-  for (const { term, wanted, owner } of analysis.termRefs) {
-    const found = wanted ? undefined : resolveTerm(term);
-    if (found?.block) add(owner, { slug: found.slug, id: found.block });
+    uses.get(owner)!.set(`${to.slug}#${block}`, { slug: to.slug, id: block });
   }
   for (const [owner, targets] of uses) note.blocks[owner].uses = [...targets.values()];
 }

@@ -23,8 +23,11 @@ const parser = unified().use(remarkParse).use(remarkMdx).use(markdownPlugins);
 export const parseNote = (source: string): Root => parser.parse(source);
 
 type Located<T> = T & { line?: number };
-/** `owner` is the index in `blocks` of the numbered block the item is part of, if any. */
-type Owned<T> = T & { owner?: number };
+/**
+ * `owner` is the index in `blocks` of the numbered block the item is part of,
+ * if any, and `section` the id of the heading it comes after.
+ */
+type Owned<T> = T & { owner?: number; section?: string };
 
 export type Analysis = {
   frontmatter: unknown;
@@ -59,6 +62,7 @@ export function analyze(tree: Root, file: string): Analysis {
   // The block each node belongs to, set for parents before their children.
   const ownerOf = new Map<Node, number>();
   let statement: number | undefined;
+  let section: string | undefined;
 
   visit(tree, (node, _index, parent) => {
     const line = node.position?.start.line;
@@ -77,6 +81,7 @@ export function analyze(tree: Root, file: string): Analysis {
         const id = slugger.slug(text);
         node.data = { ...node.data, hProperties: { ...node.data?.hProperties, id } };
         analysis.headings.push({ id, depth: node.depth, text, line });
+        section = id;
         break;
       }
       case "mdxjsEsm":
@@ -119,9 +124,9 @@ export function analyze(tree: Root, file: string): Analysis {
       case "text":
         try {
           for (const segment of scan(node.value)) {
-            if (segment.type === "link") analysis.links.push({ ...segment, line, owner });
+            if (segment.type === "link") analysis.links.push({ ...segment, line, owner, section });
             if (segment.type === "cite") analysis.citations.push(...segment.items.map((item) => ({ ...item, line })));
-            if (segment.type === "term") analysis.termRefs.push({ ...segment, line, owner });
+            if (segment.type === "term") analysis.termRefs.push({ ...segment, line, owner, section });
           }
         } catch (error) {
           report((error as Error).message, line);
@@ -146,6 +151,7 @@ export function analyze(tree: Root, file: string): Analysis {
 
 /**
  * `<dfn>term</dfn>` defines a term; `lt="a|b"` adds other names to reference it by.
+ * It becomes `<Dfn id>`.
  * The element gets an id (`dfn-` and the term unless given) to link to.
  */
 function readTerm(
@@ -171,6 +177,8 @@ function readTerm(
   if (!text) report("<dfn> must contain the term it defines", line);
   id ??= `dfn-${slugger.slug(text)}`;
   node.attributes = [{ type: "mdxJsxAttribute", name: "id", value: id }];
+  // Rendered by the Dfn component, which lists where the term is referenced.
+  node.name = "Dfn";
   return { id, text, names, line };
 }
 

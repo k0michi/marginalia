@@ -160,3 +160,24 @@ test("circular use is reported", async () => {
   });
   assert.deepEqual(found, ["Circular use: a#p → a#q → a#p"]);
 });
+
+test("every reference to a block or term is kept with where it comes from", async () => {
+  const wiki = await loadWiki(await fixture({
+    "notes/a.mdx": note("title: A", [
+      '<Definition id="d">\n\n<dfn>素</dfn>と<dfn>素な組</dfn>。[=素=]\n\n</Definition>',
+      '<Theorem id="t">\n\n[=素=]と[=素な組=]と[=素=]\n\n</Theorem>',
+    ].join("\n\n")),
+    "notes/b.mdx": note("title: B", "[=素=]\n\n## 節\n\n[[a#d]] と [[a#dfn-素な組]] と [[a]]"),
+  }));
+  assert.deepEqual(wiki.notes.get("a")!.uses, [
+    { to: { slug: "a", id: "dfn-素" }, from: "t" },
+    { to: { slug: "a", id: "dfn-素な組" }, from: "t" },
+    { to: { slug: "a", id: "dfn-素" }, from: "t" },
+  ]);
+  assert.deepEqual(wiki.notes.get("a")!.blocks.map(({ uses }) => uses), [undefined, [{ slug: "a", id: "d" }]]);
+  assert.deepEqual(wiki.notes.get("b")!.uses, [
+    { to: { slug: "a", id: "dfn-素" } },
+    { to: { slug: "a", id: "d" }, section: "節" },
+    { to: { slug: "a", id: "dfn-素な組" }, section: "節" },
+  ]);
+});
