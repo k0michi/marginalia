@@ -34,26 +34,7 @@ $$
 
 <Example id="juxtaposed-two-matrices" title="2つの行列を並べる">
 
-$X=\begin{pmatrix}1&2\\3&4\end{pmatrix}$ を $\{a,b\}$ 上の、$Y=\begin{pmatrix}5&6\\7&8\end{pmatrix}$ を $\{c,d\}$ 上のテンソルとみる。図では、テンソルを箱で描き、そのテンソルが載っている点ごとに、箱から線を1本出す。線は、その点の添字を表す。$X$ は点 $a,b$ の上にあるので線が2本、$Y$ も2本である。[=並べた積=] $X\boxtimes Y$ は2つの箱を何もつながずに置いたもので、線は $a,b,c,d$ の4本ある。
-
-<figure className="leg-figure">
-<svg viewBox="0 0 360 64" role="img" aria-label="X と Y を並べた図。線 a, b を出す箱 X と、線 c, d を出す箱 Y がつながらずに並ぶ" style={{width: "100%", maxWidth: "22rem", display: "block", margin: "0 auto"}}>
-<text x="28" y="39" textAnchor="middle" fill="currentColor" fontStyle="italic" fontSize="22" fontFamily="KaTeX_Main, serif">a</text>
-<line x1="40" y1="32" x2="90" y2="32" stroke="currentColor" strokeWidth="1.5" />
-<rect x="90" y="17" width="40" height="30" fill="none" stroke="currentColor" strokeWidth="1.5" />
-<text x="110" y="40" textAnchor="middle" fill="currentColor" fontStyle="italic" fontSize="22" fontFamily="KaTeX_Main, serif">X</text>
-<line x1="130" y1="32" x2="170" y2="32" stroke="currentColor" strokeWidth="1.5" />
-<text x="182" y="39" textAnchor="middle" fill="currentColor" fontStyle="italic" fontSize="22" fontFamily="KaTeX_Main, serif">b</text>
-<text x="208" y="39" textAnchor="middle" fill="currentColor" fontStyle="italic" fontSize="22" fontFamily="KaTeX_Main, serif">c</text>
-<line x1="220" y1="32" x2="250" y2="32" stroke="currentColor" strokeWidth="1.5" />
-<rect x="250" y="17" width="40" height="30" fill="none" stroke="currentColor" strokeWidth="1.5" />
-<text x="270" y="40" textAnchor="middle" fill="currentColor" fontStyle="italic" fontSize="22" fontFamily="KaTeX_Main, serif">Y</text>
-<line x1="290" y1="32" x2="320" y2="32" stroke="currentColor" strokeWidth="1.5" />
-<text x="332" y="39" textAnchor="middle" fill="currentColor" fontStyle="italic" fontSize="22" fontFamily="KaTeX_Main, serif">d</text>
-</svg>
-</figure>
-
-成分は4つの添字 $(i,j,j',l)$ について $X(i,j)\,Y(j',l)$ で、全部で $2^4=16$ 個ある。例えば
+$X=\begin{pmatrix}1&2\\3&4\end{pmatrix}$ を $\{a,b\}$ 上の、$Y=\begin{pmatrix}5&6\\7&8\end{pmatrix}$ を $\{c,d\}$ 上のテンソルとみる。[=並べた積=] $X\boxtimes Y$ は4点 $\{a,b,c,d\}$ の上のテンソルで、成分は4つの添字 $(i,j,j',l)$ について $X(i,j)\,Y(j',l)$ である。全部で $2^4=16$ 個ある。例えば
 
 $$
 \begin{aligned}
@@ -61,6 +42,8 @@ $$
 (X\boxtimes Y)(1,2,2,1)&=2\cdot7=14.
 \end{aligned}
 $$
+
+$X$ の添字と $Y$ の添字は独立に選べ、2つの間に何の関係もない。
 
 </Example>
 
@@ -112,35 +95,25 @@ $\{a,d\}$ の添字の組 $(i,l)$ で、[[#tensor-contraction]] と [[#juxtapose
 
 </Proof>
 
-<Example id="contraction-joins-legs" title="線をつなぐ">
+<Example id="contraction-joins-legs" title="添字を揃えて足す">
 
-[[#juxtaposed-two-matrices]] の $X\boxtimes Y$ を $b,c$ で縮約するのは、図では、線 $b$ と線 $c$ を1本につなぎ、両方の添字を同じ $j$ にして、$j$ について足すことである。つないだ線は両端が箱なので外に出ておらず、外に出ている線は $a,d$ の2本になる。結果が点 $a,d$ の上のテンソルになることと対応している。
-
-<figure className="leg-figure">
-<svg viewBox="0 0 360 64" role="img" aria-label="線 b と c をつないだ図。箱 X と箱 Y が添字 j の線で結ばれ、外に線 a, d が残る" style={{width: "100%", maxWidth: "22rem", display: "block", margin: "0 auto"}}>
-<text x="38" y="39" textAnchor="middle" fill="currentColor" fontStyle="italic" fontSize="22" fontFamily="KaTeX_Main, serif">a</text>
-<line x1="50" y1="32" x2="100" y2="32" stroke="currentColor" strokeWidth="1.5" />
-<rect x="100" y="17" width="40" height="30" fill="none" stroke="currentColor" strokeWidth="1.5" />
-<text x="120" y="40" textAnchor="middle" fill="currentColor" fontStyle="italic" fontSize="22" fontFamily="KaTeX_Main, serif">X</text>
-<line x1="140" y1="32" x2="220" y2="32" stroke="currentColor" strokeWidth="1.5" />
-<text x="180" y="26" textAnchor="middle" fill="currentColor" fontStyle="italic" fontSize="22" fontFamily="KaTeX_Main, serif">j</text>
-<rect x="220" y="17" width="40" height="30" fill="none" stroke="currentColor" strokeWidth="1.5" />
-<text x="240" y="40" textAnchor="middle" fill="currentColor" fontStyle="italic" fontSize="22" fontFamily="KaTeX_Main, serif">Y</text>
-<line x1="260" y1="32" x2="310" y2="32" stroke="currentColor" strokeWidth="1.5" />
-<text x="322" y="39" textAnchor="middle" fill="currentColor" fontStyle="italic" fontSize="22" fontFamily="KaTeX_Main, serif">d</text>
-</svg>
-</figure>
-
-16個の成分のうち $j=j'$ のものだけを拾って足すので、$(1,1)$ 成分は
+[[#juxtaposed-two-matrices]] の $X\boxtimes Y$ を $b,c$ で縮約する。$b$ と $c$ の添字を同じ $j$ にして $j$ について足すので、$\{a,d\}$ の添字の組 $(1,1)$ では
 
 $$
 \begin{aligned}
-&X(1,1)Y(1,1)+X(1,2)Y(2,1)\\
-&=1\cdot5+2\cdot7=19
+&\bigl(C_{bc}(X\boxtimes Y)\bigr)(1,1)\\
+&=(X\boxtimes Y)(1,1,1,1)+(X\boxtimes Y)(1,2,2,1)\\
+&=1\cdot5+2\cdot7=19.
 \end{aligned}
 $$
 
-で、全体は $\begin{pmatrix}19&22\\43&50\end{pmatrix}=XY$ になる。[[#contraction-trace|トレース]]は、1つの行列から出る2本の線を互いにつなぐ場合である。
+16個の成分のうち $j=j'$ のものだけを拾っている。[[#juxtaposed-two-matrices]] の $(1,2,2,1)$ 成分 $14$ は使われ、$(1,2,1,1)$ 成分 $10$ は $j\ne j'$ なので使われない。他の組も同様に計算すると
+
+$$
+C_{bc}(X\boxtimes Y)=\begin{pmatrix}19&22\\43&50\end{pmatrix}=XY.
+$$
+
+[[#contraction-trace|トレース]]は、1つの行列の2つの添字を揃えて足す場合である。
 
 </Example>
 
