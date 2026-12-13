@@ -1,6 +1,6 @@
 import { createContext, useContext, type ReactNode } from "react";
 import { Link } from "react-router";
-import { blockLabel, getNote, linkText, notePath, usersOf, type BlockRef } from "~/wiki";
+import { blockLabel, getBlock, getNote, linkText, notePath, usersOf, type BlockRef } from "~/wiki";
 import type { BlockKind } from "../../wiki/model.ts";
 
 /** The slug of the note being rendered, for blocks to find themselves in the index. */
@@ -20,13 +20,22 @@ function Block({ kind, id, title, number, children }: BlockProps & { kind: Block
   </section>;
 }
 
-/** Where the block is used; what it uses is already linked from its text. */
+/** What the block (with its proof) uses and where it is used, both closed until opened. */
 function BlockUses({ self }: { self: BlockRef }) {
+  const uses = getBlock(self)?.block.uses ?? [];
   const usedBy = usersOf(self);
-  if (usedBy.length === 0) return null;
-  return <dl className="block-uses">
-    <div><dt>使われる</dt><dd><BlockLinks from={self.slug} refs={usedBy} /></dd></div>
-  </dl>;
+  if (uses.length === 0 && usedBy.length === 0) return null;
+  return <div className="block-uses">
+    {uses.length > 0 && <UseList label="使う" from={self.slug} refs={uses} />}
+    {usedBy.length > 0 && <UseList label="使われる" from={self.slug} refs={usedBy} />}
+  </div>;
+}
+
+function UseList({ label, from, refs }: { label: string; from: string; refs: BlockRef[] }) {
+  return <details>
+    <summary>{label}<span className="count">{refs.length}</span></summary>
+    <p><BlockLinks from={from} refs={refs} /></p>
+  </details>;
 }
 
 function BlockLinks({ from, refs }: { from: string; refs: BlockRef[] }) {

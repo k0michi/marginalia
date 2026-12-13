@@ -144,10 +144,11 @@ ul, ol { padding-inline-start: 1.4rem; }
 .block-label { color: var(--block-label); font-weight: 700; }
 .block-title { color: var(--muted); }
 .block-title::before { content: "　"; }
-.block-uses { display: flex; flex-wrap: wrap; gap: .1rem 1.25rem; margin: .6rem 0 0; padding-top: .4rem; border-top: 1px solid color-mix(in srgb, var(--block-label) 25%, transparent); font-family: var(--font-sans); font-size: .8rem; line-height: 1.5; }
-.block-uses > div { display: flex; gap: .5rem; }
-.block-uses dt { color: var(--muted); }
-.block-uses dd { margin: 0; }
+.block-uses { display: flex; flex-wrap: wrap; align-items: start; gap: .1rem 1.25rem; margin: .6rem 0 0; padding-top: .3rem; border-top: 1px solid color-mix(in srgb, var(--block-label) 25%, transparent); font-family: var(--font-sans); font-size: .8rem; line-height: 1.5; }
+.block-uses summary { color: var(--muted); cursor: pointer; }
+.block-uses summary:hover { color: var(--text); }
+.block-uses .count { margin-inline-start: .35rem; font-size: inherit; }
+.block-uses p { margin: .15rem 0 .2rem; }
 .block-uses a { text-decoration: none; }
 .block-uses a:hover { text-decoration: underline; }
 .block .block { background: color-mix(in srgb, var(--bg) 55%, transparent); }
