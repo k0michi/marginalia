@@ -5,6 +5,8 @@ tags: [テンソル, 線形代数]
 requires: [テンソルと制限]
 ---
 
+import { SoftMaxPlot } from "~/viz/SoftMaxPlot";
+
 [=制限=]で増えず、[=テンソル積=]で掛け算、[=直和=]で足し算になる「テンソルの大きさ」。Strassen が行列乗算の計算量を調べるために導入した漸近スペクトルの元で、既存の理論である [@openai2026euclidean, §1]。[=切断ランク=]が一番簡単な例。
 
 以下、点の集合 $S$ は2点以上を含む有限集合とする。
@@ -72,6 +74,10 @@ $a=(1,2)$ とする。
 - $w=0$ なら $\operatorname{soft}_0(1,2)=\max(1,2)=2$。
 
 $w$ が小さいほど $\max=2$ に近づき、どれも $2$ と $2+w\log2$ の間にある。等しい数を並べると、例えば $\operatorname{soft}_w(0,0,0)=w\log3$ で、$\max=0$ より $w\log3$ だけ大きい。
+
+$w$ を動かして、$\operatorname{soft}_w(x,0)$ のグラフが折れ線 $\max(x,0)$ と、それを $w\log2$ だけ上げた破線の間にあることを見る。
+
+<SoftMaxPlot />
 
 </Example>
 
