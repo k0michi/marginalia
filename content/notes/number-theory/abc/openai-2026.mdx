@@ -9,7 +9,7 @@ paper: openai2026abc
 
 ## 主張
 
-<Definition id="tower" title="塔関数">
+<Definition id="tower-function" title="塔関数">
 
 $\operatorname{tow}_0(t)=t$、$\operatorname{tow}_{j+1}(t)=2^{\operatorname{tow}_j(t)}$ で<dfn>塔関数</dfn> $\operatorname{tow}_j$ を定める。
 
@@ -45,21 +45,21 @@ $$
 
 論文は、これとは別に例外の個数を数える直接の証明も与える。
 
-<Definition id="exceptional-range" title="例外的な範囲">
+<Definition id="abc-exceptional-range" title="例外的な範囲">
 
 $\mathcal I_j=[2^{2^j},2^{2^{j+1}})$（$j=0,1,\dots$）とおく。$0<\eta<1$ について、$c\in\mathcal I_j$ かつ $\log\rad(abc)\le(1-\eta)\log c$ となる[=互いに素な=]組 $a+b=c$ があるとき、$j$ は<dfn lt="例外的">水準 η で例外的</dfn>という。
 
 </Definition>
 
-<Theorem id="exceptional-ranges" title="例外的な範囲の個数（論文の定理 D）">
+<Theorem id="abc-exceptional-range-count" title="例外的な範囲の個数（論文の定理 D）">
 
 論文は次を主張する [@openai2026abc, Theorem D]。実効的に計算できる絶対定数 $C$（$C=10^{12}$ でよい）があり、水準 $\eta$ で[=例外的=]な $j$ の個数は高々 $\exp(\exp(\exp(C/\eta)))$。
 
 </Theorem>
 
-<Corollary id="exceptional-ranges-implies-abc" title="定理 D から abc 予想">
+<Corollary id="abc-exceptional-range-count-implies-abc" title="定理 D から abc 予想">
 
-[[#exceptional-ranges]] が正しければ [[abc#abc-conjecture]] が成り立つ。
+[[#abc-exceptional-range-count]] が正しければ [[abc#abc-conjecture]] が成り立つ。
 
 </Corollary>
 

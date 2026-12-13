@@ -1,0 +1,35 @@
+# Every block id ever issued. Ids are permanent: progress is stored under them.
+# Add new ids with `npm run ids`. Never delete an entry: when an id leaves the notes,
+# record it under renamed (old: new) or retired. CI rejects removed entries.
+
+ids:
+  - "abc-conjecture"
+  - "abc-exceptional-range"
+  - "abc-exceptional-range-count"
+  - "abc-exceptional-range-count-implies-abc"
+  - "abc-exponent-one-fails"
+  - "abc-fermat"
+  - "abc-finite-exceptions"
+  - "abc-quality"
+  - "bezout"
+  - "coprime"
+  - "divides"
+  - "effective-abc"
+  - "effective-abc-implies-abc"
+  - "gcd"
+  - "mason-stothers"
+  - "mason-stothers-sharp"
+  - "pairwise-coprime"
+  - "polynomial-fermat"
+  - "radical"
+  - "radical-divides"
+  - "radical-of-product"
+  - "three-power-minus-one"
+  - "tower-function"
+  - "wronskian-multiple-root"
+  - "wronskian-nonzero"
+  - "wronskian-symmetric"
+
+renamed: {}
+
+retired: []
