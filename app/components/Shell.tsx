@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { Link, useLocation } from "react-router";
 import { CommandPalette, usePaletteShortcut } from "./CommandPalette";
+import { LinkPreview } from "./Preview";
 import { Sidebar } from "./Sidebar";
 import { ThemeToggle } from "./ThemeToggle";
 
@@ -38,5 +39,6 @@ export function Shell({ children }: { children: ReactNode }) {
     <div className="backdrop" onClick={() => setNavOpen(false)} aria-hidden="true" />
     <main className="main">{children}</main>
     <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
+    <LinkPreview />
   </div>;
 }

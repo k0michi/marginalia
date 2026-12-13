@@ -123,6 +123,15 @@ ul, ol { padding-inline-start: 1.4rem; }
   .note-layout > .rail .rail-section + .rail-section { margin-top: 0; }
 }
 
+/* Hover preview of a linked note, block or term */
+.preview { position: fixed; z-index: 40; max-height: min(24rem, 50vh); overflow-y: auto; padding: .6rem .9rem .8rem; color: var(--text); background: var(--bg); border: 1px solid var(--rule); box-shadow: 0 12px 32px rgb(0 0 0 / .18); font-size: .92rem; line-height: 1.7; }
+.preview-note { margin: 0 0 .4rem; color: var(--muted); font-family: var(--font-sans); font-size: .75rem; }
+.preview-body > :first-child { margin-top: 0; }
+.preview-body > :last-child { margin-bottom: 0; }
+.preview-body .katex-display { overflow-x: auto; overflow-y: hidden; }
+.preview-body h2, .preview-body h3 { margin: 0 0 .4rem; font-size: 1rem; }
+dfn.preview-target { background: var(--highlight); }
+
 .prose .katex-display { overflow-x: auto; overflow-y: hidden; padding-block: .25rem; }
 .prose table { border-collapse: collapse; margin: 1rem 0; font-size: .92rem; }
 .prose :is(td, th) { padding: .3rem .6rem; border: 1px solid var(--rule); text-align: left; }
