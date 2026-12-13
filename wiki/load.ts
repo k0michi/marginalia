@@ -22,9 +22,18 @@ export const contentPaths = (root: string) => ({
   macros: path.join(root, "content", "macros.yaml"),
 });
 
-export const slugOf = (file: string) => path.basename(file, ".mdx");
+/**
+ * `a/b.mdx` is the note `a/b`, and `a/index.mdx` is the note `a`,
+ * the parent of every note in the folder `a`.
+ */
+export function slugOf(notesDir: string, file: string) {
+  const slug = path.relative(notesDir, file).split(path.sep).join("/").replace(/\.mdx$/, "");
+  return slug === "index" ? "" : slug.replace(/\/index$/, "");
+}
 
-const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+export const parentOf = (slug: string) => (slug.includes("/") ? slug.slice(0, slug.lastIndexOf("/")) : undefined);
+
+const segmentPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const normalize = (name: string) => name.normalize("NFKC").trim().toLowerCase();
 
 /** Reads every note, builds the index and reports all problems at once. */
@@ -36,15 +45,32 @@ export async function loadWiki(root: string): Promise<Wiki> {
   const bibliography = readBibliography(paths.bibliography, relative(paths.bibliography), problems);
   const macros = readMacros(paths.macros, relative(paths.macros), problems);
 
-  const files = (existsSync(paths.notes) ? await readdir(paths.notes) : []).filter((file) => file.endsWith(".mdx")).sort();
+  const files = (existsSync(paths.notes) ? await readdir(paths.notes, { recursive: true }) : [])
+    .filter((file) => file.endsWith(".mdx")).sort();
   const sources = await Promise.all(files.map(async (file) => {
     const absolute = path.join(paths.notes, file);
     const name = relative(absolute);
+    const slug = slugOf(paths.notes, absolute);
     const analysis = analyzeFile(await readFile(absolute, "utf8"), name);
     problems.push(...analysis.problems);
-    if (!slugPattern.test(slugOf(file))) problems.push({ file: name, message: "File name must be lowercase kebab-case" });
-    return { slug: slugOf(file), file: name, analysis, meta: readMeta(analysis.frontmatter, name, problems) };
+    if (!slug.split("/").every((segment) => segmentPattern.test(segment))) {
+      problems.push({ file: name, message: "Folder and file names must be lowercase kebab-case" });
+    }
+    return { slug, file: name, analysis, meta: readMeta(analysis.frontmatter, name, problems) };
   }));
+
+  const fileOf = new Map<string, string>();
+  for (const { slug, file } of sources) {
+    const other = fileOf.get(slug);
+    if (other) problems.push({ file, message: `Same note as ${other}` });
+    else fileOf.set(slug, file);
+  }
+  for (const { slug, file } of sources) {
+    const parent = parentOf(slug);
+    if (parent !== undefined && !fileOf.has(parent)) {
+      problems.push({ file, message: `The folder needs a note of its own: content/notes/${parent}/index.mdx` });
+    }
+  }
 
   // Every slug, title and alias names exactly one note.
   const names = new Map<string, string>();
@@ -55,10 +81,16 @@ export async function loadWiki(root: string): Promise<Wiki> {
       else names.set(name, slug);
     }
   }
+  // The last part of a path also names a note when no other note shares it.
+  const lastParts = Map.groupBy(sources, ({ slug }) => normalize(slug.slice(slug.lastIndexOf("/") + 1)));
+  for (const [name, owners] of lastParts) {
+    if (owners.length === 1 && !names.has(name)) names.set(name, owners[0].slug);
+  }
   const resolve = (name: string) => names.get(normalize(name));
 
   const notes = new Map<string, Note>(sources.map(({ slug, analysis, meta }) => [slug, {
     slug,
+    parent: parentOf(slug),
     ...meta,
     headings: analysis.headings,
     blocks: analysis.blocks,
@@ -87,7 +119,7 @@ export async function loadWiki(root: string): Promise<Wiki> {
     note.citations = [...new Set([...(meta.paper ? [meta.paper] : []), ...cited])];
   }
 
-  problems.push(...findCycles(notes, (slug) => sources.find((source) => source.slug === slug)!.file));
+  problems.push(...findCycles(notes, (slug) => fileOf.get(slug)!));
   if (problems.length > 0) throw new WikiError(problems);
 
   const index: WikiIndex = { notes: [...notes.values()], bibliography };

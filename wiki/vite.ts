@@ -41,7 +41,7 @@ export function wiki({ root = process.cwd() } = {}): Plugin[] {
   };
 
   const compiler = mdx({
-    remarkPlugins: [...markdownPlugins, [remarkWiki, { getWiki, slugOf }]],
+    remarkPlugins: [...markdownPlugins, [remarkWiki, { getWiki, slugOf: (file: string) => slugOf(paths.notes, file) }]],
     rehypePlugins: [[rehypeKatex, katex], rehypeFailOnMathErrors],
   });
 

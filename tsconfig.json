@@ -1,8 +1,8 @@
 {
   "include": ["app", "wiki", "*.ts", ".react-router/types/**/*"],
   "compilerOptions": {
-    "target": "ES2023",
-    "lib": ["DOM", "DOM.Iterable", "ES2023"],
+    "target": "ES2024",
+    "lib": ["DOM", "DOM.Iterable", "ES2024"],
     "module": "ESNext",
     "moduleResolution": "Bundler",
     "jsx": "react-jsx",

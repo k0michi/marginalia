@@ -7,12 +7,16 @@ import { noteContent } from "~/content";
 import { backlinks, bibliography, dependents, getNote, prerequisites } from "~/wiki";
 import type { Route } from "./+types/note";
 
-export const meta = ({ params }: Route.MetaArgs) => [{ title: `${getNote(params.slug)?.title ?? "見つかりません"} | 数学 Wiki` }];
+// Prerendered pages are requested with a trailing slash.
+const slugFromPath = (path = "") => path.replace(/\/+$/, "");
+
+export const meta = ({ params }: Route.MetaArgs) => [{ title: `${getNote(slugFromPath(params["*"]))?.title ?? "見つかりません"} | 数学 Wiki` }];
 
 export default function NotePage({ params }: Route.ComponentProps) {
   useHashTarget();
-  const note = getNote(params.slug);
-  const Content = noteContent(params.slug);
+  const slug = slugFromPath(params["*"]);
+  const note = getNote(slug);
+  const Content = noteContent(slug);
   if (!note || !Content) throw data("ノートが見つかりません", { status: 404 });
 
   const usedBy = dependents(note.slug);

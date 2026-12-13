@@ -9,7 +9,10 @@ import { loadWiki } from "./load.ts";
 async function fixture(files: Record<string, string>) {
   const root = await mkdtemp(path.join(tmpdir(), "wiki-"));
   await mkdir(path.join(root, "content", "notes"), { recursive: true });
-  for (const [name, source] of Object.entries(files)) await writeFile(path.join(root, "content", name), source);
+  for (const [name, source] of Object.entries(files)) {
+    await mkdir(path.dirname(path.join(root, "content", name)), { recursive: true });
+    await writeFile(path.join(root, "content", name), source);
+  }
   return root;
 }
 
@@ -76,4 +79,27 @@ test("imported components are allowed", async () => {
   assert.deepEqual(await problems({
     "notes/a.mdx": note("title: A", 'import { Demo } from "~/demos/Demo";\n\n<Demo />'),
   }), []);
+});
+
+test("folders form a hierarchy", async () => {
+  const wiki = await loadWiki(await fixture({
+    "notes/algebra/index.mdx": note("title: 代数"),
+    "notes/algebra/group.mdx": note("title: 群"),
+    "notes/algebra/ring/index.mdx": note("title: 環"),
+    "notes/algebra/ring/ideal.mdx": note("title: イデアル"),
+    "notes/geometry/ideal.mdx": note("title: 理想点", "[[algebra/ring/ideal]] [[group]]"),
+    "notes/geometry/index.mdx": note("title: 幾何"),
+  }));
+  assert.equal(wiki.notes.get("algebra/ring/ideal")!.parent, "algebra/ring");
+  assert.equal(wiki.notes.get("algebra")!.parent, undefined);
+  assert.equal(wiki.resolve("group"), "algebra/group");
+  assert.equal(wiki.resolve("ideal"), undefined, "a shared last part names no note");
+  assert.deepEqual(wiki.notes.get("geometry/ideal")!.links, ["algebra/ring/ideal", "algebra/group"]);
+});
+
+test("a folder without its own note is reported", async () => {
+  assert.deepEqual(await problems({ "notes/a/b.mdx": note("title: B") }),
+    ["The folder needs a note of its own: content/notes/a/index.mdx"]);
+  assert.deepEqual(await problems({ "notes/a.mdx": note("title: A"), "notes/a/index.mdx": note("title: A2") }),
+    ["Same note as content/notes/a.mdx"]);
 });

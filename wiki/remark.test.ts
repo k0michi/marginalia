@@ -20,7 +20,7 @@ test("wiki syntax compiles to components", async () => {
 
   const output = String(await compile(
     { path: path.join(root, "content", "notes", "top.mdx"), value: top },
-    { remarkPlugins: [...markdownPlugins, [remarkWiki, { getWiki: () => wiki, slugOf }]] },
+    { remarkPlugins: [...markdownPlugins, [remarkWiki, { getWiki: () => wiki, slugOf: (file: string) => slugOf(path.join(root, "content", "notes"), file) }]] },
   ));
   assert.match(output, /WikiLink, \{\s*to: "\/notes\/base#d",\s*children: "定義 1（点）"/);
   assert.match(output, /to: "\/notes\/top#節",\s*children: "ここ"/);

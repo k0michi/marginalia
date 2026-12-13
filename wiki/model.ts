@@ -41,7 +41,9 @@ export type NoteMeta = {
 };
 
 export type Note = NoteMeta & {
+  /** Path-like: `number-theory/radical` lives under `number-theory`. */
   slug: string;
+  parent?: string;
   headings: Heading[];
   blocks: Block[];
   /** Slugs of other notes this note links to. */
