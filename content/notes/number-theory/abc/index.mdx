@@ -1,0 +1,43 @@
+---
+title: ABC 予想
+tags: [数論, 未解決問題]
+requires: [radical]
+---
+
+$a+b=c$ を満たす[=互いに素な=]正整数について、$c$ は $abc$ の素因数だけからどれくらい大きくなれるかを問う予想。Masser と Oesterlé による [@openai2026abc, §1]。
+
+<Conjecture id="abc-conjecture" title="abc 予想">
+
+任意の実数 $\varepsilon>0$ に対し定数 $K_\varepsilon$ が存在し、$a+b=c$ を満たす[=互いに素な=]正整数 $a,b,c$ について（$\rad$ は [=radical=]）
+
+$$
+c\le K_\varepsilon\,\rad(abc)^{1+\varepsilon}.
+$$
+
+</Conjecture>
+
+<Remark>
+
+指数 $1+\varepsilon$ を $1$ 以下にはできない。例えば $1+(2^m-1)=2^m$ では $\rad(abc)<2c$ となる [@openai2026abc, §1]。[=?Mason–Stothers の定理=]は多項式版にあたる。
+
+</Remark>
+
+<Proposition id="abc-finite-exceptions" title="例外が有限個という形">
+
+$\varepsilon>0$ を固定する。$a+b=c$ を満たす[=互いに素な=]正整数の組のうち $c>\rad(abc)^{1+\varepsilon}$ となるものが有限個しかないことが、任意の $\varepsilon>0$ について成り立つなら、[[#abc-conjecture]] が成り立つ。逆も成り立つ。
+
+</Proposition>
+
+<Proof>
+
+（有限個 ⇒ 予想）$\varepsilon$ を固定し、例外の組 $(a,b,c)$ について $c/\rad(abc)^{1+\varepsilon}$ の最大値と $1$ の大きい方を $K_\varepsilon$ とおく。例外の組では定義から、それ以外の組では $c\le\rad(abc)^{1+\varepsilon}\le K_\varepsilon\rad(abc)^{1+\varepsilon}$ から、不等式が成り立つ。
+
+（予想 ⇒ 有限個）$\varepsilon$ に対し、予想を $\varepsilon/2$ について使い $c\le K\rad(abc)^{1+\varepsilon/2}$ とする。$c>\rad(abc)^{1+\varepsilon}$ なら $\rad(abc)^{1+\varepsilon}<K\rad(abc)^{1+\varepsilon/2}$、つまり $\rad(abc)^{\varepsilon/2}<K$ なので $\rad(abc)$ は有界。すると $c\le K\rad(abc)^{1+\varepsilon/2}$ も有界で、$a,b<c$ だから組は有限個。
+
+</Proof>
+
+<Remark>
+
+$\eta=\varepsilon/(1+\varepsilon)$ とおくと、$c>\rad(abc)^{1+\varepsilon}$ は $\log\rad(abc)<(1-\eta)\log c$ と同値。論文 [[openai-2026]] はこの $\eta$ を使う。
+
+</Remark>
