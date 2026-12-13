@@ -1,7 +1,7 @@
 import index from "virtual:wiki";
 import type { BlockRef, Note } from "../wiki/model.ts";
 
-export { blockLabel, linkText, notePath, type Block, type BlockRef, type Use, type Note, type Reference } from "../wiki/model.ts";
+export { blockLabel, isNamed, linkText, notePath, type Block, type BlockRef, type Use, type Note, type Reference } from "../wiki/model.ts";
 
 export const byTitle = (a: Note, b: Note) => a.title.localeCompare(b.title, "ja");
 

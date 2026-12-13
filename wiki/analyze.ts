@@ -111,12 +111,14 @@ export function analyze(tree: Root, file: string): Analysis {
           node.attributes.push({ type: "mdxJsxAttribute", name: "number", value: String(block.number) });
           if (block.id === undefined) {
             block.id = `${block.kind.toLowerCase()}-${block.number}`;
+            block.generated = true;
             node.attributes.push({ type: "mdxJsxAttribute", name: "id", value: block.id });
           }
           statement = analysis.blocks.length;
           ownerOf.set(node, statement);
-        } else if (statement !== undefined) {
-          ownerOf.set(node, statement);
+        } else {
+          const proved = provedBy(block, statement, analysis.blocks, report);
+          if (proved !== undefined) ownerOf.set(node, proved);
         }
         analysis.blocks.push(block);
         break;
@@ -182,6 +184,26 @@ function readTerm(
   return { id, text, names, line };
 }
 
+const provable = new Set<string>(["Theorem", "Proposition", "Lemma", "Corollary"]);
+
+/**
+ * The index of the block a proof proves: the one named by `of`, which must
+ * come before it, or else the statement right before it, which must be a
+ * theorem, proposition, lemma or corollary.
+ */
+function provedBy(proof: Block, statement: number | undefined, blocks: Block[], report: (message: string, line?: number) => void) {
+  if (proof.of !== undefined) {
+    const index = blocks.findIndex((block) => block.id === proof.of && !block.generated && block.number !== undefined);
+    if (index === -1) report(`<Proof of="${proof.of}"> must come after the block with that id`, proof.line);
+    return index === -1 ? undefined : index;
+  }
+  if (statement === undefined || !provable.has(blocks[statement].kind)) {
+    report('<Proof> must follow a theorem, proposition, lemma or corollary; otherwise name the block with of="id"', proof.line);
+    return undefined;
+  }
+  return statement;
+}
+
 function readBlock(
   node: MdxJsxFlowElement | MdxJsxTextElement,
   kind: Block["kind"],
@@ -200,6 +222,8 @@ function readBlock(
       block.id = value;
     } else if (name === "title") {
       block.title = value;
+    } else if (name === "of" && kind === "Proof") {
+      block.of = value;
     } else {
       report(`Unknown attribute "${name}" on <${kind}>`, line);
     }

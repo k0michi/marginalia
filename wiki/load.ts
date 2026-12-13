@@ -197,8 +197,12 @@ function resolveLinks(
       problems.push({ file, line, message: `Unknown note "${target}"` });
       return [];
     }
-    if (anchor !== undefined && !findAnchor(notes.get(slug)!, anchor)) {
+    const found = anchor === undefined ? undefined : findAnchor(notes.get(slug)!, anchor);
+    if (anchor !== undefined && !found) {
       problems.push({ file, line, message: `No anchor #${anchor} in ${slug}` });
+    }
+    if (found?.type === "block" && found.block.generated) {
+      problems.push({ file, line, message: `#${anchor} in ${slug} is numbered automatically and changes with the numbering; give the block an id to link to it` });
     }
     return slug === note.slug ? [] : [slug];
   });

@@ -34,7 +34,7 @@ test("builds an index with numbering, links and citations", async () => {
     "notes/base.mdx": note("title: 基礎\naliases: [土台]", [
       "## 準備",
       '<Definition id="d" title="点">\n\nx\n\n</Definition>',
-      "<Proof>\n\ny\n\n</Proof>",
+      "<Proof of=\"d\">\n\ny\n\n</Proof>",
       '<Theorem id="t">\n\nz [@smith, p. 3]\n\n</Theorem>',
     ].join("\n\n")),
     "notes/top.mdx": note("title: 上\nrequires: [土台]", "[[基礎#t]] と [[base]] と [[#top-anchor]]\n\n## Top anchor"),
@@ -179,5 +179,39 @@ test("every reference to a block or term is kept with where it comes from", asyn
     { to: { slug: "a", id: "dfn-素" } },
     { to: { slug: "a", id: "d" }, section: "節" },
     { to: { slug: "a", id: "dfn-素な組" }, section: "節" },
+  ]);
+});
+
+test("generated ids cannot be linked to", async () => {
+  assert.deepEqual(await problems({
+    "notes/a.mdx": note("title: A", "<Example>\n\nx\n\n</Example>\n\n[[#example-1]]"),
+  }), ["#example-1 in a is numbered automatically and changes with the numbering; give the block an id to link to it"]);
+});
+
+test("a proof proves the statement before it or the block it names", async () => {
+  const wiki = await loadWiki(await fixture({
+    "notes/a.mdx": note("title: A", [
+      '<Theorem id="t">\n\nx\n\n</Theorem>',
+      '<Definition id="d">\n\n<dfn>点</dfn>\n\n</Definition>',
+      '<Example id="e">\n\ny\n\n</Example>',
+      '<Proof of="t">\n\n[=点=]\n\n</Proof>',
+    ].join("\n\n")),
+  }));
+  assert.deepEqual(wiki.notes.get("a")!.blocks[0].uses, [{ slug: "a", id: "d" }]);
+
+  assert.deepEqual(await problems({
+    "notes/a.mdx": note("title: A", [
+      "<Proof>\n\nx\n\n</Proof>",
+      "<Example>\n\ny\n\n</Example>",
+      "<Proof>\n\nz\n\n</Proof>",
+      '<Proof of="later">\n\nw\n\n</Proof>',
+      '<Theorem id="later">\n\nv\n\n</Theorem>',
+      '<Proof of="example-2">\n\nu\n\n</Proof>',
+    ].join("\n\n")),
+  }), [
+    '<Proof> must follow a theorem, proposition, lemma or corollary; otherwise name the block with of="id"',
+    '<Proof> must follow a theorem, proposition, lemma or corollary; otherwise name the block with of="id"',
+    '<Proof of="later"> must come after the block with that id',
+    '<Proof of="example-2"> must come after the block with that id',
   ]);
 });

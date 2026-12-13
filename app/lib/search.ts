@@ -1,4 +1,4 @@
-import { blockLabel, notePath, type Note } from "../../wiki/model.ts";
+import { blockLabel, isNamed, notePath, type Note } from "../../wiki/model.ts";
 
 export type SearchItem = {
   key: string;
@@ -31,7 +31,7 @@ export function searchItems(notes: Note[]): SearchItem[] {
       kind: "term" as const,
       haystack: normalize([...term.names, note.title].join(" ")),
     })),
-    ...note.blocks.filter((block) => block.id).map((block) => {
+    ...note.blocks.filter(isNamed).map((block) => {
       const label = blockLabel(block);
       const title = block.title ? `${label}（${block.title}）` : label;
       return {

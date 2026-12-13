@@ -28,10 +28,24 @@ export type Use = { to: BlockRef; from?: string; section?: string };
 
 /**
  * `line` is where the item starts in the note, so headings and blocks can be listed in order.
- * Every numbered block has an id. `uses` are the blocks it and its proof
- * link to or take terms from: the note's `uses` counted per block.
+ * Every numbered block has an id; `generated` marks one made from its kind
+ * and number, which changes as blocks are added and so cannot be linked to.
+ * `uses` are the blocks it and its proof link to or take terms from: the
+ * note's `uses` counted per block. `of` is the block a proof proves, if named.
  */
-export type Block = { kind: BlockKind; id?: string; number?: number; title?: string; line?: number; uses?: BlockRef[] };
+export type Block = {
+  kind: BlockKind;
+  id?: string;
+  generated?: true;
+  number?: number;
+  title?: string;
+  of?: string;
+  line?: number;
+  uses?: BlockRef[];
+};
+
+/** Blocks worth listing in outlines and search: those with an id or a title of their own. */
+export const isNamed = (block: Block) => block.id !== undefined && (!block.generated || block.title !== undefined);
 export type Heading = { id: string; depth: number; text: string; line?: number };
 /**
  * A term defined with <dfn>; `names` are every form it can be referenced by.

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
-import { blockLabel, notePath, type Note } from "~/wiki";
+import { blockLabel, isNamed, notePath, type Note } from "~/wiki";
 
 type OutlineItem = { id: string; text: string; depth: number; kind?: string };
 
@@ -8,7 +8,7 @@ type OutlineItem = { id: string; text: string; depth: number; kind?: string };
 function outline(note: Note): OutlineItem[] {
   return [
     ...note.headings.filter(({ depth }) => depth <= 3).map(({ id, text, depth, line }) => ({ id, text, depth, line })),
-    ...note.blocks.filter((block) => block.id).map((block) => ({
+    ...note.blocks.filter(isNamed).map((block) => ({
       id: block.id!,
       text: block.title ? `${blockLabel(block)} ${block.title}` : blockLabel(block),
       depth: 4,
