@@ -1,4 +1,5 @@
-import { useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import { useContext, useRef, useState, type ReactNode } from "react";
+import { useDismiss } from "~/lib/useDismiss";
 import { usagesOf } from "~/wiki";
 import { CurrentNote } from "./Block";
 import { UsageLinks } from "./Usages";
@@ -9,17 +10,7 @@ export function Dfn({ id, children }: { id?: string; children?: ReactNode }) {
   const [open, setOpen] = useState(false);
   const anchor = useRef<HTMLSpanElement>(null);
 
-  useEffect(() => {
-    if (!open) return;
-    const outside = (event: PointerEvent) => !anchor.current?.contains(event.target as Node) && setOpen(false);
-    const key = (event: KeyboardEvent) => event.key === "Escape" && setOpen(false);
-    document.addEventListener("pointerdown", outside);
-    document.addEventListener("keydown", key);
-    return () => {
-      document.removeEventListener("pointerdown", outside);
-      document.removeEventListener("keydown", key);
-    };
-  }, [open]);
+  useDismiss(open, () => setOpen(false), anchor);
 
   if (slug === undefined || id === undefined) return <dfn id={id}>{children}</dfn>;
   const usages = usagesOf({ slug, id });
