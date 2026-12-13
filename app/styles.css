@@ -232,18 +232,32 @@ dfn.preview-target { background: var(--highlight); }
 .aliases { color: var(--muted); font-size: .85rem; }
 
 /* Dependency graph */
-.graph { overflow-x: auto; margin: 1.5rem 0; }
-.graph svg { display: block; max-width: none; margin-inline: auto; }
-.graph-edge { fill: none; stroke: var(--muted); stroke-width: 1.2; }
+/* Graph pages take the rail's column too. */
+.main > .page-graph { grid-column: 1 / -1; }
+/* The figure keeps its natural height up to a limit and is zoomed and panned inside it. */
+.graph { display: flex; flex-direction: column; height: clamp(10rem, calc(var(--graph-height) + 2.7rem), 28rem); margin: 1.5rem 0; font-family: var(--font-sans); background: var(--bg); border: 1px solid var(--rule); }
+.graph.is-immersive { height: clamp(16rem, calc(var(--graph-height) + 2.7rem), calc(100vh - 14rem)); }
+.graph svg { display: block; flex: 1; min-height: 0; width: 100%; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; }
+.graph.is-immersive svg { touch-action: none; }
+.graph svg:active { cursor: grabbing; }
+.graph-edge { fill: none; stroke: var(--muted); stroke-width: 1.2; opacity: .45; transition: opacity var(--motion-fast), stroke var(--motion-fast); }
 .graph-arrow { fill: var(--muted); }
+.graph-arrow.is-active { fill: var(--link); }
+.graph svg[data-hovering] .graph-edge { opacity: .15; }
+.graph svg[data-hovering] .graph-edge.is-active { stroke: var(--link); stroke-width: 1.6; opacity: 1; }
+.graph-node { cursor: pointer; }
 .graph-node rect { fill: var(--bg); stroke: var(--rule); transition: stroke var(--motion-fast); }
 .graph-node text { fill: var(--link); }
-.graph-node:hover rect, .graph-node:focus-visible rect { stroke: var(--link); }
+.graph-node:hover rect, .graph-node:focus-visible rect, .graph-node.is-active rect { stroke: var(--link); }
+.graph-node:focus-visible { outline: none; }
 .graph-node.is-current rect { fill: var(--link); stroke: var(--link); }
 .graph-node.is-current text { fill: var(--accent-text); }
 .graph-node.is-external .graph-box { stroke-dasharray: 4 3; stroke: var(--muted); }
 .graph-node.is-external text { fill: var(--muted); }
 .graph-node.is-external:hover text { fill: var(--link); }
+.graph-controls { order: -1; display: flex; justify-content: flex-end; gap: .25rem; padding: .35rem; border-bottom: 1px solid var(--rule); }
+.graph-controls button { min-width: 1.9rem; height: 1.9rem; padding: 0 .5rem; font: inherit; font-size: .8rem; line-height: 1; color: var(--text); background: var(--bg); border: 1px solid var(--rule); cursor: pointer; }
+.graph-controls button:hover { border-color: var(--muted); }
 .local-graph { margin-top: 2.5rem; padding-top: .5rem; border-top: 1px solid var(--rule); }
 .local-graph h2 { margin-top: .5rem; font-size: 1rem; }
 .local-graph .graph { margin-top: .75rem; }
