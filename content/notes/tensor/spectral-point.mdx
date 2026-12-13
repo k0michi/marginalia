@@ -75,6 +75,12 @@ $w$ が小さいほど $\max=2$ に近づき、どれも $2$ と $2+w\log2$ の�
 
 </Example>
 
+<Remark title="対数で見た足し算">
+
+$p=w\log F$、$p'=w\log F'$ とおくと $F=e^{p/w}$、$F'=e^{p'/w}$ なので、$w\log(F+F')=\operatorname{soft}_w(p,p')$ である。つまり [=soft max=] は、対数の目盛りで読んだ数どうしを、いったん元に戻して足し、また対数で読んだものである。桁の違う数を足すと大きいほうがほぼ全てを占める（$10^6+10^3\approx10^6$、常用対数で読めば $\log_{10}(10^6+10^3)\approx6.0004$）ので、soft max はほぼ $\max$ になる。ずれるのは同じくらいの大きさの数が並ぶときで、等しい数が $m$ 個なら和は $m$ 倍、対数では $w\log m$ だけ増える。これが [[#soft-max-bounds]] の上限である。$w$ は目盛りの細かさで、$w\to0$ では桁の違いだけが効いて $\max$ になる。[=スペクトル点=]は[=直和=]で足し算なので、対数をとると直和の規則が soft max になる（[[#price-direct-sum-rule]]）。物理の自由エネルギー $-T\log\sum_je^{-E_j/T}$ も同じ形で、温度 $T\to0$ では最低のエネルギーだけが効く。
+
+</Remark>
+
 <Proposition id="soft-max-bounds" title="soft max の評価">
 
 $|J|=m$ のとき $\max_ja_j\le\operatorname{soft}_w(a_j)\le\max_ja_j+w\log m$。全ての $a_j$ が等しく $a$ なら $\operatorname{soft}_w(a_j)=a+w\log m$。
