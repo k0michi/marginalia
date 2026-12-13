@@ -1,6 +1,7 @@
 # Marginalia
 
-A personal mathematics wiki built from MDX notes with React Router and KaTeX.
+A personal mathematics DeepWiki: the owner's own notes, built from MDX with React Router and KaTeX.
+The notes are not checked by anyone else and may contain mistakes; they come with no warranty, and the author takes no responsibility for their use.
 
 - Site: https://k0michi.github.io/marginalia/
 - Notes: [`content/notes/`](content/notes/)
@@ -31,3 +32,8 @@ The development server shows the same problems in an overlay.
 [`.github/workflows/pages.yml`](.github/workflows/pages.yml) publishes to GitHub Pages on every push to `main`, or when run manually.
 It builds with `BASE_PATH=/<repository>/`; set `BASE_PATH` the same way to build for any other sub-path.
 [`.github/workflows/ci.yml`](.github/workflows/ci.yml) checks every push and pull request.
+
+## License
+
+The notes and the code are dedicated to the public domain under [CC0 1.0](LICENSE).
+Works cited in the notes belong to their authors.
