@@ -61,7 +61,7 @@ A note's page shows what each block uses and where the block and its terms are u
 - File and folder names are lowercase kebab-case, in English or romanised Japanese: `divisibility-theory/gcd.mdx`.
 - A parent note gives an overview of its folder: what the area is about and where to start.
 - A folder holds one area. When an area builds on a general theory, the general theory gets its own folder and the area's folder keeps only what is specific to it: link to the general notes and list them in `requires` instead of repeating them.
-- Dependencies between folders run one way. A note on a general theory does not mention the areas built on it; their notes point back to it.
+- Dependencies run one way. The definitions, statements and proofs of a general theory do not depend on the areas built on it, and its notes do not discuss their content. A pointer to an application is at most a sentence in a `Remark`; the "使われる" lists show the rest.
 - Notes do not describe how folders are organised or what belongs where; those rules live in this guide.
 
 ### Frontmatter
