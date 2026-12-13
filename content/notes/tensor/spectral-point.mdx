@@ -125,14 +125,95 @@ $M=\max_ja_j$ とおく。$e^{M/w}\le\sum_je^{a_j/w}\le me^{M/w}$ の $w\log$ �
 
 </Proof>
 
+<Definition id="tensor-price" title="価格">
+
+[=スペクトル点=] $F$ と $w>0$ について、$S$ 上の[=テンソル=] $T$ に $H(T)=w\log F(T)$（ただし $H(0)=-\infty$）を対応させる関数 $H$ を、$F$ の目盛り $w$ の<dfn lt="price">価格</dfn>という。
+
+</Definition>
+
 <Proposition id="price-direct-sum-rule" title="対数をとった直和の規則">
 
-[=スペクトル点=] $F$ と $w>0$ について $p(T)=w\log F(T)$（$\log0=-\infty$）とおくと、$p$ は[=制限=]で増えず、$p(T\otimes T')=p(T)+p(T')$、$p(T\oplus T')=\operatorname{soft}_w(p(T),p(T'))$、$p(1)=0$。
+[=スペクトル点=] $F$ の目盛り $w$ の[=価格=] $H$ は[=制限=]で増えず、$H(T\otimes T')=H(T)+H(T')$、$H(T\oplus T')=\operatorname{soft}_w(H(T),H(T'))$、$H(1)=0$ を満たす。
 
 </Proposition>
 
 <Proof>
 
-$\log$ は単調で積を和にするので、最初の2つと $p(1)=w\log1=0$ が従う。[=直和=]は $w\log\bigl(F(T)+F(T')\bigr)=w\log\bigl(e^{p(T)/w}+e^{p(T')/w}\bigr)$。
+$\log$ は単調で積を和にするので、最初の2つと $H(1)=w\log1=0$ が従う。[=直和=]は $w\log\bigl(F(T)+F(T')\bigr)=w\log\bigl(e^{H(T)/w}+e^{H(T')/w}\bigr)$。
 
 </Proof>
+
+<Remark title="価格を費用とみる">
+
+[=価格=]は「そのテンソルを作る費用」を対数で測ったものと読める。各点での線形写像はただなので[=制限=]で費用は増えず、2つを同時に作る費用は和になる。
+
+</Remark>
+
+## 共有ラベルと距離
+
+[[tensor-restriction#shared-label-tensor]] の $D_A(q)$ は、$A$ の点に $q$ 通りの添字を1つ共有させるテンソルである。その値は $q$ の冪になる。
+
+<Proposition id="shared-label-value-is-power" title="共有ラベルの値は冪">
+
+[=スペクトル点=] $F$ と空でない $A\subseteq S$ について、ある実数 $c\ge0$ があり、全ての $q\ge1$ で $F(D_A(q))=q^{c}$。
+
+</Proposition>
+
+<Proof>
+
+$f(q)=F(D_A(q))$ とおく。
+
+1. $D_A(1)$ は全ての点が1次元で成分が $1$ のテンソル $1$ なので $f(1)=1$。
+2. $q\le q'$ なら、$A$ の各点で $e_j\mapsto e_j$（$j\le q$）、$e_j\mapsto0$（$j>q$）とする[=制限=]で $D_A(q')$ は $D_A(q)$ に移るので $f(q)\le f(q')$。特に $f(q)\ge1$。
+3. $D_A(q)\otimes D_A(q')$ は、$A$ の各点で基底 $e_j\otimes e_{j'}$ を組 $(j,j')$ の番号の基底に付け替えると $D_A(qq')$ になる。付け替えは両向きの[=制限=]なので $f(qq')=f(q)f(q')$。
+
+$q\ge2$ について $c_q=\log f(q)/\log q\ge0$ とおき、$p,q\ge2$ で $c_q\le c_p$ を示す。$m\ge1$ に対し $p^k\le q^m<p^{k+1}$ となる $k\ge0$ をとると、2 と 3 より $f(q)^m=f(q^m)\le f(p)^{k+1}$ なので
+
+$$
+\begin{aligned}
+m\log f(q)&\le(k+1)\,c_p\log p\\
+&\le c_p\,(m\log q+\log p).
+\end{aligned}
+$$
+
+$m\log q$ で割ると $c_q\le c_p+c_p\log p/(m\log q)$ で、$m\to\infty$ として $c_q\le c_p$。$p,q$ を入れ替えて $c_p=c_q$ なので、この共通の値を $c$ とすれば $f(q)=q^c$（$q=1$ でも成り立つ）。
+
+</Proof>
+
+<Definition id="shared-label-rate" title="共有ラベルの率と wire の距離">
+
+[=スペクトル点=] $F$ と空でない $A\subseteq S$ について、[[#shared-label-value-is-power]] の指数 $c$ を $F$ の $A$ での<dfn>共有ラベルの率</dfn> $\delta_F(A)$ という。相異なる2点 $a,b$ について $d_F(a,b)=\delta_F(\{a,b\})$、$d_F(a,a)=0$ とおき、$d_F$ を $F$ の<dfn lt="wire 距離">wire の距離</dfn>という。
+
+</Definition>
+
+<Example title="切断ランクの距離">
+
+$F$ を切断 $A|B$ の[=切断ランク=]とする。$D_{\{a,b\}}(q)$ は $q$ 次の単位行列なので、切断が $a$ と $b$ を分けるとき切断ランク $q$、分けないとき $1$ になる。よって[=wire の距離=]は、$a,b$ が切断の反対側なら $1$、同じ側なら $0$。
+
+</Example>
+
+<Proposition id="wire-distance-properties" title="wire の距離の性質">
+
+[=スペクトル点=] $F$ について
+
+1. $0\le\delta_F(A)\le\delta_F(S)=1$。
+2. $d_F(a,b)=d_F(b,a)$。
+3. 三角不等式：$d_F(a,c)\le d_F(a,b)+d_F(b,c)$。
+4. [=価格=]で書けば $H(D_{\{a,b\}}(q))=w\,d_F(a,b)\log q$。
+
+</Proposition>
+
+<Proof>
+
+1. $D_S(q)$ はスカラー $1$ の $q$ 個の[=直和=]なので $F(D_S(q))=q$ で $\delta_F(S)=1$。$A$ の外の各点で $e_j\mapsto1$（$k^q\to k$）とする[=制限=]で $D_S(q)$ は $D_A(q)$ に移るので、$q^{\delta_F(A)}\le q$。下限は [[#shared-label-value-is-power]] の $c\ge0$。
+2. 定義が $\{a,b\}$ だけで決まるから。
+3. $a,b,c$ が相異なるとき示せば十分である。$D_{\{a,b\}}(q)\otimes D_{\{b,c\}}(q)$ の点 $b$ の空間 $k^q\otimes k^q$ に $e_j\otimes e_{j'}\mapsto[j=j']$（$j=j'$ なら $1$、違えば $0$）を、他の点に恒等写像を掛ける[=制限=]をすると、$\sum_{j,j'}e_j\otimes[j=j']\otimes e_{j'}=\sum_je_j\otimes1\otimes e_j$ で、$a$ と $c$ に $k^q$、他の点に $k$ を置いた $D_{\{a,c\}}(q)$ になる。よって $q^{d_F(a,c)}\le q^{d_F(a,b)}q^{d_F(b,c)}$ で、$q\ge2$ として両辺の $\log_q$ をとる。
+4. [[#tensor-price]] と [[#shared-label-rate]] から。
+
+</Proof>
+
+<Remark>
+
+3 の証明の制限は、2本の wire を点 $b$ で[[contraction|縮約]]してつなぐ操作である。ここから、点の集合に距離が入る。
+
+</Remark>

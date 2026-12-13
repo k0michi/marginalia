@@ -129,6 +129,11 @@ ids:
   - "spectral-point-at-most-rank"
   - "strassen-exponent"
   - "wire-values-bound-rank"
+  - "shared-label-rate"
+  - "shared-label-value-is-power"
+  - "tensor-price"
+  - "wire-distance-properties"
+  - "wire-distances-bound-rank-exponent"
 
 renamed: {}
 

@@ -91,9 +91,25 @@ $F$ を切断 $\{a\}|\{b,c\}$ の[=切断ランク=]にすると、$D_{\{a,b\}}(
 
 </Example>
 
+<Corollary id="wire-distances-bound-rank-exponent" title="三角形の周と指数">
+
+全ての[=スペクトル点=] $F$ と $n\ge2$ について、[=wire の距離=] $d=d_F$ で
+
+$$
+d(a,b)+d(b,c)+d(c,a)\le\log_n\operatorname R(\langle n,n,n\rangle).
+$$
+
+</Corollary>
+
+<Proof>
+
+[[spectral-point#wire-distance-properties]] の 4（目盛り $w=1$）より $F(D_{\{a,b\}}(n))=n^{d(a,b)}$ などなので、[[#wire-values-bound-rank]] は $n^{d(a,b)+d(b,c)+d(c,a)}\le\operatorname R(\langle n,n,n\rangle)$。
+
+</Proof>
+
 <Remark title="価格で見ると">
 
-論文は、スペクトル点の対数（定数倍したもの）を price とよび、wire の price を2点の距離とみる。すると [[#wire-values-bound-rank]] は「三角形の3辺の長さの和 $\times\log n\le$ 共有ラベルの率 $\times\log r$」になり、この比が指数の下界を与える。ユークリッド的な配置から来る price では比は $2$ どまりで、$9/4$ には別の幾何が要ると論文は述べる [@openai2026ninefourths, §1.3, §3]。[[placed-tensor]] の距離はこの見方の一例である。
+[[#wire-distances-bound-rank-exponent]] の左辺は3点がなす三角形の周の長さで、右辺の $\log_n\operatorname R$ は[[matrix-multiplication#exponent-from-one-decomposition|指数の上界]]を与える量である。論文はこの比（共有ラベルの率 $\delta_F(S)=1$ に対する周の長さ）が指数の下界になるとし、ユークリッド的な配置から来る[=価格=]では比は $2$ どまりで、$9/4$ には別の幾何が要ると述べる [@openai2026ninefourths, §1.3, §3]。[[placed-tensor]] の距離はこの見方の一例である。
 
 </Remark>
 
