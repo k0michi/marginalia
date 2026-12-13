@@ -63,17 +63,17 @@ $\operatorname{soft}_0(a_j)=\max_ja_j$ とおく。これを <dfn lt="soft">soft
 
 </Definition>
 
-<Remark title="LogSumExp と softmax">
+<Example title="2つの数の soft max">
 
-[=soft max=] は、機械学習の LogSumExp と同じ関数で、「なめらかな $\max$」である。機械学習の softmax はその偏微分
+$a=(1,2)$ とする。
 
-$$
-\frac{\partial}{\partial a_j}\operatorname{soft}_w(a)=\frac{e^{a_j/w}}{\sum_ke^{a_k/w}}
-$$
+- $w=1$ なら $\operatorname{soft}_1(1,2)=\log(e+e^2)=2+\log(1+e^{-1})\approx2.313$。
+- $w=1/2$ なら $\operatorname{soft}_{1/2}(1,2)=\tfrac12\log(e^2+e^4)=2+\tfrac12\log(1+e^{-2})\approx2.063$。
+- $w=0$ なら $\operatorname{soft}_0(1,2)=\max(1,2)=2$。
 
-で、こちらは数ではなく確率分布を返す「なめらかな $\operatorname{arg\,max}$」である。$w$ は温度にあたり、$w\to0$ で soft max は $\max$ に、softmax は最大の $a_j$ の位置に集中した分布に近づく。
+$w$ が小さいほど $\max=2$ に近づき、どれも $2$ と $2+w\log2$ の間にある。等しい数を並べると、例えば $\operatorname{soft}_w(0,0,0)=w\log3$ で、$\max=0$ より $w\log3$ だけ大きい。
 
-</Remark>
+</Example>
 
 <Proposition id="soft-max-bounds" title="soft max の評価">
 
