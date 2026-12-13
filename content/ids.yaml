@@ -29,6 +29,8 @@ ids:
   - "wronskian-multiple-root"
   - "wronskian-nonzero"
   - "wronskian-symmetric"
+  - "abc-eta-form"
+  - "distinct-root-count"
 
 renamed: {}
 

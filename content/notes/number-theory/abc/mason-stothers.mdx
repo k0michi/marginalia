@@ -8,11 +8,17 @@ tags: [数論, 多項式]
 
 ## 主張
 
-以下、多項式はすべて $\mathbb C[t]$ の元とする。多項式 $p\ne0$ について、$p$ の相異なる根の個数を $n_0(p)$ と書く。
+以下、多項式はすべて $\mathbb C[t]$ の元とする。
+
+<Definition id="distinct-root-count" title="相異なる根の個数">
+
+$0$ でない多項式 $p$ の相異なる[=?根=]の個数を、$p$ の<dfn lt="相異なる根">相異なる根の個数</dfn>といい $n_0(p)$ と書く。$p$ が定数なら $n_0(p)=0$。
+
+</Definition>
 
 <Theorem id="mason-stothers" title="Mason–Stothers">
 
-$f,g,h\in\mathbb C[t]$ はどれも $0$ でなく、$f+g=h$ を満たし、$f$ と $g$ は共通の根を持たず、少なくとも1つは定数でないとする。このとき
+$f,g,h\in\mathbb C[t]$ はどれも $0$ でなく、$f+g=h$ を満たし、$f$ と $g$ は共通の[=?根=]を持たず、少なくとも1つは定数でないとする。このとき（$n_0$ は[=相異なる根の個数=]）
 
 $$
 \max(\deg f,\deg g,\deg h)\le n_0(fgh)-1.
@@ -22,13 +28,13 @@ $$
 
 <Example id="mason-stothers-sharp" title="等号が成り立つ例">
 
-$f=t^n$、$g=1$、$h=t^n+1$（$n\ge1$）。$fgh$ の根は $0$ と $t^n=-1$ の $n$ 個の根で、これらは相異なるので $n_0(fgh)=n+1$。最大次数は $n$ なので、[[#mason-stothers]] の等号が成り立つ。
+$f=t^n$、$g=1$、$h=t^n+1$（$n\ge1$）。$fgh$ の根は $0$ と $t^n=-1$ の $n$ 個の根で、これらは相異なるので[=相異なる根の個数=]は $n_0(fgh)=n+1$。最大次数は $n$ なので、[[#mason-stothers]] の等号が成り立つ。
 
 </Example>
 
 <Example title="1+8=9 に似た例">
 
-$t^2+(2t+1)=(t+1)^2$。$fgh=t^2(2t+1)(t+1)^2$ の相異なる根は $0,-1/2,-1$ の $3$ 個で、最大次数は $2=3-1$。$1+8=9$ と同じく、重複した根が radical にあたる量を小さくしている。
+$t^2+(2t+1)=(t+1)^2$。$fgh=t^2(2t+1)(t+1)^2$ の[=相異なる根=]は $0,-1/2,-1$ の $3$ 個で、最大次数は $2=3-1$。$1+8=9$ と同じく、重複した根が [=radical=] にあたる量を小さくしている。
 
 </Example>
 
@@ -58,13 +64,13 @@ $f,g\in\mathbb C[t]$ はどちらも $0$ でなく、共通の根を持たず、
 
 $W=0$ と仮定する。$(f/g)'=W/g^2=0$ なので $f/g$ は定数 $\lambda$ で、$f=\lambda g$。$f\ne0$ より $\lambda\ne0$。
 
-$g$ が定数でなければ、$\mathbb C$ は代数的閉体なので $g$ は根 $\alpha$ を持ち、$f(\alpha)=\lambda g(\alpha)=0$ となって $f,g$ が共通の根を持つ。これは仮定に反するので $g$ は定数。すると $f=\lambda g$ も $f+g$ も定数で、少なくとも1つは定数でないという仮定に反する。
+$g$ が定数でなければ、$\mathbb C$ は[=?代数的閉体=]なので $g$ は根 $\alpha$ を持ち、$f(\alpha)=\lambda g(\alpha)=0$ となって $f,g$ が共通の根を持つ。これは仮定に反するので $g$ は定数。すると $f=\lambda g$ も $f+g$ も定数で、少なくとも1つは定数でないという仮定に反する。
 
 </Proof>
 
 <Lemma id="wronskian-multiple-root" title="重根は W に残る">
 
-$\alpha$ が $p$ の重複度 $m\ge1$ の根なら、$p$ と $p'$ はどちらも $(t-\alpha)^{m-1}$ で割り切れる。したがって任意の多項式 $q$ について、$p'q-pq'$ も $(t-\alpha)^{m-1}$ で割り切れる。
+$\alpha$ が $p$ の[=?重複度=] $m\ge1$ の根なら、$p$ と $p'$ はどちらも $(t-\alpha)^{m-1}$ で割り切れる。したがって任意の多項式 $q$ について、$p'q-pq'$ も $(t-\alpha)^{m-1}$ で割り切れる。
 
 </Lemma>
 
@@ -76,7 +82,7 @@ $p=(t-\alpha)^m u$ と書くと $p'=(t-\alpha)^{m-1}\bigl(mu+(t-\alpha)u'\bigr)$
 
 <Proof of="mason-stothers">
 
-$W=f'g-fg'$ とおき、$fgh$ の相異なる根を $\alpha_1,\dots,\alpha_k$（$k=n_0(fgh)$）、$\alpha_i$ の $fgh$ での重複度を $m_i$ とする。
+$W=f'g-fg'$ とおき、$fgh$ の[=相異なる根=]を $\alpha_1,\dots,\alpha_k$（$k=n_0(fgh)$）、$\alpha_i$ の $fgh$ での[=?重複度=]を $m_i$ とする。
 
 1. **$f,g,h$ はどの2つも共通の根を持たない。** $f,h$ の共通の根は $g=h-f$ の根でもあり、$f,g$ の共通の根になってしまう。$g,h$ も同様。したがって各 $\alpha_i$ は $f,g,h$ のちょうど1つの根で、$m_i$ はその多項式での重複度に等しい。
 2. **各 $\alpha_i$ は $W$ の重複度 $m_i-1$ 以上の根である。** $\alpha_i$ が $f$ の根なら $W=f'g-fg'$ に、$g$ の根なら $W=-(g'f-gf')$ に、$h$ の根なら [[#wronskian-symmetric]] の $W=h'g-hg'$ に、[[#wronskian-multiple-root]] を使う。
@@ -96,7 +102,7 @@ $n\ge3$ のとき、$f^n+g^n=h^n$ を満たし、$f$ と $g$ が共通の根を�
 
 <Proof>
 
-そのような $f,g,h$ があったとし、$d=\deg f+\deg g+\deg h\ge1$ とおく。$f^n,g^n,h^n$ は [[#mason-stothers]] の仮定を満たす（$f^n,g^n$ の根は $f,g$ の根と同じ）。$f^ng^nh^n$ の相異なる根は $fgh$ の相異なる根と同じなので、その個数は $\deg(fgh)=d$ 以下。定理より $n\deg f$、$n\deg g$、$n\deg h$ はどれも $d-1$ 以下で、足すと $nd\le3d-3$、つまり $(n-3)d\le-3$。$n\ge3$、$d\ge1$ ではこれは成り立たない。
+そのような $f,g,h$ があったとし、$d=\deg f+\deg g+\deg h\ge1$ とおく。$f^n,g^n,h^n$ は [[#mason-stothers]] の仮定を満たす（$f^n,g^n$ の根は $f,g$ の根と同じ）。$f^ng^nh^n$ の[=相異なる根=]は $fgh$ の相異なる根と同じなので、その個数は $\deg(fgh)=d$ 以下。定理より $n\deg f$、$n\deg g$、$n\deg h$ はどれも $d-1$ 以下で、足すと $nd\le3d-3$、つまり $(n-3)d\le-3$。$n\ge3$、$d\ge1$ ではこれは成り立たない。
 
 </Proof>
 
