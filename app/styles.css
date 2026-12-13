@@ -1,6 +1,6 @@
 /*
  * Colours are tokens defined with light-dark(): they follow the system
- * setting unless the theme toggle sets data-theme on <html>.
+ * setting unless the display settings set data-theme on <html>.
  */
 :root {
   color-scheme: light dark;
@@ -12,6 +12,7 @@
   --link: light-dark(#2155c0, #80a8ff);
   --accent-text: light-dark(#ffffff, #0f1217);
   --highlight: light-dark(#fff6d6, #3a3214);
+  --panel-shadow: 0 10px 28px rgb(0 0 0 / .16);
   /* Interactive notes use these, so reduced motion turns every animation off at once. */
   --motion-fast: 150ms;
   --motion-slow: 300ms;
@@ -25,6 +26,26 @@
 }
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"] { color-scheme: dark; }
+/*
+ * Paper: off-white stock and ink instead of screen white and black. It is a
+ * light scheme, so every light-dark() token takes its light side unless
+ * overridden here.
+ */
+:root[data-theme="paper"] {
+  color-scheme: light;
+  --bg: #f5f0e3;
+  --surface: #ede6d3;
+  --text: #2b2721;
+  --muted: #6f6656;
+  --rule: #d8cdb4;
+  --link: #2c4a7a;
+  --accent-text: #f5f0e3;
+  --highlight: #efdfab;
+  --panel-shadow: 2px 2px 0 rgb(70 55 25 / .12);
+}
+/* Text size; every length is in rem, so the whole page scales with it. */
+:root[data-text-size="small"] { font-size: 93.75%; }
+:root[data-text-size="large"] { font-size: 112.5%; }
 @media (prefers-reduced-motion: reduce) {
   :root { --motion-fast: 0ms; --motion-slow: 0ms; }
 }
@@ -127,7 +148,7 @@ ul, ol { padding-inline-start: 1.4rem; }
 }
 
 /* Hover preview of a linked note, block or term */
-.preview { position: fixed; z-index: 40; max-height: min(24rem, 50vh); overflow-y: auto; padding: .6rem .9rem .8rem; color: var(--text); background: var(--bg); border: 1px solid var(--rule); box-shadow: 0 12px 32px rgb(0 0 0 / .18); font-size: .92rem; line-height: 1.7; }
+.preview { position: fixed; z-index: 40; max-height: min(24rem, 50vh); overflow-y: auto; padding: .6rem .9rem .8rem; color: var(--text); background: var(--bg); border: 1px solid var(--rule); box-shadow: var(--panel-shadow); font-size: .92rem; line-height: 1.7; }
 .preview-note { margin: 0 0 .4rem; color: var(--muted); font-family: var(--font-sans); font-size: .75rem; }
 .preview-body > :first-child { margin-top: 0; }
 .preview-body > :last-child { margin-bottom: 0; }
@@ -162,7 +183,7 @@ dfn.preview-target { background: var(--highlight); }
 .mark { position: relative; margin-inline-start: auto; padding-inline-start: .75rem; }
 .mark-button { min-width: 1.6rem; padding: 0 .35rem; font: inherit; font-weight: 700; line-height: 1.5; color: var(--grade, var(--muted)); background: none; border: 1px solid transparent; cursor: pointer; }
 .mark-button:hover, .mark-button[aria-expanded="true"] { border-color: var(--rule); background: var(--bg); }
-.mark-panel { position: absolute; top: calc(100% + .3rem); right: 0; z-index: 30; display: block; width: max-content; padding: .5rem; background: var(--bg); border: 1px solid var(--rule); box-shadow: 0 10px 28px rgb(0 0 0 / .16); font-weight: 400; }
+.mark-panel { position: absolute; top: calc(100% + .3rem); right: 0; z-index: 30; display: block; width: max-content; padding: .5rem; background: var(--bg); border: 1px solid var(--rule); box-shadow: var(--panel-shadow); font-weight: 400; }
 .mark-grades { display: flex; gap: .25rem; }
 .mark-grades button { display: flex; align-items: baseline; gap: .3rem; padding: .25rem .55rem; font: inherit; font-size: .8rem; color: var(--text); background: var(--surface); border: 1px solid var(--rule); cursor: pointer; }
 .mark-grades button:hover { border-color: var(--grade); }
@@ -274,7 +295,7 @@ dfn.preview-target { background: var(--highlight); }
 .search-button { display: flex; align-items: center; gap: .5rem; padding: .35rem .6rem; font: inherit; font-size: .85rem; color: var(--muted); background: var(--surface); border: 1px solid var(--rule); cursor: pointer; }
 .search-button:hover { border-color: var(--muted); }
 .search-button kbd { margin-left: auto; padding: 0 .35rem; font: inherit; font-size: .75rem; border: 1px solid var(--rule); }
-.palette { width: min(36rem, calc(100% - 2rem)); margin-top: 12vh; padding: 0; color: var(--text); background: var(--bg); border: 1px solid var(--rule); box-shadow: 0 20px 50px rgb(0 0 0 / .25); }
+.palette { width: min(36rem, calc(100% - 2rem)); margin-top: 12vh; padding: 0; color: var(--text); background: var(--bg); border: 1px solid var(--rule); box-shadow: var(--panel-shadow); }
 .palette::backdrop { background: rgb(0 0 0 / .35); }
 .palette-input { width: 100%; padding: .9rem 1rem; font: inherit; color: inherit; background: none; border: 0; border-bottom: 1px solid var(--rule); outline: none; }
 .palette-results { max-height: 50vh; margin: 0; padding: .4rem; overflow-y: auto; list-style: none; line-height: 1.5; }
@@ -294,7 +315,7 @@ dfn:is(:target, .is-target) { background: var(--highlight); }
 .dfn-anchor { position: relative; }
 .dfn-anchor dfn { cursor: pointer; }
 .dfn-anchor dfn:hover { text-decoration: underline dotted var(--muted); text-underline-offset: .2em; }
-.dfn-panel { position: absolute; top: calc(100% + .3rem); left: 0; z-index: 30; display: block; width: max-content; max-width: min(24rem, 80vw); padding: .5rem .7rem; color: var(--text); background: var(--bg); border: 1px solid var(--rule); box-shadow: 0 10px 28px rgb(0 0 0 / .16); font-family: var(--font-sans); font-size: .8rem; font-weight: 400; line-height: 1.6; text-indent: 0; }
+.dfn-panel { position: absolute; top: calc(100% + .3rem); left: 0; z-index: 30; display: block; width: max-content; max-width: min(24rem, 80vw); padding: .5rem .7rem; color: var(--text); background: var(--bg); border: 1px solid var(--rule); box-shadow: var(--panel-shadow); font-family: var(--font-sans); font-size: .8rem; font-weight: 400; line-height: 1.6; text-indent: 0; }
 .dfn-panel-head { display: block; margin-bottom: .2rem; color: var(--muted); }
 .dfn-panel .count { margin-inline-start: .35rem; font-size: inherit; }
 .dfn-panel-list { display: block; }
@@ -340,3 +361,34 @@ dfn:is(:target, .is-target) { background: var(--highlight); }
 .plot-key::before { content: ""; display: inline-block; width: 1.4em; margin-right: .35em; vertical-align: middle; border-top: 2px solid var(--muted); }
 .plot-key-curve::before { border-top: 3px solid var(--link); }
 .plot-key-bound::before { border-top-style: dashed; }
+
+/*
+ * Paper texture: a faint fixed grain over everything, panels included, and
+ * blocks set apart by rules instead of tinted backgrounds, as on a page.
+ */
+:root[data-theme="paper"] body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .27 0 0 0 0 .15 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: .22;
+  mix-blend-mode: multiply;
+}
+:root[data-theme="paper"] .block { background: none; border-top: 1px solid color-mix(in srgb, var(--block-label) 45%, var(--rule)); border-bottom: 1px solid var(--rule); }
+:root[data-theme="paper"] .block .block, :root[data-theme="paper"] .block-proof { border: 0; }
+@media print {
+  :root[data-theme="paper"] body::after { display: none; }
+}
+
+/* Display settings */
+.display { position: relative; }
+.display-panel { position: absolute; top: calc(100% + .3rem); right: 0; z-index: 30; display: grid; gap: .6rem; width: max-content; padding: .7rem .8rem .8rem; color: var(--text); background: var(--bg); border: 1px solid var(--rule); box-shadow: var(--panel-shadow); font-family: var(--font-sans); font-size: .8rem; }
+.display-panel fieldset { margin: 0; padding: 0; border: 0; }
+.display-panel legend { margin-bottom: .3rem; padding: 0; color: var(--muted); }
+.display-options { display: flex; }
+.display-options button { display: flex; align-items: center; gap: .35rem; padding: .3rem .65rem; font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--rule); cursor: pointer; }
+.display-options button + button { margin-inline-start: -1px; }
+.display-options button:hover { position: relative; border-color: var(--muted); }
+.display-options button[aria-pressed="true"] { position: relative; color: var(--accent-text); background: var(--link); border-color: var(--link); }

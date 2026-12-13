@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { isRouteErrorResponse, Link, Links, Meta, Outlet, Scripts, ScrollRestoration } from "react-router";
 import { Shell } from "./components/Shell";
-import { themeScript } from "./components/ThemeToggle";
+import { displayScript } from "./components/DisplaySettings";
 import "katex/dist/katex.min.css";
 import "./styles.css";
 import type { Route } from "./+types/root";
@@ -10,7 +10,7 @@ export function Layout({ children }: { children: ReactNode }) {
   return <html lang="ja" suppressHydrationWarning>
     <head>
       <meta charSet="utf-8" />
-      <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      <script dangerouslySetInnerHTML={{ __html: displayScript }} />
       <meta name="viewport" content="width=device-width, initial-scale=1" />
       <link rel="icon" href="data:," />
       <Meta />
