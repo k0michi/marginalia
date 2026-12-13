@@ -8,7 +8,7 @@ function Block({ kind, id, title, number, children }: BlockProps & { kind: Block
   return <section id={id} className={`block block-${kind.toLowerCase()}`}>
     <p className="block-head">
       <span className="block-label">{blockLabel({ kind, number: number ? Number(number) : undefined })}</span>
-      {title && <span className="block-title">（{title}）</span>}
+      {title && <span className="block-title">{title}</span>}
     </p>
     {children}
   </section>;
