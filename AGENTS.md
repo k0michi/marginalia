@@ -12,7 +12,7 @@ the owner's own understanding comes first, and every feature exists to help them
 - Work in small steps, each committed with a Conventional Commits message (`feat:`, `fix:`, `style:`, `docs:`, `ci:`, `refactor:`, `test:`, `chore:`).
 - Keep the design plain: square corners, Mincho for text and a sans-serif face for navigation and labels, colours from the `light-dark()` tokens in `app/styles.css` so both themes work. Animations go through `--motion-*`, which reduced motion turns off.
 - Broken content must never render quietly. Problems are collected and reported all at once with their file and line (`WikiError`); the build fails and the dev server shows an overlay.
-- The README covers setup, commands, deployment and the note syntax only. When the syntax changes, update the README table, the writing guide below and the tests together.
+- The README covers only setup, commands, deployment and links; how to write notes lives in this guide. When the syntax changes, update the syntax table and the writing guide below and the tests together.
 
 ## Layout
 
@@ -37,6 +37,22 @@ npm run build
 Check visible changes in the browser with `npm run dev`, in both themes and at a narrow width.
 
 ## Writing notes
+
+### Syntax at a glance
+
+| Syntax | Meaning |
+| --- | --- |
+| `[[note]]` | Link to a note by path, title, alias, or the last part of its path when unique |
+| `[[note#id]]`, `[[#id]]` | Link to a block, heading or term |
+| `[[note\|text]]` | Link with custom text |
+| `[@key]`, `[@key, p. 3; @other]` | Citation |
+| `<dfn>term</dfn>`, `<dfn lt="other\|names">term</dfn>` | Define a term |
+| `[=term=]`, `[=term\|text=]` | Link to a defined term |
+| `[=?term=]` | A term with no definition yet, shown without a link |
+| `<Theorem id="name" title="…">` | Numbered block: `Definition`, `Theorem`, `Proposition`, `Lemma`, `Corollary`, `Conjecture`, `Example`, `Remark` |
+| `<Proof>`, `<Proof of="name">` | Unnumbered proof of the theorem, proposition, lemma or corollary right before it, or of the block named by `of` |
+
+A note's page shows what each block uses and where the block and its terms are used; clicking a `<dfn>` lists where that term is referenced; `/graph` and `/graph/blocks` draw the notes and the blocks.
 
 ### Files and hierarchy
 
