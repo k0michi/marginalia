@@ -1,0 +1,10 @@
+# Cited as [@key] in notes.
+#
+# key:
+#   author: Required
+#   title: Required
+#   year: 2000            # required
+#   venue: Journal or publisher
+#   doi: 10.0000/example
+#   arxiv: 2001.00001
+#   url: https://example.org
