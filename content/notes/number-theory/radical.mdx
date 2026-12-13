@@ -1,0 +1,76 @@
+---
+title: 互いに素と radical
+aliases: [radical, 互いに素]
+tags: [数論]
+requires: [gcd]
+---
+
+## 互いに素
+
+<Definition id="coprime" title="互いに素">
+
+整数 $a,b$ は[=最大公約数=]が $1$ のとき<dfn lt="互いに素な">互いに素</dfn>という。
+
+</Definition>
+
+<Theorem id="pairwise-coprime" title="和と互いに素">
+
+[=互いに素な=]正整数 $a,b$ に対し、$a,b,a+b$ はどの2つも互いに素である。
+
+</Theorem>
+
+<Proof>
+
+$d$ を $a$ と $a+b$ の正の公約数とする。$d$ は $(a+b)-a=b$ も[=割る=]ので、$a$ と $b$ の公約数である。$\gcd(a,b)=1$ は公約数の最大値なので $d\le1$、つまり $d=1$。よって $\gcd(a,a+b)=1$。$b$ と $a+b$ についても同様。
+
+</Proof>
+
+## 根基
+
+<Definition id="radical" title="radical">
+
+正整数 $n$ の <dfn>radical</dfn> は、$n$ を[=割る=]相異なる[=?素数=]の積
+
+$$
+\rad(n)=\prod_{p\mid n} p
+$$
+
+である。$\rad(1)=1$（空積）。
+
+</Definition>
+
+<Example title="72 の radical">
+
+$72=2^3\cdot3^2$ なので $\rad(72)=2\cdot3=6$。
+
+</Example>
+
+<Proposition id="radical-divides" title="radical は元の数を割る">
+
+正整数 $n$ について $\rad(n)\mid n$。特に $\rad(n)\le n$。また $n=2^k u$（$k\ge1$、$u$ は奇数）なら $\rad(n)=2\rad(u)\le 2u$。
+
+</Proposition>
+
+<Proof>
+
+[=?素因数分解=] $n=\prod_{p\mid n}p^{e_p}$ では各 $e_p\ge1$ なので、$n=\rad(n)\prod_{p\mid n}p^{e_p-1}$。後半は、$2^k u$ を割る素数が $2$ と $u$ を割る素数（$u$ が奇数なのでどれも $2$ でない）からなることによる。最後の不等号は前半を $u$ に使えばよい。
+
+</Proof>
+
+<Proposition id="radical-of-product" title="互いに素な積の radical">
+
+正整数 $a,b,c$ がどの2つも[=互いに素=]なら、$\rad(abc)=\rad(a)\rad(b)\rad(c)$。
+
+</Proposition>
+
+<Proof>
+
+素数 $p$ が $abc$ を割るなら、[=?Euclid の補題=]により $a,b,c$ のどれかを割る。2つを割ることはない（その2つの公約数 $p>1$ ができ、互いに素に反する）。したがって $abc$ を割る素数の集合は、$a$、$b$、$c$ をそれぞれ割る素数の集合の交わりのない和である。積をとれば主張を得る。
+
+</Proof>
+
+<Remark>
+
+[[#pairwise-coprime]] と合わせると、[=互いに素な=] $a,b$ と $c=a+b$ については常に $\rad(abc)=\rad(a)\rad(b)\rad(c)$ が使える。
+
+</Remark>

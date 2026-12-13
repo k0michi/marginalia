@@ -1,0 +1,29 @@
+---
+title: 最大公約数
+aliases: [gcd]
+tags: [数論]
+requires: [整除]
+---
+
+<Definition id="gcd" title="最大公約数">
+
+整数 $a,b$（両方は $0$ でない）の[=割る|公約数=]のうち最大のものを<dfn lt="gcd">最大公約数</dfn>といい $\gcd(a,b)$ と書く。
+
+</Definition>
+
+<Theorem id="bezout" title="Bézout">
+
+整数 $a,b$（両方は $0$ でない）に対し、$\gcd(a,b)=ax+by$ となる整数 $x,y$ が存在する。
+
+</Theorem>
+
+<Proof>
+
+$S=\{ax+by : x,y\in\mathbb Z,\ ax+by>0\}$ とおく。$a^2+b^2>0$ なので $S$ は空でない。$S$ の最小元を $d=ax_0+by_0$ とする。
+
+1. $d\mid a$ を示す。[=?除法の原理=]により $a=qd+r$、$0\le r<d$ と書ける。すると $r=a-q(ax_0+by_0)=a(1-qx_0)+b(-qy_0)$ も $ax+by$ の形である。$r>0$ なら $r\in S$ かつ $r<d$ となり $d$ の最小性に反するので、$r=0$。同様に $d\mid b$。
+2. $a,b$ の任意の[=割る|公約数=] $e$ は $ax_0+by_0=d$ を割るので、$e\le|e|\le d$。
+
+1 より $d$ は公約数で、2 より最大である。よって $d=\gcd(a,b)$。
+
+</Proof>
