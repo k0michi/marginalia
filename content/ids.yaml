@@ -94,6 +94,8 @@ ids:
   - "vector-space-basis"
   - "iterated-tensor-standard-basis"
   - "tensor-product-standard-basis"
+  - "direct-sum-basis"
+  - "vector-space-direct-sum"
 
 renamed: {}
 

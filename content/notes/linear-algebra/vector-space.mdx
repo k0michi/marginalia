@@ -125,3 +125,35 @@ $I$ を有限集合とし、$i\in I$ に対し、$i$ で $1$、それ以外で $
 $j\in I$ で両辺を評価すると、$\sum_iT(i)\delta_i(j)=T(j)$ なので $T=\sum_iT(i)\delta_i$。$\sum_ic_i\delta_i=0$ なら、$j$ で評価して $c_j=0$。
 
 </Proof>
+
+## 直和
+
+<Definition id="vector-space-direct-sum" title="ベクトル空間の直和">
+
+$V,W$ を $k$ 上の[=ベクトル空間=]とする。組 $(v,w)$（$v\in V$、$w\in W$）の全体に、成分ごとの和 $(v,w)+(v',w')=(v+v',w+w')$ とスカラー倍 $c(v,w)=(cv,cw)$ を入れたものを、$V$ と $W$ の<dfn lt="空間の直和">ベクトル空間の直和</dfn>といい、$V\oplus W$ と書く。
+
+</Definition>
+
+<Proposition id="direct-sum-basis" title="直和の基底">
+
+$e_1,\dots,e_m$ が $V$ の[=基底=]、$f_1,\dots,f_n$ が $W$ の基底なら、
+
+$$
+(e_1,0),\dots,(e_m,0),\ (0,f_1),\dots,(0,f_n)
+$$
+
+は $V\oplus W$ の基底である。特に $\dim(V\oplus W)=\dim V+\dim W$。
+
+</Proposition>
+
+<Proof>
+
+$V\oplus W$ が[=ベクトル空間=]であることは、各条件を成分ごとに $V$ と $W$ で確かめればよい。$v=\sum_ia_ie_i$、$w=\sum_jb_jf_j$ なら $(v,w)=\sum_ia_i(e_i,0)+\sum_jb_j(0,f_j)$ なので、全ての元が線形結合で書ける。$\sum_ia_i(e_i,0)+\sum_jb_j(0,f_j)=0$ なら $\sum_ia_ie_i=0$ かつ $\sum_jb_jf_j=0$ で、$e_i$ と $f_j$ の[=線形独立=]性から全ての係数が $0$。
+
+</Proof>
+
+<Example title="直和は並べるだけ">
+
+$k^2\oplus k^3$ の元 $\bigl((a_1,a_2),(b_1,b_2,b_3)\bigr)$ は、$5$ 個の数を並べた $(a_1,a_2,b_1,b_2,b_3)$ と同じもので、$k^2\oplus k^3$ は $k^5$ と同じものになる。[[#direct-sum-basis]] の基底は、前の $2$ 個が $V$ 側、後の $3$ 個が $W$ 側である。[[tensor-product]] では次元が $2\cdot3=6$ になるのと比べると、直和の次元は $2+3=5$ である。
+
+</Example>
