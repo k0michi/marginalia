@@ -4,7 +4,7 @@ import { SKIP, visit } from "unist-util-visit";
 import type { VFile } from "vfile";
 import { analyze } from "./analyze.ts";
 import type { Wiki } from "./load.ts";
-import { linkText, notePath } from "./model.ts";
+import { findAnchor, linkText, notePath } from "./model.ts";
 import { scan } from "./syntax.ts";
 
 /**
@@ -27,12 +27,19 @@ export function remarkWiki({ getWiki, slugOf }: { getWiki: () => Wiki; slugOf: (
       const replacement: PhrasingContent[] = segments.map((segment) => {
         if (segment.type === "text") return { type: "text", value: segment.value };
         if (segment.type === "cite") {
-          const items = segment.items.map(({ key, locator }) => ({ key, locator, number: note.citations.indexOf(key) + 1 }));
+          const items = segment.items.map(({ key, locator }) => {
+            const number = note.citations.indexOf(key) + 1;
+            if (number === 0) file.fail(`Unknown citation key "${key}"`, node);
+            return { key, locator, number };
+          });
           return element("Cite", { items: JSON.stringify(items) }, []);
         }
         const slug = segment.target ? wiki.resolve(segment.target) : note.slug;
         const target = slug && wiki.notes.get(slug);
         if (!target) file.fail(`Unknown note "${segment.target}"`, node);
+        if (segment.anchor !== undefined && !findAnchor(target, segment.anchor)) {
+          file.fail(`No anchor #${segment.anchor} in ${target.slug}`, node);
+        }
         const text = segment.text ?? linkText(note, target, segment.anchor);
         return element("WikiLink", { to: notePath(target.slug, segment.anchor) }, [{ type: "text", value: text }]);
       });
