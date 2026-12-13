@@ -145,6 +145,9 @@ ids:
   - "openai-schanuel-theorem"
   - "schanuel-conjecture"
   - "schanuel-implies-e-pi"
+  - "contraction-joins-legs"
+  - "contraction-trace"
+  - "juxtaposed-two-matrices"
 
 renamed: {}
 

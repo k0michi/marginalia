@@ -32,6 +32,38 @@ $$
 
 </Remark>
 
+<Example id="juxtaposed-two-matrices" title="2つの行列を並べる">
+
+$X=\begin{pmatrix}1&2\\3&4\end{pmatrix}$ を $\{a,b\}$ 上の、$Y=\begin{pmatrix}5&6\\7&8\end{pmatrix}$ を $\{c,d\}$ 上のテンソルとみる。テンソルを、点ごとに1本の足をもつ箱で描くと、[=並べた積=] $X\boxtimes Y$ は2つの箱を何もつながずに置いたもので、足は $a,b,c,d$ の4本ある。
+
+<figure className="leg-figure">
+<svg viewBox="0 0 360 64" role="img" aria-label="X と Y を並べた図。足 a, b をもつ箱 X と、足 c, d をもつ箱 Y がつながらずに並ぶ" style={{width: "100%", maxWidth: "22rem", display: "block", margin: "0 auto"}}>
+<text x="28" y="39" textAnchor="middle" fill="currentColor" fontStyle="italic" fontSize="22" fontFamily="KaTeX_Main, serif">a</text>
+<line x1="40" y1="32" x2="90" y2="32" stroke="currentColor" strokeWidth="1.5" />
+<rect x="90" y="17" width="40" height="30" fill="none" stroke="currentColor" strokeWidth="1.5" />
+<text x="110" y="40" textAnchor="middle" fill="currentColor" fontStyle="italic" fontSize="22" fontFamily="KaTeX_Main, serif">X</text>
+<line x1="130" y1="32" x2="170" y2="32" stroke="currentColor" strokeWidth="1.5" />
+<text x="182" y="39" textAnchor="middle" fill="currentColor" fontStyle="italic" fontSize="22" fontFamily="KaTeX_Main, serif">b</text>
+<text x="208" y="39" textAnchor="middle" fill="currentColor" fontStyle="italic" fontSize="22" fontFamily="KaTeX_Main, serif">c</text>
+<line x1="220" y1="32" x2="250" y2="32" stroke="currentColor" strokeWidth="1.5" />
+<rect x="250" y="17" width="40" height="30" fill="none" stroke="currentColor" strokeWidth="1.5" />
+<text x="270" y="40" textAnchor="middle" fill="currentColor" fontStyle="italic" fontSize="22" fontFamily="KaTeX_Main, serif">Y</text>
+<line x1="290" y1="32" x2="320" y2="32" stroke="currentColor" strokeWidth="1.5" />
+<text x="332" y="39" textAnchor="middle" fill="currentColor" fontStyle="italic" fontSize="22" fontFamily="KaTeX_Main, serif">d</text>
+</svg>
+</figure>
+
+成分は4つの添字 $(i,j,j',l)$ について $X(i,j)\,Y(j',l)$ で、全部で $2^4=16$ 個ある。例えば
+
+$$
+\begin{aligned}
+(X\boxtimes Y)(1,2,1,1)&=2\cdot5=10,\\
+(X\boxtimes Y)(1,2,2,1)&=2\cdot7=14.
+\end{aligned}
+$$
+
+</Example>
+
 <Definition id="tensor-contraction" title="縮約">
 
 有限集合 $S$ の相異なる2点 $a,b$ に同じ次元 $n$ の空間 $V_a,V_b$ が置かれているとする。$S$ 上の[=テンソル=] $T$ に対し、$S'=S\setminus\{a,b\}$ が空でないとき、$S'$ 上のテンソル $C_{ab}T$ を、$S'$ の添字の組 $i'$ について
@@ -44,7 +76,7 @@ $$
 
 </Definition>
 
-<Example title="トレース">
+<Example id="contraction-trace" title="トレース">
 
 $S=\{a,b\}$ なら $T$ は $n$ 次正方行列で、$C_{ab}T=\sum_jT(j,j)=\operatorname{tr}T$ である。例えば $T=\begin{pmatrix}2&3\\5&7\end{pmatrix}$ なら $C_{ab}T=2+7=9$。
 
@@ -79,6 +111,38 @@ $S=\{a,b,c,d\}$、$V_a=k^m$、$V_b=V_c=k^n$、$V_d=k^p$ とし、$m\times n$ 行
 $\{a,d\}$ の添字の組 $(i,l)$ で、[[#tensor-contraction]] と [[#juxtaposed-tensor-product]] より $\bigl(C_{bc}(X\boxtimes Y)\bigr)(i,l)=\sum_{j=1}^{n}X(i,j)\,Y(j,l)=(XY)_{il}$。
 
 </Proof>
+
+<Example id="contraction-joins-legs" title="足をつなぐ">
+
+[[#juxtaposed-two-matrices]] の $X\boxtimes Y$ を $b,c$ で縮約するのは、足 $b$ と足 $c$ をつないで添字を同じ $j$ にし、$j$ について足すことである。つないだ足は外から見えなくなり、残る足は $a,d$ の2本になる。
+
+<figure className="leg-figure">
+<svg viewBox="0 0 360 64" role="img" aria-label="足 b と c をつないだ図。箱 X と箱 Y が添字 j の線で結ばれ、外に足 a, d が残る" style={{width: "100%", maxWidth: "22rem", display: "block", margin: "0 auto"}}>
+<text x="38" y="39" textAnchor="middle" fill="currentColor" fontStyle="italic" fontSize="22" fontFamily="KaTeX_Main, serif">a</text>
+<line x1="50" y1="32" x2="100" y2="32" stroke="currentColor" strokeWidth="1.5" />
+<rect x="100" y="17" width="40" height="30" fill="none" stroke="currentColor" strokeWidth="1.5" />
+<text x="120" y="40" textAnchor="middle" fill="currentColor" fontStyle="italic" fontSize="22" fontFamily="KaTeX_Main, serif">X</text>
+<line x1="140" y1="32" x2="220" y2="32" stroke="currentColor" strokeWidth="1.5" />
+<text x="180" y="26" textAnchor="middle" fill="currentColor" fontStyle="italic" fontSize="22" fontFamily="KaTeX_Main, serif">j</text>
+<rect x="220" y="17" width="40" height="30" fill="none" stroke="currentColor" strokeWidth="1.5" />
+<text x="240" y="40" textAnchor="middle" fill="currentColor" fontStyle="italic" fontSize="22" fontFamily="KaTeX_Main, serif">Y</text>
+<line x1="260" y1="32" x2="310" y2="32" stroke="currentColor" strokeWidth="1.5" />
+<text x="322" y="39" textAnchor="middle" fill="currentColor" fontStyle="italic" fontSize="22" fontFamily="KaTeX_Main, serif">d</text>
+</svg>
+</figure>
+
+16個の成分のうち $j=j'$ のものだけを拾って足すので、$(1,1)$ 成分は
+
+$$
+\begin{aligned}
+&X(1,1)Y(1,1)+X(1,2)Y(2,1)\\
+&=1\cdot5+2\cdot7=19
+\end{aligned}
+$$
+
+で、全体は $\begin{pmatrix}19&22\\43&50\end{pmatrix}=XY$ になる。[[#contraction-trace|トレース]]は、1つの行列の2本の足を互いにつなぐ場合である。
+
+</Example>
 
 <Remark title="縮約と制限">
 
