@@ -78,6 +78,13 @@ ids:
   - "tensor-on-points"
   - "tensor-product-and-direct-sum"
   - "tensor-restriction"
+  - "iterated-tensor-product"
+  - "kronecker-product"
+  - "linear-map-tensor-product"
+  - "simple-tensor-rank-one"
+  - "tensor-product-bilinear"
+  - "tensor-product-universal-property"
+  - "vector-space-tensor-product"
 
 renamed: {}
 

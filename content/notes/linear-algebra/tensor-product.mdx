@@ -1,0 +1,129 @@
+---
+title: ベクトル空間のテンソル積
+aliases: [テンソル積の空間]
+tags: [線形代数, テンソル]
+---
+
+ベクトルを「掛け合わせて」配列を作る操作。$\mathbb R^2\otimes\mathbb R^3$ は $2\times3$ 行列の空間で、$u\otimes v$ は行列 $uv^{\mathsf T}$ にあたる。記号 $\bigotimes$ は、$\sum$ が $+$ を並べるように $\otimes$ をたくさん並べたもの。
+
+以下 $k$ は体で、ベクトル空間は全て有限次元とする。
+
+## 基底による定義
+
+<Definition id="vector-space-tensor-product" title="ベクトル空間のテンソル積">
+
+$V$ の基底を $e_1,\dots,e_m$、$W$ の基底を $f_1,\dots,f_n$ とする。$mn$ 個の記号 $e_i\otimes f_j$ を基底とするベクトル空間を $V$ と $W$ の<dfn lt="空間のテンソル積">ベクトル空間のテンソル積</dfn>といい、$V\otimes W$ と書く。$v=\sum_ia_ie_i\in V$、$w=\sum_jb_jf_j\in W$ に対し
+
+$$
+v\otimes w=\sum_{i,j}a_ib_j\,e_i\otimes f_j
+$$
+
+と定め、この形の元を<dfn lt="純テンソル">単純テンソル</dfn>という。
+
+</Definition>
+
+<Remark>
+
+$V\otimes W$ の元 $T=\sum_{i,j}T_{ij}\,e_i\otimes f_j$ は、係数を並べた $m\times n$ 配列 $(T_{ij})$ と同じものである。単純テンソル $v\otimes w$ の配列は $(a_ib_j)$、つまり行列 $ab^{\mathsf T}$。$\dim(V\otimes W)=\dim V\cdot\dim W$ で、次元は和ではなく積になる。
+
+</Remark>
+
+<Definition id="iterated-tensor-product" title="多重テンソル積">
+
+有限集合 $S$ の各元 $x$ にベクトル空間 $V_x$ と基底 $(e^{x}_i)_i$ を与える。各 $x$ から添字 $i_x$ を1つずつ選んだ組ごとに記号 $\bigotimes_{x\in S}e^{x}_{i_x}$ を考え、これらを基底とするベクトル空間を $\bigotimes_{x\in S}V_x$ と書く。ベクトル $v_x=\sum_ia^{x}_ie^{x}_i$ に対し $\bigotimes_xv_x=\sum_{(i_x)}\bigl(\prod_xa^{x}_{i_x}\bigr)\bigotimes_xe^{x}_{i_x}$ と定める。
+
+</Definition>
+
+<Example title="次元と配列">
+
+$k^2\otimes k^3$ の元は $2\times3$ の配列（行列）で、次元 $6$。$k^2\otimes k^3\otimes k^4$ の元は $2\times3\times4$ の立方体の配列で、次元 $24$。[[tensor-restriction#shared-label-tensor]] の $D_I(q)=\sum_{j=1}^q\bigotimes_{x\in I}e_j$ は、全ての点で同じ添字 $j$ を選んだ成分だけが $1$ の配列である。点が2つなら $e_1\otimes e_1+\dots+e_q\otimes e_q$ で、単位行列 $I_q$。
+
+</Example>
+
+## 基本的な性質
+
+<Proposition id="tensor-product-bilinear" title="双線形性">
+
+$v,v'\in V$、$w,w'\in W$、$c\in k$ について
+
+$$
+(v+v')\otimes w=v\otimes w+v'\otimes w,\quad
+v\otimes(w+w')=v\otimes w+v\otimes w',\quad
+(cv)\otimes w=v\otimes(cw)=c(v\otimes w).
+$$
+
+</Proposition>
+
+<Proof>
+
+[[#vector-space-tensor-product]] の式で、$v\otimes w$ の $e_i\otimes f_j$ の係数は $a_ib_j$ で、これは $a$ についても $b$ についても線形である。
+
+</Proof>
+
+<Proposition id="simple-tensor-rank-one" title="単純テンソルは階数 1 以下の行列">
+
+$V=k^m$、$W=k^n$ の標準基底で $V\otimes W$ を $m\times n$ 行列と同一視すると、[=単純テンソル=]であることと、行列の階数が $1$ 以下であることは同値。
+
+</Proposition>
+
+<Proof>
+
+$v\otimes w$ の行列 $vw^{\mathsf T}$ の各列は $v$ の定数倍なので、階数は $1$ 以下。逆に階数 $0$ の行列は $0\otimes0$。階数 $1$ の行列 $T$ では列空間が $0$ でないベクトル $u$ で張られるので、$j$ 列目を $c_ju$ と書けて $T=uc^{\mathsf T}=u\otimes c$。
+
+</Proof>
+
+<Example title="単純でないテンソル">
+
+$e_1\otimes e_1+e_2\otimes e_2\in k^2\otimes k^2$ は単位行列 $I_2$ で、階数 $2$。[[#simple-tensor-rank-one]] より[=単純テンソル=]ではない。一般のテンソルは単純テンソルの和である。
+
+</Example>
+
+<Theorem id="tensor-product-universal-property" title="普遍性">
+
+双線形写像 $\beta:V\times W\to U$ に対し、線形写像 $\tilde\beta:V\otimes W\to U$ で、全ての $v,w$ について $\tilde\beta(v\otimes w)=\beta(v,w)$ となるものがただ一つ存在する。
+
+</Theorem>
+
+<Proof>
+
+存在：基底の上で $\tilde\beta(e_i\otimes f_j)=\beta(e_i,f_j)$ と定め、線形に延ばす。$v=\sum a_ie_i$、$w=\sum b_jf_j$ なら $\tilde\beta(v\otimes w)=\sum a_ib_j\beta(e_i,f_j)=\beta(v,w)$（最後は $\beta$ の双線形性）。
+
+一意性：線形写像は基底での値で決まり、基底の元 $e_i\otimes f_j$ は単純テンソルなので、そこでの値は $\beta(e_i,f_j)$ でなければならない。
+
+</Proof>
+
+<Remark>
+
+この普遍性を満たす組（空間と双線形写像 $(v,w)\mapsto v\otimes w$）は、ただ一つの同型を除いて一意である。したがって $V\otimes W$ は基底の選び方によらず定まる。教科書ではこの普遍性をテンソル積の定義にすることも多い。
+
+</Remark>
+
+## 線形写像のテンソル積
+
+<Proposition id="linear-map-tensor-product" title="線形写像のテンソル積とクロネッカー積">
+
+線形写像 $L:V\to V'$、$M:W\to W'$ に対し、線形写像 $L\otimes M:V\otimes W\to V'\otimes W'$ で $(L\otimes M)(v\otimes w)=Lv\otimes Mw$ となるものがただ一つある。行列で書くと、$V\otimes W$ の元を $m\times n$ 配列 $T$ とみなしたとき
+
+$$
+(L\otimes M)T=L\,T\,M^{\mathsf T}.
+$$
+
+</Proposition>
+
+<Proof>
+
+$(v,w)\mapsto Lv\otimes Mw$ は [[#tensor-product-bilinear]] より双線形なので、[[#tensor-product-universal-property]] から存在と一意性が従う。成分：$(L\otimes M)(e_i\otimes f_j)=Le_i\otimes Mf_j=\sum_{a,b}L_{ai}M_{bj}\,e'_a\otimes f'_b$ なので、$T=\sum T_{ij}e_i\otimes f_j$ の像の $(a,b)$ 成分は $\sum_{i,j}L_{ai}T_{ij}M_{bj}=(LTM^{\mathsf T})_{ab}$。
+
+</Proof>
+
+<Definition id="kronecker-product" title="クロネッカー積">
+
+行列 $L$（$m'\times m$）と $M$（$n'\times n$）について、[[#linear-map-tensor-product]] の $L\otimes M$ を、基底 $e_i\otimes f_j$ を辞書式に並べて表した $m'n'\times mn$ 行列を $L$ と $M$ の<dfn>クロネッカー積</dfn>という。
+
+</Definition>
+
+<Remark>
+
+多重テンソル積でも同じで、各添字に行列を同時に掛けるのが $\bigotimes_xL_x$ である。[[tensor-restriction]] の制限はこれ。
+
+</Remark>
