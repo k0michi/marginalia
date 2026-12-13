@@ -1,0 +1,129 @@
+---
+title: 共有ラベル
+aliases: [GHZ テンソル, wire]
+tags: [テンソル]
+requires: [テンソルと制限]
+---
+
+いくつかの点に、同じ添字を1つ共有させるテンソル。2点なら単位行列で、全ての点ならスカラー $1$ をいくつも並べた直和になる。[[tensor-rank|ランク]]は「共有ラベルからの制限」で言い換えられ、[[spectral-point|スペクトル点]]の距離は2点の共有ラベル（wire）で測る。
+
+以下 $k$ は体、$S$ は空でない有限集合とする。
+
+<Definition id="shared-label-tensor" title="共有ラベル">
+
+空でない $I\subseteq S$ と正の整数 $q$ について、$I$ の各点に $k^q$、他の点に $k$ を置いた $S$ 上の[=テンソル=]
+
+$$
+D_I(q)=\sum_{j=1}^q\bigotimes_{x\in I}e_j
+$$
+
+を、$I$ 上の<dfn lt="GHZ テンソル">共有ラベル</dfn>という。$I$ の外の点の因子は $k$ の基底 $1$ である。
+
+</Definition>
+
+<Definition id="wire" title="wire">
+
+相異なる2点 $a,b$ と正の整数 $q$ について、[=共有ラベル=] $D_{\{a,b\}}(q)$ を、$a$ と $b$ を結ぶ <dfn>wire</dfn> という [@openai2026adelic, §A1]。
+
+</Definition>
+
+<Example title="小さい場合">
+
+- [=共有ラベル=] $D_I(q)$ の成分は、$I$ の全ての点で同じ添字 $j$ をとるときだけ $1$ で、他は $0$ である。
+- $q=1$ なら全ての点が1次元で成分は $1$ なので、$D_I(1)$ はスカラー $1$ である。
+- $S=\{a,b\}$ の [=wire=] $D_{\{a,b\}}(q)$ は $q$ 次の単位行列である。
+- $S=\{a,b,c\}$、$q=2$ の $D_S(2)$ は $2\times2\times2$ の立方体で、$(1,1,1)$ と $(2,2,2)$ の成分だけが $1$ である。
+
+[=共有ラベル=]には GHZ テンソルという名前もある [@openai2026adelic, §A1]。
+
+</Example>
+
+## 制限で移り合う
+
+<Proposition id="shared-label-is-sum-of-units" title="全ての点の共有ラベルは単位の直和">
+
+$D_S(q)$ は、スカラー $1$ を $q$ 個[=直和=]したものに等しい。
+
+</Proposition>
+
+<Proof>
+
+[=直和=]の定義では、各点の空間は $k$ の $q$ 個の直和 $k^q$ で、その基底は「何個目の $1$ か」を表す $e_1,\dots,e_q$ である。成分は全ての点で同じ $j$ 個目を選んだときだけ $j$ 個目の $1$ の成分 $1$ になり、他は $0$。これは $D_S(q)$ の成分である。
+
+</Proof>
+
+<Proposition id="shared-label-product" title="共有ラベルの積">
+
+$D_I(q)\otimes D_I(q')$ と $D_I(qq')$ は、各点の基底の付け替えで互いに移り合う。特に互いに相手の[=制限=]である。
+
+</Proposition>
+
+<Proof>
+
+$I$ の各点で、[=テンソル積=]の基底 $e_j\otimes e_{j'}$ を、組 $(j,j')$ に番号をつけた $k^{qq'}$ の基底に移す。積の成分は $I$ の全ての点で $j$ が等しく $j'$ も等しいときだけ $1$、つまり組 $(j,j')$ が全ての点で等しいときだけ $1$ で、これは $D_I(qq')$ の成分である。付け替えは可逆な線形写像なので、逆向きも制限で移る。
+
+</Proof>
+
+<Proposition id="shared-label-shrink" title="ラベルを減らす">
+
+$q\le q'$ なら、$D_I(q)$ は $D_I(q')$ の[=制限=]である。
+
+</Proposition>
+
+<Proof>
+
+$I$ の各点で $e_j\mapsto e_j$（$j\le q$）、$e_j\mapsto0$（$j>q$）とする $k^{q'}\to k^q$ を、他の点で恒等写像を掛ける。$D_I(q')$ の項のうち $j\le q$ のものだけが残り、$D_I(q)$ になる。
+
+</Proof>
+
+<Proposition id="shared-label-forget" title="共有する点を減らす">
+
+$I\subseteq J$ なら、$D_I(q)$ は $D_J(q)$ の[=制限=]である。
+
+</Proposition>
+
+<Proof>
+
+$J\setminus I$ の各点で $e_j\mapsto1$（$k^q\to k$）を、他の点で恒等写像を掛けると、$\sum_j\bigotimes_{x\in J}e_j$ は $\sum_j\bigotimes_{x\in I}e_j=D_I(q)$ に移る。
+
+</Proof>
+
+<Proposition id="wire-composition" title="wire をつなぐ">
+
+相異なる3点 $a,b,c$ について、$D_{\{a,c\}}(q)$ は $D_{\{a,b\}}(q)\otimes D_{\{b,c\}}(q)$ の[=制限=]である。
+
+</Proposition>
+
+<Proof>
+
+点 $b$ の空間 $k^q\otimes k^q$ に $e_j\otimes e_{j'}\mapsto[j=j']$（$j=j'$ なら $1$、違えば $0$）を、他の点に恒等写像を掛ける。[=テンソル積=]の点 $a$ の空間は $k^q\otimes k=k^q$、点 $c$ も同様なので、
+
+$$
+\sum_{j,j'}e_j\otimes[j=j']\otimes e_{j'}=\sum_je_j\otimes1\otimes e_j=D_{\{a,c\}}(q)
+$$
+
+（因子は $a,b,c$ の順）。これは2本の [=wire=] を点 $b$ で[[contraction|縮約]]してつなぐ操作である。
+
+</Proof>
+
+## 切断ランク
+
+<Proposition id="shared-label-cut-rank" title="共有ラベルの切断ランク">
+
+$S$ の切断 $A|B$ について、$I$ が $A$ と $B$ の両方と交わるなら $\operatorname{rk}_{A|B}(D_I(q))=q$、どちらか一方に含まれるなら $1$。
+
+</Proposition>
+
+<Proof>
+
+$I\subseteq A$ なら、$B$ の点の空間は全て $k$ なので、行列 $M^{A|B}$ は列が1本で、$0$ でないから[=切断ランク=]は $1$。$I\subseteq B$ も同様。
+
+$I$ が両方と交わるとき、行の添字は $A\cap I$ の点の添字の組である。成分が $0$ でない行は全ての点で同じ $j$ をとる行 $r_j$ で、同様に列も $c_j$ だけで、$r_j$ と $c_{j'}$ の成分は $j=j'$ のときだけ $1$。よって行列は $0$ の行と列を除くと $q$ 次の単位行列で、階数は $q$。
+
+</Proof>
+
+<Example title="wire の切断ランク">
+
+[[#shared-label-cut-rank]] で $I=\{a,b\}$ とすると、[=wire=] $D_{\{a,b\}}(q)$ の[=切断ランク=]は、切断が $a$ と $b$ を分けるとき $q$、分けないとき $1$ である。
+
+</Example>

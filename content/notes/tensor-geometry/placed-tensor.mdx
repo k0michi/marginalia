@@ -9,12 +9,6 @@ requires: [スペクトル点]
 
 以下 $k$ は体とする。
 
-<Definition id="wire" title="wire">
-
-相異なる2点 $a,b$ と正の整数 $q$ について、[[tensor-restriction#shared-label-tensor]] の $D_{\{a,b\}}(q)$ を、$a$ と $b$ を結ぶ <dfn>wire</dfn> という [@openai2026adelic, §A1]。
-
-</Definition>
-
 <Remark title="なぜスペクトル点が要るのか">
 
 2点を結ぶ [=wire=] は、両端を分ける切断でだけランク $2$ になる。だから多くの切断（直線で平面を二分するもの）にわたって $\log$ ランクを平均すると、両端が分けられる頻度、つまり距離が測れる。しかし [[spectral-point#geometric-mean-not-spectral-point]] のとおり、平均はもうスペクトル点ではなく、直和の規則が壊れる。距離を測りつつスペクトル点の規則も全て守る量があるか、というのがこのノートの出発点である [@openai2026euclidean, §1.1]。
@@ -109,7 +103,7 @@ $1=1\otimes1$ と公理 3 より $H(1)=2H(1)$。公理 1 より $H(1)$ は有限
 
 <Proof>
 
-[[tensor-restriction#shared-label-tensor]] のとおり、$D_S(q)$ はスカラー $1$ を $q$ 個[=直和=]したもの。公理 4 と [[#geometric-functional-scalar]] より $H(D_S(q))=\operatorname{soft}_{W(S)}(0,\dots,0)$ で、[[spectral-point#soft-max-bounds]] の等しい場合より $W(S)\log q$。wire は $W(\{a,b\})=|ab|$ の場合。
+[[shared-label#shared-label-is-sum-of-units]] より、$D_S(q)$ はスカラー $1$ を $q$ 個[=直和=]したもの。公理 4 と [[#geometric-functional-scalar]] より $H(D_S(q))=\operatorname{soft}_{W(S)}(0,\dots,0)$ で、[[spectral-point#soft-max-bounds]] の等しい場合より $W(S)\log q$。wire は $W(\{a,b\})=|ab|$ の場合。
 
 </Proof>
 

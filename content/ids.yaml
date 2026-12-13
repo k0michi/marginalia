@@ -134,6 +134,13 @@ ids:
   - "tensor-price"
   - "wire-distance-properties"
   - "wire-distances-bound-rank-exponent"
+  - "shared-label-cut-rank"
+  - "shared-label-forget"
+  - "shared-label-is-sum-of-units"
+  - "shared-label-product"
+  - "shared-label-shrink"
+  - "wire-composition"
+  - "rank-via-shared-label"
 
 renamed: {}
 

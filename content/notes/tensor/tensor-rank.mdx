@@ -2,7 +2,7 @@
 title: テンソルのランク
 aliases: [テンソルランク, 行列乗算テンソル]
 tags: [テンソル, 線形代数]
-requires: [テンソルと制限]
+requires: [テンソルと制限, 共有ラベル]
 ---
 
 行列の階数は「階数 $1$ の行列何個の和で書けるか」とも言える。これを点が3つ以上のテンソルに広げたものがテンソルのランクである。行列の積を計算するのに要る掛け算の回数は、行列乗算テンソルのランクで測れる。
@@ -53,9 +53,21 @@ $T=\sum_{j=1}^{r}\bigotimes_xv^{(j)}_x$ なら、[=制限=]は線形なので、
 
 </Proof>
 
+<Proposition id="rank-via-shared-label" title="ランクは共有ラベルからの制限">
+
+$r\ge1$ について、$\operatorname R(T)\le r$ と、$T$ が[=共有ラベル=] $D_S(r)$ の[=制限=]であることは同値。
+
+</Proposition>
+
+<Proof>
+
+$T=\sum_{j=1}^{r'}\bigotimes_xv^{(j)}_x$（$r'\le r$）なら、$j>r'$ で $v^{(j)}_x=0$ とおいて $r$ 項にそろえる。各点 $x$ で $e_j\mapsto v^{(j)}_x$ となる線形写像 $L_x:k^r\to V_x$ をとると、[[tensor-restriction#restriction-of-simple-tensors]] より $L\,D_S(r)=\sum_{j=1}^r\bigotimes_xL_xe_j=T$。逆に $T=L\,D_S(r)$ なら、同じ命題より $T=\sum_{j=1}^r\bigotimes_xL_xe_j$ は[=単純テンソル=] $r$ 個の和である。
+
+</Proof>
+
 <Example title="共有ラベルのランク">
 
-[[tensor-restriction#shared-label-tensor]] の $D_S(q)=\sum_{j=1}^{q}\bigotimes_{x\in S}e_j$ は単純テンソル $q$ 個の和なので $\operatorname R(D_S(q))\le q$。$S$ が2点以上なら、切断 $\{a\}|(S\setminus\{a\})$ の行列は、行 $j$ が列 $(j,\dots,j)$ にだけ $1$ をもつので階数 $q$ で、[[#cut-rank-at-most-rank]] より $\operatorname R(D_S(q))\ge q$。よって $\operatorname R(D_S(q))=q$。
+[[shared-label#shared-label-tensor]] の $D_S(q)=\sum_{j=1}^{q}\bigotimes_{x\in S}e_j$ は単純テンソル $q$ 個の和なので $\operatorname R(D_S(q))\le q$。$S$ が2点以上なら、[[shared-label#shared-label-cut-rank]] より切断 $\{a\}|(S\setminus\{a\})$ の[=切断ランク=]は $q$ で、[[#cut-rank-at-most-rank]] より $\operatorname R(D_S(q))\ge q$。よって $\operatorname R(D_S(q))=q$。
 
 </Example>
 

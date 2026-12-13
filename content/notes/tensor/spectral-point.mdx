@@ -2,7 +2,7 @@
 title: スペクトル点
 aliases: [漸近スペクトル, spectral point]
 tags: [テンソル, 線形代数]
-requires: [テンソルと制限, テンソルのランク]
+requires: [テンソルと制限, 共有ラベル, テンソルのランク]
 ---
 
 import { SoftMaxPlot } from "~/viz/SoftMaxPlot";
@@ -42,7 +42,7 @@ $S$ の切断 $A|B$ ごとに、[=切断ランク=] $\operatorname{rk}_{A|B}$ �
 
 <Proof>
 
-$r=\operatorname R(T)$ とする。$r=0$ なら $T=0$ で $F(0)=0$。$r\ge1$ なら $T=\sum_{j=1}^r\bigotimes_xv^{(j)}_x$ と書け、各点 $x$ で $e_j\mapsto v^{(j)}_x$ となる線形写像 $L_x:k^r\to V_x$ をとると、[[tensor-restriction#restriction-of-simple-tensors]] より $T=L\,D_S(r)$（[[tensor-restriction#shared-label-tensor]]）。$D_S(r)$ はスカラー $1$ の $r$ 個の[=直和=]なので、定義の 1、3、4 より $F(T)\le F(D_S(r))=r$。
+$r=\operatorname R(T)$ とする。$r=0$ なら $T=0$ で $F(0)=0$。$r\ge1$ なら [[tensor-rank#rank-via-shared-label]] より $T$ は $D_S(r)$ の[=制限=]で、[[shared-label#shared-label-is-sum-of-units]] より $D_S(r)$ はスカラー $1$ の $r$ 個の[=直和=]なので、定義の 1、3、4 より $F(T)\le F(D_S(r))=r$。
 
 </Proof>
 
@@ -54,7 +54,7 @@ $r=\operatorname R(T)$ とする。$r=0$ なら $T=0$ で $F(0)=0$。$r\ge1$ な
 
 <Proof>
 
-$U=D_{\{a,b\}}(2)$、$V=D_{\{a,c\}}(2)$ とする（[[tensor-restriction#shared-label-tensor]]）。2点の $D_{\{x,y\}}(2)$ の切断ランクは、切断が両端を分けるとき $2$、分けないとき $1$ なので
+$U=D_{\{a,b\}}(2)$、$V=D_{\{a,c\}}(2)$ とする（[[shared-label#shared-label-tensor]]）。2点の $D_{\{x,y\}}(2)$ の切断ランクは、切断が両端を分けるとき $2$、分けないとき $1$ なので
 
 - $U$：縦 $2$、横 $1$、$G(U)=\sqrt2$。
 - $V$：縦 $1$、横 $2$、$G(V)=\sqrt2$。
@@ -151,7 +151,7 @@ $\log$ は単調で積を和にするので、最初の2つと $H(1)=w\log1=0$ �
 
 ## 共有ラベルと距離
 
-[[tensor-restriction#shared-label-tensor]] の $D_A(q)$ は、$A$ の点に $q$ 通りの添字を1つ共有させるテンソルである。その値は $q$ の冪になる。
+[=共有ラベル=] $D_A(q)$ の値は $q$ の冪になる。
 
 <Proposition id="shared-label-value-is-power" title="共有ラベルの値は冪">
 
@@ -163,9 +163,9 @@ $\log$ は単調で積を和にするので、最初の2つと $H(1)=w\log1=0$ �
 
 $f(q)=F(D_A(q))$ とおく。
 
-1. $D_A(1)$ は全ての点が1次元で成分が $1$ のテンソル $1$ なので $f(1)=1$。
-2. $q\le q'$ なら、$A$ の各点で $e_j\mapsto e_j$（$j\le q$）、$e_j\mapsto0$（$j>q$）とする[=制限=]で $D_A(q')$ は $D_A(q)$ に移るので $f(q)\le f(q')$。特に $f(q)\ge1$。
-3. $D_A(q)\otimes D_A(q')$ は、$A$ の各点で基底 $e_j\otimes e_{j'}$ を組 $(j,j')$ の番号の基底に付け替えると $D_A(qq')$ になる。付け替えは両向きの[=制限=]なので $f(qq')=f(q)f(q')$。
+1. $D_A(1)$ はスカラー $1$ なので $f(1)=1$。
+2. $q\le q'$ なら [[shared-label#shared-label-shrink]] より $f(q)\le f(q')$。特に $f(q)\ge1$。
+3. [[shared-label#shared-label-product]] より $f(qq')=f(q)f(q')$。
 
 $q\ge2$ について $c_q=\log f(q)/\log q\ge0$ とおき、$p,q\ge2$ で $c_q\le c_p$ を示す。$m\ge1$ に対し $p^k\le q^m<p^{k+1}$ となる $k\ge0$ をとると、2 と 3 より $f(q)^m=f(q^m)\le f(p)^{k+1}$ なので
 
@@ -188,7 +188,7 @@ $m\log q$ で割ると $c_q\le c_p+c_p\log p/(m\log q)$ で、$m\to\infty$ と�
 
 <Example title="切断ランクの距離">
 
-$F$ を切断 $A|B$ の[=切断ランク=]とする。$D_{\{a,b\}}(q)$ は $q$ 次の単位行列なので、切断が $a$ と $b$ を分けるとき切断ランク $q$、分けないとき $1$ になる。よって[=wire の距離=]は、$a,b$ が切断の反対側なら $1$、同じ側なら $0$。
+$F$ を切断 $A|B$ の[=切断ランク=]とする。[[shared-label#shared-label-cut-rank]] より、[=wire=] $D_{\{a,b\}}(q)$ の切断ランクは、切断が $a$ と $b$ を分けるとき $q$、分けないとき $1$ になる。よって[=wire の距離=]は、$a,b$ が切断の反対側なら $1$、同じ側なら $0$。
 
 </Example>
 
@@ -205,15 +205,15 @@ $F$ を切断 $A|B$ の[=切断ランク=]とする。$D_{\{a,b\}}(q)$ は $q$ �
 
 <Proof>
 
-1. $D_S(q)$ はスカラー $1$ の $q$ 個の[=直和=]なので $F(D_S(q))=q$ で $\delta_F(S)=1$。$A$ の外の各点で $e_j\mapsto1$（$k^q\to k$）とする[=制限=]で $D_S(q)$ は $D_A(q)$ に移るので、$q^{\delta_F(A)}\le q$。下限は [[#shared-label-value-is-power]] の $c\ge0$。
+1. [[shared-label#shared-label-is-sum-of-units]] より $F(D_S(q))=q$ で $\delta_F(S)=1$。[[shared-label#shared-label-forget]] より $D_A(q)$ は $D_S(q)$ の[=制限=]なので、$q^{\delta_F(A)}\le q$。下限は [[#shared-label-value-is-power]] の $c\ge0$。
 2. 定義が $\{a,b\}$ だけで決まるから。
-3. $a,b,c$ が相異なるとき示せば十分である。$D_{\{a,b\}}(q)\otimes D_{\{b,c\}}(q)$ の点 $b$ の空間 $k^q\otimes k^q$ に $e_j\otimes e_{j'}\mapsto[j=j']$（$j=j'$ なら $1$、違えば $0$）を、他の点に恒等写像を掛ける[=制限=]をすると、$\sum_{j,j'}e_j\otimes[j=j']\otimes e_{j'}=\sum_je_j\otimes1\otimes e_j$ で、$a$ と $c$ に $k^q$、他の点に $k$ を置いた $D_{\{a,c\}}(q)$ になる。よって $q^{d_F(a,c)}\le q^{d_F(a,b)}q^{d_F(b,c)}$ で、$q\ge2$ として両辺の $\log_q$ をとる。
+3. $a,b,c$ が相異なるとき示せば十分である。[[shared-label#wire-composition]] より $D_{\{a,c\}}(q)$ は $D_{\{a,b\}}(q)\otimes D_{\{b,c\}}(q)$ の[=制限=]なので、 $q^{d_F(a,c)}\le q^{d_F(a,b)}q^{d_F(b,c)}$ で、$q\ge2$ として両辺の $\log_q$ をとる。
 4. [[#tensor-price]] と [[#shared-label-rate]] から。
 
 </Proof>
 
 <Remark>
 
-3 の証明の制限は、2本の wire を点 $b$ で[[contraction|縮約]]してつなぐ操作である。ここから、点の集合に距離が入る。
+3 の証明は、2本の [=wire=] を真ん中の点で縮約してつなぐと費用が増えないことを使っている。ここから、点の集合に距離が入る。
 
 </Remark>
