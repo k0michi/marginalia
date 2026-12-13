@@ -1,6 +1,7 @@
 {
   "name": "marginalia",
   "private": true,
+  "license": "CC0-1.0",
   "type": "module",
   "engines": {
     "node": ">=22.22.0"
