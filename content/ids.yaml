@@ -99,6 +99,9 @@ ids:
   - "iterated-linear-map-tensor-product"
   - "tensor-restriction-components"
   - "wire"
+  - "disjoint-union-of-sets"
+  - "disjoint-union-of-subsets"
+  - "disjoint-union-size"
 
 renamed: {}
 

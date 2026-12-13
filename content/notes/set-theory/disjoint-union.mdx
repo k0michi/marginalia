@@ -1,0 +1,71 @@
+---
+title: 非交和
+aliases: [disjoint union, 集合の直和]
+tags: [集合]
+---
+
+記号 $\sqcup$ は「和集合で、しかも交わらない」ことを表す。同じ集合を交わらない部分に分ける場合と、交わるかもしれない集合を区別したまま並べる場合の2通りに使う。
+
+## 部分集合の非交和
+
+<Definition id="disjoint-union-of-subsets" title="部分集合の非交和">
+
+集合 $S$ と部分集合 $A,B\subseteq S$ について、$A\cup B=S$ かつ $A\cap B=\emptyset$ であるとき、$S$ は $A$ と $B$ の<dfn lt="交わらない和">非交和</dfn>であるといい、$S=A\sqcup B$ と書く。
+
+</Definition>
+
+<Example title="分け方">
+
+$S=\{a,b,c,d\}$ について：
+
+1. $S=\{a,c\}\sqcup\{b,d\}$ である。$\{a,c\}\cup\{b,d\}=S$ で、共通の元がない。
+2. $\{a,b,c\}\cup\{c,d\}=S$ だが、$c$ が両方に入っているので、$S=\{a,b,c\}\sqcup\{c,d\}$ ではない。
+3. $\{a\}\cup\{b,c\}=\{a,b,c\}\ne S$ なので、$S=\{a\}\sqcup\{b,c\}$ ではない。
+
+$S=A\sqcup B$ は、$S$ の各元が $A$ と $B$ のちょうど一方に入ることと同じである。
+
+</Example>
+
+<Proposition id="disjoint-union-size" title="非交和の元の個数">
+
+有限集合 $S$ が $S=A\sqcup B$ なら、$|S|=|A|+|B|$。
+
+</Proposition>
+
+<Proof>
+
+一般に $|A\cup B|=|A|+|B|-|A\cap B|$ で、[=非交和=]では $A\cup B=S$、$A\cap B=\emptyset$ なので $|S|=|A|+|B|$。
+
+</Proof>
+
+## 集合の直和
+
+<Definition id="disjoint-union-of-sets" title="集合の直和">
+
+集合 $A,B$ について、
+
+$$
+A\sqcup B=\bigl(\{1\}\times A\bigr)\cup\bigl(\{2\}\times B\bigr)
+$$
+
+を $A$ と $B$ の<dfn lt="直和集合">集合の直和</dfn>という。
+
+</Definition>
+
+<Example title="同じ元が2回入る">
+
+$A=\{1,2\}$、$B=\{2,3\}$ なら、[=集合の直和=]は
+
+$$
+A\sqcup B=\{(1,1),(1,2),(2,2),(2,3)\}
+$$
+
+で、元は $4$ 個。和集合 $A\cup B=\{1,2,3\}$ では $2$ が $1$ 回しか数えられないが、直和では $A$ の $2$ と $B$ の $2$ が、それぞれ $(1,2)$、$(2,2)$ として別の元になる。$\{1\}\times A$ と $\{2\}\times B$ は交わらないので、これは [[#disjoint-union-of-subsets]] の意味でも非交和である。
+
+</Example>
+
+<Remark>
+
+$A$ と $B$ が初めから交わらないときは、$(1,a)$ を $a$、$(2,b)$ を $b$ と同一視して、$A\sqcup B$ を $A\cup B$ と同じものとみなすことが多い。[[vector-space#direct-sum-basis]] の基底 $(e_i,0)$、$(0,f_j)$ は、$V$ の基底と $W$ の基底の[=集合の直和=]で番号付けられている。
+
+</Remark>
