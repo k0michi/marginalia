@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Scene3D, type DrawContext } from "./Scene3D";
+import { texMarkup } from "./Tex";
 import { formatValue, markedKeys, sliceByLastIndex, tensorEntries, type Entry, type Shape3, type Shape4 } from "./tensor";
 
 export type TensorCubeProps = {
@@ -7,7 +8,7 @@ export type TensorCubeProps = {
   shape: Shape3;
   /** The entries in lexicographic order of the indices (the last index changes fastest). */
   values: number[];
-  /** Names of the three axes, such as the points a, b, c. */
+  /** Names of the three axes in TeX, such as the points a, b, c. */
   axes?: [string, string, string];
   /** Entries to mark, by their 1-based indices, such as the ones a contraction adds up. */
   marked?: Shape3[];
@@ -20,7 +21,7 @@ export type TensorCubesProps = {
   shape: Shape4;
   /** The entries in lexicographic order of the four indices (the last index changes fastest). */
   values: number[];
-  /** Names of the four axes; the last one numbers the cubes. */
+  /** Names of the four axes, written in TeX; the last one numbers the cubes. */
   axes?: [string, string, string, string];
   /** Entries to mark, by their four 1-based indices. */
   marked?: Shape4[];
@@ -31,7 +32,10 @@ export type TensorCubesProps = {
 /** One cube of a figure: its entries, which of them are marked, and where it sits. */
 type Block = { entries: Entry[]; isMarked: (index: Shape3) => boolean; shift: number; title?: string };
 
-const gap = 1.6;
+/** The label "a = 2" of an index of an axis, typeset while rendering so that a TeX error fails the prerender. */
+const indexLabel = (axis: string, value: number) => texMarkup(`${axis}=${value}`);
+
+const gap = 2.4;
 
 /**
  * Draws blocks of touching cells, one cell per entry: as in a matrix the first axis runs down and
@@ -41,7 +45,10 @@ const gap = 1.6;
 function drawBlocks(blocks: Block[], shape: Shape3, axes: [string, string, string], anyMarked: boolean) {
   const largest = Math.max(...blocks.flatMap((block) => block.entries.map((entry) => Math.abs(entry.value))), 1);
   const [n1, n2, n3] = shape;
-  return ({ THREE, group, palette, label }: DrawContext) => {
+  const rows = Array.from({ length: n1 }, (_, i) => indexLabel(axes[0], i + 1));
+  const columns = Array.from({ length: n2 }, (_, j) => indexLabel(axes[1], j + 1));
+  const depths = Array.from({ length: n3 }, (_, k) => indexLabel(axes[2], k + 1));
+  return ({ THREE, group, palette, label, markup }: DrawContext) => {
     const cell = new THREE.BoxGeometry(1, 1, 1);
     const edges = new THREE.EdgesGeometry(cell);
     for (const block of blocks) {
@@ -71,10 +78,10 @@ function drawBlocks(blocks: Block[], shape: Shape3, axes: [string, string, strin
         label(formatValue(entry.value), [at.x, at.y, at.z], marked ? `${style} viz-value-marked` : style);
       }
       const left = -(n2 - 1) / 2 + block.shift, top = (n1 - 1) / 2, front = (n3 - 1) / 2;
-      for (let i = 0; i < n1; i++) label(`${axes[0]} ${i + 1}`, [left - 0.95, top - i, front], "viz-axis");
-      for (let j = 0; j < n2; j++) label(`${axes[1]} ${j + 1}`, [left + j, top + 0.85, front], "viz-axis");
-      for (let k = 0; k < n3; k++) label(`${axes[2]} ${k + 1}`, [left + n2 - 0.15, -top - 0.35, front - k], "viz-axis");
-      if (block.title) label(block.title, [block.shift, -top - 1.05, front], "viz-axis viz-block-title");
+      for (let i = 0; i < n1; i++) markup(rows[i], [left - 1.05, top - i, front], "viz-axis");
+      for (let j = 0; j < n2; j++) markup(columns[j], [left + j, top + 0.85, front], "viz-axis");
+      for (let k = 0; k < n3; k++) markup(depths[k], [left + n2 - 0.05, -top - 0.35, front - k], "viz-axis");
+      if (block.title) markup(block.title, [block.shift, -top - 1.15, front], "viz-axis viz-block-title");
     }
     cell.dispose();
     edges.dispose();
@@ -119,7 +126,7 @@ export function TensorCubes({ shape, values, axes = ["1", "2", "3", "4"], marked
       entries: tensorEntries(shape3, sliceValues),
       isMarked: (index: Shape3) => marks.has(index.join(",")),
       shift: (l - (slices.length - 1) / 2) * step,
-      title: `${axes[3]} ${l + 1}`,
+      title: indexLabel(axes[3], l + 1),
     };
   });
   const width = slices.length * shape[1] + (slices.length - 1) * gap;
@@ -130,7 +137,7 @@ export function TensorCubes({ shape, values, axes = ["1", "2", "3", "4"], marked
     height={height}
     camera={{ position: [2, 2.4, 6], extent, width: 0.55 * width + 1.4 }}
     draw={drawBlocks(blocks, shape3, axes3, marked.length > 0)}
-    fallback={<TensorTables slices={blocks.map((block, l) => ({ values: slices[l], isMarked: block.isMarked, title: block.title }))} shape={shape3} axes={axes3} />}
+    fallback={<TensorTables slices={blocks.map((block, l) => ({ values: slices[l], isMarked: block.isMarked, title: `${axes[3]} = ${l + 1}` }))} shape={shape3} axes={axes3} />}
     caption={caption ?? <span className="viz-hint">ドラッグで回転</span>}
   />;
 }

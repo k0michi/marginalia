@@ -11,6 +11,8 @@ export type DrawContext = {
   palette: Palette;
   /** An HTML label at a point, so text uses the site's fonts and colours. */
   label: (text: string, at: [number, number, number], className?: string) => void;
+  /** An HTML label from markup made beforehand, such as TeX typeset with KaTeX while rendering. */
+  markup: (html: string, at: [number, number, number], className?: string) => void;
 };
 
 export type Scene3DProps = {
@@ -116,18 +118,20 @@ export function Scene3D({ label, height = 320, camera, draw, fallback, caption }
       const redraw = () => {
         clear();
         const palette = { text: resolve("--text"), muted: resolve("--muted"), rule: resolve("--rule"), link: resolve("--link") };
+        const place = (at: [number, number, number], className: string | undefined, fill: (node: HTMLSpanElement) => void) => {
+          const node = document.createElement("span");
+          node.className = className ? `viz-label ${className}` : "viz-label";
+          fill(node);
+          const object = new CSS2DObject(node);
+          object.position.set(...at);
+          group.add(object);
+        };
         drawRef.current({
           THREE,
           group,
           palette,
-          label: (text, at, className) => {
-            const node = document.createElement("span");
-            node.className = className ? `viz-label ${className}` : "viz-label";
-            node.textContent = text;
-            const object = new CSS2DObject(node);
-            object.position.set(...at);
-            group.add(object);
-          },
+          label: (text, at, className) => place(at, className, (node) => { node.textContent = text; }),
+          markup: (html, at, className) => place(at, className, (node) => { node.innerHTML = html; }),
         });
         render();
       };
