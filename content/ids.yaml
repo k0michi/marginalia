@@ -102,7 +102,9 @@ ids:
   - "disjoint-union-of-sets"
   - "disjoint-union-of-subsets"
   - "disjoint-union-size"
+  - "restriction-of-simple-tensors"
 
 renamed: {}
 
-retired: []
+retired:
+  - "iterated-linear-map-tensor-product"
