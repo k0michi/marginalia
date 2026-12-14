@@ -1,0 +1,146 @@
+---
+title: 可換環
+aliases: [環, 環準同型, イデアル]
+tags: [代数]
+---
+
+整数のように、足し算・引き算・掛け算ができて、普通の計算規則が成り立つ集合。割り算はできなくてよい。[[ベクトル空間#field|体]]は、$0$ 以外で割り算もできる可換環である。
+
+## 可換環
+
+<Definition id="commutative-ring" title="可換環">
+
+集合 $R$ に2つの演算 $+$ と $\times$ があり、次を満たすとき、$R$ を<dfn lt="環">可換環</dfn>という。
+
+1. $+$ について：結合法則と交換法則が成り立ち、$a+0=a$ となる元 $0$ があり、各 $a$ に $a+(-a)=0$ となる元 $-a$ がある。
+2. $\times$ について：結合法則と交換法則が成り立ち、$a\cdot1=a$ となる元 $1$ がある。
+3. 分配法則 $a(b+c)=ab+ac$ が成り立つ。
+
+$a+(-b)$ を $a-b$ と書く。
+
+</Definition>
+
+<Example title="可換環の例">
+
+$\mathbb Z$、$\mathbb Q$、$\mathbb R$ は可換環である。$1=0$ となる1点の集合 $\{0\}$ も可換環である。
+
+</Example>
+
+<Proposition id="ring-zero-and-signs" title="0 倍と符号">
+
+[=可換環=]の元 $a,b$ について $0\cdot a=0$、$(-a)b=-(ab)$、$(-a)(-b)=ab$。
+
+</Proposition>
+
+<Proof>
+
+1. $0\cdot a=(0+0)a=0\cdot a+0\cdot a$。両辺に $-(0\cdot a)$ を足して $0=0\cdot a$。
+2. $ab+(-a)b=(a+(-a))b=0\cdot b=0$ なので、$(-a)b$ は $ab$ に足して $0$ になる元である。そのような元は $-(ab)$ だけである（$x+ab=0$ なら $x=x+(ab+(-(ab)))=(x+ab)+(-(ab))=-(ab)$）。
+3. 2 を2回使って $(-a)(-b)=-(a(-b))=-(-(ab))=ab$。
+
+</Proof>
+
+<Definition id="zero-divisor" title="零因子">
+
+[=可換環=] $R$ の元 $a$ について、$ab=0$ となる $b\neq0$ があるとき、$a$ を<dfn lt="零因子でない">零因子</dfn>という。
+
+</Definition>
+
+<Example title="零因子">
+
+$\mathbb Z$ と $\mathbb Q$ では $0$ 以外のどの元も零因子でない。$\{0\}$ 以外の可換環では、$0$ は零因子である（$0\cdot1=0$、$1\neq0$）。
+
+</Example>
+
+## 環準同型
+
+<Definition id="ring-homomorphism" title="環準同型">
+
+[=可換環=] $R,S$ の間の写像 $f:R\to S$ が、全ての $a,b\in R$ について
+
+$$
+f(a+b)=f(a)+f(b),\qquad f(ab)=f(a)f(b),\qquad f(1)=1
+$$
+
+を満たすとき、$f$ を<dfn lt="環準同型である">環準同型</dfn>という。全単射な環準同型を<dfn lt="環の同型|環として同型">環同型</dfn>という。
+
+</Definition>
+
+<Proposition id="ring-homomorphism-zero-and-negatives" title="環準同型は 0 と符号を保つ">
+
+[=環準同型=] $f$ について $f(0)=0$、$f(-a)=-f(a)$、$f(a-b)=f(a)-f(b)$。
+
+</Proposition>
+
+<Proof>
+
+$f(0)=f(0+0)=f(0)+f(0)$ の両辺に $-f(0)$ を足して $f(0)=0$。$f(a)+f(-a)=f(a+(-a))=f(0)=0$ なので、[[#ring-zero-and-signs]] の証明の2と同じく $f(-a)=-f(a)$。最後は $f(a+(-b))=f(a)+f(-b)$ による。
+
+</Proof>
+
+<Definition id="integer-multiple-of-one" title="整数倍">
+
+[=可換環=] $R$ と整数 $n$ について、$R$ の元 $n\cdot1$ を、$n>0$ なら $1$ を $n$ 個足したもの、$n=0$ なら $0$、$n<0$ なら $-((-n)\cdot1)$ とする。
+
+</Definition>
+
+<Theorem id="integers-initial-ring" title="整数からの環準同型">
+
+どの[=可換環=] $R$ にも、$\mathbb Z$ からの[=環準同型=]はただ1つあり、それは $n\mapsto n\cdot1$ である。
+
+</Theorem>
+
+<Proof>
+
+$\iota(n)=n\cdot1$ とおく。定義から、$n>0$ なら $\iota(-n)=-\iota(n)$、$\iota(0)=0$。
+
+1. 全ての整数 $k$ で $\iota(k+1)=\iota(k)+1$。$k\ge0$ では定義そのもの。$k\le-1$ のときは $m=-k-1\ge0$ とおくと、$\iota(m+1)=\iota(m)+1$ と定義より $\iota(k)=-\iota(m+1)=-\iota(m)-1$ で、$\iota(k+1)=\iota(-m)=-\iota(m)$（$m=0$ でも成り立つ）。よって $\iota(k+1)=\iota(k)+1$。$k$ を $k-1$ に替えて $\iota(k-1)=\iota(k)-1$ でもある。
+2. 足し算：$m$ を固定し、$\iota(m+n)=\iota(m)+\iota(n)$ を示す。$n=0$ は明らか。1 により $n$ で成り立てば $\iota(m+n+1)=\iota(m+n)+1=\iota(m)+\iota(n)+1=\iota(m)+\iota(n+1)$、同様に $n-1$ でも成り立つので、全ての整数 $n$ で成り立つ。特に $\iota(n)+\iota(-n)=\iota(0)=0$ から $\iota(-n)=-\iota(n)$。
+3. 掛け算：$m$ を固定し、$\iota(mn)=\iota(m)\iota(n)$ を $n\ge0$ について帰納法で示す。$n=0$ は [[#ring-zero-and-signs]] による。$\iota(m(n+1))=\iota(mn)+\iota(m)=\iota(m)\iota(n)+\iota(m)\cdot1=\iota(m)(\iota(n)+1)=\iota(m)\iota(n+1)$（2、分配法則、1）。$n<0$ では 2 と [[#ring-zero-and-signs]] から $\iota(mn)=-\iota(m(-n))=-(\iota(m)\iota(-n))=\iota(m)(-\iota(-n))=\iota(m)\iota(n)$。
+4. $\iota(1)=1$。よって $\iota$ は[=環準同型=]である。
+
+一意性：環準同型 $f:\mathbb Z\to R$ は $f(1)=1$ と足し算を保つので、$n>0$ では $f(n)=f(1+\cdots+1)=n\cdot1$、$f(0)=0$、$n<0$ では $f(n)=-f(-n)=n\cdot1$（[[#ring-homomorphism-zero-and-negatives]]）。
+
+</Proof>
+
+<Definition id="ring-characteristic-p" title="標数 p">
+
+[=素数=] $p$ について、[=可換環=] $R$ が $1\neq0$ かつ $p\cdot1=0$ を満たすとき、$R$ は<dfn lt="標数 p">標数</dfn> $p$ であるという。
+
+</Definition>
+
+<Example title="標数 p の例">
+
+[[ベクトル空間#field|体]] $\mathbb F_p$ は標数 $p$ である。$1$ を $p$ 個足すと $p$ で、その余りは $0$ だからである。
+
+</Example>
+
+## イデアル
+
+<Definition id="ideal" title="イデアル">
+
+[=可換環=] $R$ の部分集合 $I$ が、$0\in I$ を含み、$a,b\in I$ なら $a+b\in I$、$a\in I$ と $r\in R$ なら $ra\in I$ を満たすとき、$I$ を $R$ の<dfn>イデアル</dfn>という。$a-b\in I$ のとき $a\equiv b\pmod I$ と書く。
+
+</Definition>
+
+<Example title="整数のイデアル">
+
+正の整数 $n$ の倍数全体 $n\mathbb Z$ は $\mathbb Z$ のイデアルで、$a\equiv b\pmod{n\mathbb Z}$ は $a-b$ が $n$ の倍数であることを表す。
+
+</Example>
+
+<Proposition id="congruence-modulo-ideal" title="イデアルを法とする合同">
+
+$I$ を可換環 $R$ の[=イデアル=]とする。$\equiv\pmod I$ は同値関係で、$a\equiv a'$、$b\equiv b'\pmod I$ なら $a+b\equiv a'+b'$、$ab\equiv a'b'\pmod I$。
+
+</Proposition>
+
+<Proof>
+
+$-1\in R$ なので、$x\in I$ なら $-x=(-1)x\in I$（[[#ring-zero-and-signs]]）。
+
+1. 同値関係：$a-a=0\in I$。$a-b\in I$ なら $b-a=-(a-b)\in I$。$a-b,b-c\in I$ なら $a-c=(a-b)+(b-c)\in I$。
+2. 足し算：$(a+b)-(a'+b')=(a-a')+(b-b')\in I$。
+3. 掛け算：$ab-a'b'=a(b-b')+(a-a')b'\in I$。
+
+</Proof>
