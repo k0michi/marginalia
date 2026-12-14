@@ -149,8 +149,10 @@ ids:
   - "contraction-trace"
   - "juxtaposed-two-matrices"
   - "shared-label-intuition"
+  - "shared-label-on-three-points"
 
 renamed: {}
 
 retired:
+  - "shared-label-intuition"
   - "iterated-linear-map-tensor-product"

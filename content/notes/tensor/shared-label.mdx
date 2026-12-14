@@ -5,6 +5,8 @@ tags: [テンソル]
 requires: [テンソルと制限]
 ---
 
+import { TensorCube } from "~/viz/TensorCube";
+
 いくつかの点に、同じ添字を1つ共有させるテンソル。2点なら単位行列で、全ての点ならスカラー $1$ をいくつも並べた直和になる。[[tensor-rank|ランク]]は「共有ラベルからの制限」で言い換えられ、[[spectral-point|スペクトル点]]の距離は2点の共有ラベル（wire）で測る。
 
 以下 $k$ は体、$S$ は空でない有限集合とする。
@@ -38,15 +40,31 @@ $$
 
 </Example>
 
-<Remark id="shared-label-intuition" title="合言葉を共有する">
+<Example title="1点で共有する">
 
-$D_I(q)$ は、$I$ の点たちが $q$ 通りのうちの同じ合言葉 $j$ を1つ共有している状態と思える。$I$ の各点は添字を勝手に選ぶのではなく、全員で1つの $j$ を揃えて持つ。$I$ の外の点は添字が $1$ しかないので関わらない。
+$S=\{a,b\}$、$I=\{a\}$ とする。点 $a$ に $k^3$、点 $b$ に $k$ を置くので、$D_{\{a\}}(3)$ は $3\times1$ の配列で、成分は全て $1$ である。
 
-この見方では、[=単純テンソル=] $r$ 個の和 $T=\sum_{j=1}^r\bigotimes_{x\in S}v^{(j)}_x$ は、全ての点が合言葉 $j\in\{1,\dots,r\}$ を共有し、各点 $x$ がそれを自分のベクトル $v^{(j)}_x$ に翻訳したものである。翻訳は点 $x$ で $e_j\mapsto v^{(j)}_x$ となる線形写像なので、$T$ は $D_S(r)$ の[=制限=]になる。[[tensor-rank|ランク]]のノートでは、この見方でランクを共有ラベルからの制限として言い換える。
+$$
+D_{\{a\}}(3)=\begin{pmatrix}1\\1\\1\end{pmatrix}
+$$
 
-2点の [=wire=] $D_{\{a,b\}}(q)$ は、$a$ と $b$ の間で $q$ 通りの情報を正確に受け渡す通信路と思える。2本の wire の[=テンソル積=]は合言葉の組 $(j,j')$ を共有するので、$qq'$ 通りの wire になる。$n$ 次の行列乗算テンソルは3点 $a,b,c$ の各辺に $n$ 通りの wire を張った三角形 $D_{\{a,b\}}(n)\otimes D_{\{b,c\}}(n)\otimes D_{\{c,a\}}(n)$ と、基底の対応 $E_{ij}\leftrightarrow e_i\otimes e_j$ を除いて一致する。成分 $E_{ij}\otimes E_{jl}\otimes E_{li}$ で $j$ は $a,b$ が、$l$ は $b,c$ が、$i$ は $c,a$ が共有している。各点に線が2本来るので、添字が2つ（行列の行と列）になる。
+共有する相手がいないので、$a$ の添字は何でもよい。
 
-</Remark>
+</Example>
+
+<Example id="shared-label-on-three-points" title="3点のうち何点で共有するか">
+
+$S=\{a,b,c\}$、$q=2$ とする。成分を $(a,b,c)$ の添字の順に書く。
+
+- $D_S(2)$ は $2\times2\times2$ の配列で、成分 $(i,j,l)$ は $i=j=l$ のとき $1$、他は $0$ である。
+
+  <TensorCube shape={[2, 2, 2]} values={[1, 0, 0, 0, 0, 0, 0, 1]} axes={["a", "b", "c"]} />
+
+- $D_{\{a,b\}}(2)$ では点 $c$ が $k$ なので、$2\times2\times1$ の配列で、成分 $(i,j,1)$ は $i=j$ のとき $1$ である。中身は $2$ 次の単位行列である。
+
+  <TensorCube shape={[2, 2, 1]} values={[1, 0, 0, 1]} axes={["a", "b", "c"]} />
+
+</Example>
 
 ## 制限で移り合う
 
@@ -74,6 +92,18 @@ $I$ の各点で、[=テンソル積=]の基底 $e_j\otimes e_{j'}$ を、組 $(
 
 </Proof>
 
+<Example title="2本の wire の積">
+
+$S=\{a,b\}$ で、[=wire=] $D_{\{a,b\}}(2)$ は $2$ 次の単位行列 $I_2$ である。[=テンソル積=] $D_{\{a,b\}}(2)\otimes D_{\{a,b\}}(2)$ の成分は
+
+$$
+[i_a=i_b]\,[i'_a=i'_b]
+$$
+
+で、2組の添字 $(i_a,i'_a)$ と $(i_b,i'_b)$ が等しいときだけ $1$ になる。各点の基底 $e_i\otimes e_{i'}$ を $(1,1),(1,2),(2,1),(2,2)$ の順に並べると、これは $4$ 次の単位行列 $I_4=D_{\{a,b\}}(4)$ である。
+
+</Example>
+
 <Proposition id="shared-label-shrink" title="ラベルを減らす">
 
 $q\le q'$ なら、$D_I(q)$ は $D_I(q')$ の[=制限=]である。
@@ -86,6 +116,18 @@ $I$ の各点で $e_j\mapsto e_j$（$j\le q$）、$e_j\mapsto0$（$j>q$）とす
 
 </Proof>
 
+<Example title="単位行列を小さくする">
+
+$S=\{a,b\}$ のテンソルは行列で、制限 $(L_a,L_b)$ は行列 $T$ を $L_aTL_b^{\mathsf T}$ に移す。
+
+$$
+L=\begin{pmatrix}1&0&0\\0&1&0\end{pmatrix}
+$$
+
+を両方の点に掛けると $LI_3L^{\mathsf T}=I_2$ なので、$D_{\{a,b\}}(2)$ は $D_{\{a,b\}}(3)$ の[=制限=]である。$e_3$ を $0$ に送り、3つ目のラベルを捨てている。
+
+</Example>
+
 <Proposition id="shared-label-forget" title="共有する点を減らす">
 
 $I\subseteq J$ なら、$D_I(q)$ は $D_J(q)$ の[=制限=]である。
@@ -97,6 +139,12 @@ $I\subseteq J$ なら、$D_I(q)$ は $D_J(q)$ の[=制限=]である。
 $J\setminus I$ の各点で $e_j\mapsto1$（$k^q\to k$）を、他の点で恒等写像を掛けると、$\sum_j\bigotimes_{x\in J}e_j$ は $\sum_j\bigotimes_{x\in I}e_j=D_I(q)$ に移る。
 
 </Proof>
+
+<Example title="3点の共有から2点の共有へ">
+
+$S=\{a,b,c\}$、$q=2$ とする。点 $c$ で $e_1,e_2\mapsto1$（$k^2\to k$）を掛けると、成分 $(i,j)$ は $D_S(2)$ の $(i,j,1)$ 成分と $(i,j,2)$ 成分の和になる。これは $i=j$ のとき $1$、他は $0$ なので、$D_{\{a,b\}}(2)$ が得られる。[[#shared-label-on-three-points]] の図では、1つ目の立方体の $c$ の2つの層を足すと2つ目になる。
+
+</Example>
 
 <Proposition id="wire-composition" title="wire をつなぐ">
 
@@ -115,6 +163,33 @@ $$
 （因子は $a,b,c$ の順）。これは2本の [=wire=] を点 $b$ で[[contraction|縮約]]してつなぐ操作である。
 
 </Proof>
+
+<Example title="2本の wire をつなぐ">
+
+$q=2$ とする。$D_{\{a,b\}}(2)\otimes D_{\{b,c\}}(2)$ は、点 $a$ に $k^2$、点 $b$ に $k^2\otimes k^2$、点 $c$ に $k^2$ を置いたテンソルで、成分は
+
+$$
+(i,(j,j'),l)\mapsto[i=j]\,[j'=l]
+$$
+
+である。点 $b$ で $e_j\otimes e_{j'}\mapsto[j=j']$ を掛けると、成分は
+
+$$
+\sum_{j,j'}[i=j]\,[j=j']\,[j'=l]=[i=l]
+$$
+
+になり、$D_{\{a,c\}}(2)$ が得られる。$a$ と $b$ が共有するラベルと $b$ と $c$ が共有するラベルを、$b$ で等しいものだけ残すと、$a$ と $c$ が共有するラベルになる。
+
+</Example>
+
+<Example title="wire から行列を作る">
+
+$S=\{a,b\}$ の行列は、[=wire=] の[=制限=]として作れる。
+
+- $D_{\{a,b\}}(1)$ は $1\times1$ 行列 $(1)$ である。両方の点に $1\mapsto(1,2)^{\mathsf T}$（$k\to k^2$）を掛けると $\begin{pmatrix}1&2\\2&4\end{pmatrix}$ になる。
+- 点 $a$ に $M=\begin{pmatrix}1&2\\3&4\end{pmatrix}$、点 $b$ に恒等写像を掛けると $MI_2I_2^{\mathsf T}=M$ なので、$M$ は $D_{\{a,b\}}(2)$ の制限である。
+
+</Example>
 
 ## 切断ランク
 
