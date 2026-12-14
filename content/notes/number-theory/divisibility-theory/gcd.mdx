@@ -27,3 +27,15 @@ $S=\{ax+by : x,y\in\mathbb Z,\ ax+by>0\}$ とおく。$a^2+b^2>0$ なので $S$ 
 1 より $d$ は公約数で、2 より最大である。よって $d=\gcd(a,b)$。
 
 </Proof>
+
+<Lemma id="euclid-lemma" title="Euclid の補題">
+
+[=素数=] $p$ が整数の積 $ab$ を[=割る=]なら、$p$ は $a$ か $b$ を割る。
+
+</Lemma>
+
+<Proof>
+
+$p$ が $a$ を割らないとする。$p$ を割る正の整数は $1$ と $p$ だけなので、$a$ と $p$ の正の公約数は $1$ だけで、$\gcd(a,p)=1$。[[#bezout]] より $ax+py=1$ となる整数 $x,y$ がある。両辺に $b$ を掛けて $b=abx+pby$。$p$ は $ab$ と $p$ を割るので右辺を割り、$b$ を割る。
+
+</Proof>
