@@ -151,6 +151,8 @@ ids:
   - "shared-label-intuition"
   - "shared-label-on-three-points"
   - "graph-tensor"
+  - "isomorphic-tensors-restrict"
+  - "tensor-isomorphism"
 
 renamed: {}
 

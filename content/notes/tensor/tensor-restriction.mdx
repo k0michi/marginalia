@@ -128,6 +128,36 @@ $$
 
 </Example>
 
+<Definition id="tensor-isomorphism" title="テンソルの同型">
+
+[[#tensor-restriction]] の記号で、全ての点 $x$ の $L_x:V_x\to U_x$ が可逆で、$\bigl(\bigotimes_{x\in S}L_x\bigr)T=T'$ となるとき、$S$ 上の[=テンソル=] $T\in\bigotimes_{x\in S}V_x$ と $T'\in\bigotimes_{x\in S}U_x$ は<dfn lt="同型な|テンソルの同型">同型</dfn>であるという。
+
+</Definition>
+
+<Proposition id="isomorphic-tensors-restrict" title="同型なテンソルは互いに制限">
+
+$T$ と $T'$ が[=同型=]なら、$T'$ は $T$ の[=制限=]で、$T$ は $T'$ の[=制限=]である。
+
+</Proposition>
+
+<Proof>
+
+[[#tensor-isomorphism]] の $L_x$ について、$T'=\bigl(\bigotimes_xL_x\bigr)T$ は定義から $T$ の制限である。逆写像 $L_x^{-1}:U_x\to V_x$ による制限を $T'$ に掛ける。$T$ を単純テンソルの和 $T=\sum_j\bigotimes_xv^{(j)}_x$ に書くと、制限は線形なので、[[#restriction-of-simple-tensors]] を2回使って
+
+$$
+\Bigl(\bigotimes_xL_x^{-1}\Bigr)T'=\sum_j\bigotimes_xL_x^{-1}L_xv^{(j)}_x=\sum_j\bigotimes_xv^{(j)}_x=T.
+$$
+
+よって $T$ は $T'$ の制限である。
+
+</Proof>
+
+<Example title="基底の付け替え">
+
+各点で、$V_x$ の基底 $e^{x}_1,\dots,e^{x}_{n}$ を、同じ個数の $U_x$ の基底へ1対1に送る線形写像 $L_x$ は可逆である。このときの[=同型=]は、配列の中身はそのままで、各点の軸の目盛りの付け方だけを変える。例えば $S=\{a,b\}$ で、$k^2\otimes k^2$ の基底 $e_j\otimes e_{j'}$ を、組 $(j,j')=(1,1),(1,2),(2,1),(2,2)$ の順に $k^4$ の $e_1,\dots,e_4$ へ送ると、$I_2\otimes I_2$ は $I_4$ に移る。
+
+</Example>
+
 <Proposition id="tensor-restriction-components" title="制限の成分">
 
 [[#tensor-restriction]] の記号で、$U_x$ の基底を $f^{x}_1,\dots,f^{x}_{m_x}$ とし、$L_xe^{x}_i=\sum_{u=1}^{m_x}(L_x)_{ui}f^{x}_u$ とおく。添字の組 $(u_x)_{x\in S}$（$1\le u_x\le m_x$）の全体を $J$ とすると、$u\in J$ について

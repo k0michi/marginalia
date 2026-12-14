@@ -107,13 +107,13 @@ $$
 
 <Proposition id="matrix-multiplication-three-wires" title="行列乗算テンソルは3本の wire">
 
-$S=\{a,b,c\}$ 上で、[=行列乗算テンソル=] $\langle n,n,n\rangle$ と $D_{\{a,b\}}(n)\otimes D_{\{b,c\}}(n)\otimes D_{\{c,a\}}(n)$ は、各点の基底の付け替えで互いに移り合う。
+$S=\{a,b,c\}$ 上で、[=行列乗算テンソル=] $\langle n,n,n\rangle$ と $D_{\{a,b\}}(n)\otimes D_{\{b,c\}}(n)\otimes D_{\{c,a\}}(n)$ は[=同型=]である。
 
 </Proposition>
 
 <Proof>
 
-右辺の点 $a$ の基底は $e_j\otimes1\otimes e_i$（$j$ は $ab$ の、$i$ は $ca$ の添字）で、これを $E_{ij}$ に移す。同様に点 $b$ では $ab$ の $j$ と $bc$ の $l$ を $E_{jl}$ に、点 $c$ では $bc$ の $l$ と $ca$ の $i$ を $E_{li}$ に移す。右辺の成分は3本の [=wire=] がそれぞれ両端で同じ添字をとるとき $1$ なので、移した先で $1$ になるのは $E_{ij}\otimes E_{jl}\otimes E_{li}$ の形の添字だけで、$\langle n,n,n\rangle$ に一致する。
+右辺の点 $a$ の基底は $e_j\otimes1\otimes e_i$（$j$ は $ab$ の、$i$ は $ca$ の添字）で、これを $E_{ij}$ に移す。同様に点 $b$ では $ab$ の $j$ と $bc$ の $l$ を $E_{jl}$ に、点 $c$ では $bc$ の $l$ と $ca$ の $i$ を $E_{li}$ に移す。右辺の成分は3本の [=wire=] がそれぞれ両端で同じ添字をとるとき $1$ なので、移した先で $1$ になるのは $E_{ij}\otimes E_{jl}\otimes E_{li}$ の形の添字だけで、$\langle n,n,n\rangle$ に一致する。この付け替えは各点で基底を基底へ1対1に送るので可逆で、2つは[=同型=]である。
 
 </Proof>
 
