@@ -17,11 +17,11 @@ const camel = (segment: string) => segment.split("-").map((part) => part[0].toUp
 /** `number-theory/congruence` is the module `Notes.NumberTheory.Congruence`. */
 export const leanModuleName = (slug: string) => ["Notes", ...slug.split("/").filter(Boolean).map(camel)].join(".");
 
-const tag = /@\[wiki\]/g;
+const tag = /@\[marginalia\]/g;
 
 /**
  * Turns each note with Lean code into a Lean module under `lean/`. A block's
- * main declaration is marked `@[wiki]`, which becomes `@[wiki "block-id"]`;
+ * main declaration is marked `@[marginalia]`, which becomes `@[marginalia "block-id"]`;
  * every block with Lean code has exactly one. A module imports Mathlib and the
  * modules of the notes it requires.
  */
@@ -31,13 +31,13 @@ export function leanModules(notes: NoteLean[], problems: Problem[]): LeanModule[
     const tags = new Map<string, number>();
     for (const { code, line, block } of fences) {
       const count = code.match(tag)?.length ?? 0;
-      if (block === undefined && count > 0) problems.push({ file, line, message: "@[wiki] marks the declaration of a block; this Lean code is outside any block" });
+      if (block === undefined && count > 0) problems.push({ file, line, message: "@[marginalia] marks the declaration of a block; this Lean code is outside any block" });
       if (block !== undefined) tags.set(block, (tags.get(block) ?? 0) + count);
     }
     for (const [block, count] of tags) {
       if (count !== 1) {
         const line = fences.find((fence) => fence.block === block)!.line;
-        problems.push({ file, line, message: `Mark exactly one declaration of "${block}" with @[wiki]; found ${count}` });
+        problems.push({ file, line, message: `Mark exactly one declaration of "${block}" with @[marginalia]; found ${count}` });
       }
     }
     const header = [
@@ -52,7 +52,7 @@ export function leanModules(notes: NoteLean[], problems: Problem[]): LeanModule[
     const lines: (number | undefined)[] = header.map(() => undefined);
     const body: string[] = [];
     for (const { code, line, block } of fences) {
-      const text = block === undefined ? code : code.replace(tag, `@[wiki ${JSON.stringify(block)}]`);
+      const text = block === undefined ? code : code.replace(tag, `@[marginalia ${JSON.stringify(block)}]`);
       for (const [offset, codeLine] of text.split("\n").entries()) {
         body.push(codeLine);
         lines.push(line + offset);

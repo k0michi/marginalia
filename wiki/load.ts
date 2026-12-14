@@ -35,7 +35,7 @@ export const contentPaths = (root: string) => ({
   bibliography: path.join(root, "content", "bibliography.yaml"),
   macros: path.join(root, "content", "macros.yaml"),
   ids: path.join(root, "content", "ids.yaml"),
-  lean: path.join(root, "lean", "build", "wiki.json"),
+  lean: path.join(root, "lean", "build", "blocks.json"),
 });
 
 /**

@@ -16,7 +16,7 @@ requires: [整除]
 整数 $a,b$ について、$n$ が $a-b$ を[=割る=]とき、$a$ と $b$ は $n$ を法として<dfn lt="合同である|合同な|合同式">合同</dfn>であるといい、$a\equiv b\pmod n$ と書く。
 
 ```lean
-@[wiki]
+@[marginalia]
 def ModEq (n a b : ℤ) : Prop := n ∣ a - b
 
 notation:50 a " ≡ " b " [mod " n "]" => ModEq n a b
@@ -43,7 +43,7 @@ $17\equiv3\pmod 7$（$17-3=14=2\cdot7$）、$-1\equiv6\pmod 7$（$-1-6=-7$）、
 <Proof>
 
 ```lean
-@[wiki]
+@[marginalia]
 theorem ModEq.equivalence (n : ℤ) :
     (∀ a, a ≡ a [mod n]) ∧
     (∀ a b, a ≡ b [mod n] → b ≡ a [mod n]) ∧
@@ -75,7 +75,7 @@ $$
 <Proof>
 
 ```lean
-@[wiki]
+@[marginalia]
 theorem ModEq.add_mul {n a a' b b' : ℤ} (ha : a ≡ a' [mod n]) (hb : b ≡ b' [mod n]) :
     a + b ≡ a' + b' [mod n] ∧ a * b ≡ a' * b' [mod n] := by
   -- a - a' = n * k、b - b' = n * l とおく。
@@ -99,7 +99,7 @@ $f(x)=c_0+c_1x+\cdots+c_mx^m$（$c_i$ は整数）とする。$a\equiv b\pmod n$
 <Proof>
 
 ```lean
-@[wiki]
+@[marginalia]
 theorem ModEq.eval {n a b : ℤ} (f : Polynomial ℤ) (h : a ≡ b [mod n]) :
     f.eval a ≡ f.eval b [mod n] :=
   -- n は a - b を割り、a - b は f(a) - f(b) を割る（Mathlib の Polynomial.sub_dvd_eval_sub）。
@@ -125,7 +125,7 @@ theorem ModEq.eval {n a b : ℤ} (f : Polynomial ℤ) (h : a ≡ b [mod n]) :
 <Proof>
 
 ```lean
-@[wiki]
+@[marginalia]
 theorem ModEq.remainder {n : ℤ} (hn : 0 < n) (a : ℤ) :
     0 ≤ a % n ∧ a % n < n ∧ a ≡ a % n [mod n] ∧
     ∀ r, 0 ≤ r → r < n → a ≡ r [mod n] → r = a % n := by
@@ -158,7 +158,7 @@ $$
 
 ```lean
 -- 剰余類 [a]_n は集合として定める。ℤ/nℤ の演算が代表によらないことは下の命題で示す。
-@[wiki]
+@[marginalia]
 def ResidueClass (n a : ℤ) : Set ℤ := {b | b ≡ a [mod n]}
 ```
 
@@ -210,7 +210,7 @@ theorem ResidueClass.representatives {n : ℤ} (hn : 0 < n) (a : ℤ) :
   obtain ⟨-, -, -, unique⟩ := ModEq.remainder hn s
   rw [unique r hr0 hr hsr, Int.emod_eq_of_lt hs0 hs]
 
-@[wiki]
+@[marginalia]
 theorem ResidueClass.well_defined (n : ℤ) (hn : 0 < n) :
     (∀ a a' b b', ResidueClass n a = ResidueClass n a' → ResidueClass n b = ResidueClass n b' →
       ResidueClass n (a + b) = ResidueClass n (a' + b') ∧

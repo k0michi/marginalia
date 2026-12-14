@@ -53,7 +53,7 @@ After writing or changing notes, also run `npm run lint`. It lists defined terms
 | `[=?term=]` | A term with no definition yet, shown without a link |
 | `<Theorem id="name" title="…">` | Numbered block: `Definition`, `Theorem`, `Proposition`, `Lemma`, `Corollary`, `Conjecture`, `Example`, `Remark` |
 | `<Proof>`, `<Proof of="name">` | Unnumbered proof of the theorem, proposition, lemma or corollary right before it, or of the block named by `of` |
-| ```` ```lean ```` with `@[wiki]` | Lean code in a `Definition` or `Proof`, checked by `npm run lean`; `@[wiki]` marks the declaration that formalizes the block |
+| ```` ```lean ```` with `@[marginalia]` | Lean code in a `Definition` or `Proof`, checked by `npm run lean`; `@[marginalia]` marks the declaration that formalizes the block |
 
 A note's page shows what each block uses and where the block and its terms are used; clicking a `<dfn>` lists where that term is referenced; `/graph` and `/graph/blocks` draw the notes and the blocks.
 
@@ -99,7 +99,7 @@ $\gcd(a,b)=ax+by$ となる整数 $x,y$ が存在する。
 <Proof>
 
 ```lean
-@[wiki]
+@[marginalia]
 theorem bezout (a b : ℤ) : ∃ x y : ℤ, Int.gcd a b = a * x + b * y := by
   -- Mathlib の Int.gcd_eq_gcd_ab が係数を具体的に与える。
   exact ⟨Int.gcdA a b, Int.gcdB a b, Int.gcd_eq_gcd_ab a b⟩
@@ -142,10 +142,10 @@ Block ids are permanent. Self-assessment kept in the browser is stored under the
 - Proofs are written only in Lean 4, with Mathlib, in a ```` ```lean ```` block inside the `<Proof>`. Do not write proofs in prose: nothing checks them. Natural language goes in the Lean comments.
 - Explain the steps in Lean comments (`--`, `/-- … -/`), in Japanese, next to the step they explain. A `<Proof>` with Lean code holds only Lean code.
 - Proofs in prose written before this rule are replaced by Lean proofs over time; do not add new ones.
-- Mark the declaration that formalizes the block with `@[wiki]`: in a `Proof` it is the block proved, in a `Definition` the block itself. Each block with Lean code marks exactly one; helper lemmas in the same block stay unmarked.
+- Mark the declaration that formalizes the block with `@[marginalia]`: in a `Proof` it is the block proved, in a `Definition` the block itself. Each block with Lean code marks exactly one; helper lemmas in the same block stay unmarked.
 - State the Lean theorem so that it says what the Japanese statement says, no more and no less, and use the note's own definitions or Mathlib's. The reader checks the statements; Lean checks the rest.
 - A note's Lean code can use the Lean code of the notes in its `requires`. Code outside blocks holds notation and helpers.
-- A block uses the blocks whose `@[wiki]` declarations its own `@[wiki]` declaration mentions, in its statement or proof, directly or through unmarked helpers in the notes. These uses count like links. So the `@[wiki]` declaration states the whole block, and helper lemmas are used by it rather than standing beside it.
+- A block uses the blocks whose `@[marginalia]` declarations its own `@[marginalia]` declaration mentions, in its statement or proof, directly or through unmarked helpers in the notes. These uses count like links. So the `@[marginalia]` declaration states the whole block, and helper lemmas are used by it rather than standing beside it.
 - Run `npm run lean` after changing Lean code. Its errors point at the note's lines. The build fails if the Lean code changed since Lean last checked it, or if a proof uses `sorry`.
 
 #### Proof style

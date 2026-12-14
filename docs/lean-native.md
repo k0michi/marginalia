@@ -35,7 +35,7 @@ $a\equiv a'$ かつ $b\equiv b'$ なら …
 <Proof>
 
 ```lean
-@[wiki]
+@[marginalia]
 theorem ModEq.add_mul {n a a' b b' : ℤ} (ha : a ≡ a' [mod n]) (hb : b ≡ b' [mod n]) :
     a + b ≡ a' + b' [mod n] ∧ a * b ≡ a' * b' [mod n] := by
   -- a - a' = n * k、b - b' = n * l とおく。
@@ -46,19 +46,19 @@ theorem ModEq.add_mul {n a a' b b' : ℤ} (ha : a ≡ a' [mod n]) (hb : b ≡ b'
 </Proof>
 ````
 
-- `@[wiki]` marks the declaration that formalizes the block. In a `Proof` it
+- `@[marginalia]` marks the declaration that formalizes the block. In a `Proof` it
   is the block proved; elsewhere it is the block the code is in. Each block
   with Lean code marks exactly one declaration. Lean code outside blocks holds
   helpers and notation.
 - `npm run lean` (`scripts/lean.ts`) turns each note's Lean code into a module
   `lean/Notes/<Path>.lean`. The module imports Mathlib and the modules of the
-  notes in `requires`, and `@[wiki]` becomes `@[wiki "block-id"]`. Then
+  notes in `requires`, and `@[marginalia]` becomes `@[marginalia "block-id"]`. Then
   `lake build` checks everything. Lean's errors are printed against the note:
   `content/notes/number-theory/congruence.mdx:60:17: ring failed`.
 - The build exports each marked declaration with its statement, the blocks it
   uses and the axioms it depends on (`collectAxioms`). The uses come from the
   constants the declaration's type and proof contain, followed through
-  unmarked helpers in the notes up to the next `@[wiki]` declaration; they join
+  unmarked helpers in the notes up to the next `@[marginalia]` declaration; they join
   the links in the "使う / 使われる" lists and the block graph, together with a hash of all the Lean code in
   the notes.
 - `npm run build` fails when that hash differs from the Lean code in the notes

@@ -6,7 +6,7 @@ name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4"
 rev = "afe3708f17f5fbedbbda746a6a5d4d8d74e40a89"
 
-# The wiki attribute and the export command.
+# The marginalia attribute and the export command.
 [[lean_lib]]
 name = "Marginalia"
 

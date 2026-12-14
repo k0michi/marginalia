@@ -11,8 +11,8 @@ test("comments are split from code", () => {
 });
 
 test("block comments nest and strings are code", () => {
-  assert.deepEqual(leanTokens('/-- doc /- inner -/ still -/\n@[wiki "a--b"] def x := 1'), [
+  assert.deepEqual(leanTokens('/-- doc /- inner -/ still -/\n@[marginalia "a--b"] def x := 1'), [
     { type: "comment", text: "/-- doc /- inner -/ still -/" },
-    { type: "code", text: '\n@[wiki "a--b"] def x := 1' },
+    { type: "code", text: '\n@[marginalia "a--b"] def x := 1' },
   ]);
 });
