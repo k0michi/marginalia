@@ -10,3 +10,23 @@ tags: [数論]
 整数 $a,b$ について、$b=ac$ となる整数 $c$ があるとき $a$ は $b$ を<dfn lt="整除">割る</dfn>といい、$a\mid b$ と書く。
 
 </Definition>
+
+<Definition id="prime-number" title="素数">
+
+$1$ より大きい整数 $p$ で、$p$ を[=割る=]正の整数が $1$ と $p$ だけのものを<dfn lt="素数である">素数</dfn>という。整数 $n$ を割る素数を $n$ の<dfn>素因数</dfn>という。
+
+</Definition>
+
+<Theorem id="division-with-remainder" title="除法の原理">
+
+整数 $a$ と正の整数 $d$ に対し、$a=qd+r$、$0\le r<d$ となる整数 $q,r$（$a$ を $d$ で割った商と余り）がただ1組ある。
+
+</Theorem>
+
+<Proof>
+
+存在：$a-qd\ge0$ となる整数 $q$ はある（$q=-|a|$ なら $a-qd=a+|a|d\ge a+|a|\ge0$）。そのような $a-qd$ のうち最小のものを $r=a-qd$ とおく。$r\ge d$ なら $r-d=a-(q+1)d\ge0$ がより小さいので、$0\le r<d$ である。
+
+一意性：$qd+r=q'd+r'$（$0\le r,r'<d$）なら $r-r'=(q'-q)d$ なので、$d$ は $r-r'$ を[=割る=]。$|r-r'|<d$ なので $r-r'=0$、すると $q=q'$。
+
+</Proof>
