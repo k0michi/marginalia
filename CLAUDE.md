@@ -30,6 +30,7 @@ Run all of these before committing; CI runs them on every push.
 ```sh
 npm run typecheck
 npm test
+npm run lean
 npm run build
 ```
 
@@ -52,6 +53,7 @@ After writing or changing notes, also run `npm run lint`. It lists defined terms
 | `[=?term=]` | A term with no definition yet, shown without a link |
 | `<Theorem id="name" title="…">` | Numbered block: `Definition`, `Theorem`, `Proposition`, `Lemma`, `Corollary`, `Conjecture`, `Example`, `Remark` |
 | `<Proof>`, `<Proof of="name">` | Unnumbered proof of the theorem, proposition, lemma or corollary right before it, or of the block named by `of` |
+| ```` ```lean ```` with `@[wiki]` | Lean code in a `Definition` or `Proof`, checked by `npm run lean`; `@[wiki]` marks the declaration that formalizes the block |
 
 A note's page shows what each block uses and where the block and its terms are used; clicking a `<dfn>` lists where that term is referenced; `/graph` and `/graph/blocks` draw the notes and the blocks.
 
@@ -129,6 +131,15 @@ Block ids are permanent. Self-assessment kept in the browser is stored under the
 - `[[note]]`, `[[note#id]]`, `[[#id]]` and `[[target|text]]` link to notes, blocks, headings and terms.
 - Name a block with a link, never by its number in text: `[[#bezout|定理 2]]`, not `定理 2` or `上の注意`. The build fails on `定理 2`, `補題 A` and the like written as text. A paper's own numbering, for a result with no block of its own, is written `論文の定理 B`.
 - Links and term references inside a block, or inside its proof, make that block use the block they point to. These uses build the block graph, the "使う / 使われる" lists and the term panels, so link the results a proof actually uses. Circular use is an error.
+
+### Proofs in Lean
+
+- Write proofs in Lean 4 with Mathlib, in a ```` ```lean ```` block inside the `<Proof>`. A proof in prose cannot be checked; one in Lean is checked on every build.
+- Explain the steps in Lean comments (`--`, `/-- … -/`), in Japanese, next to the step they explain. A `<Proof>` with Lean code holds only Lean code.
+- Mark the declaration that formalizes the block with `@[wiki]`: in a `Proof` it is the block proved, in a `Definition` the block itself. Each block with Lean code marks exactly one; helper lemmas in the same block stay unmarked.
+- State the Lean theorem so that it says what the Japanese statement says, no more and no less, and use the note's own definitions or Mathlib's. The reader checks the statements; Lean checks the rest.
+- A note's Lean code can use the Lean code of the notes in its `requires`. Code outside blocks holds notation and helpers.
+- Run `npm run lean` after changing Lean code. Its errors point at the note's lines. The build fails if the Lean code changed since Lean last checked it, or if a proof uses `sorry`.
 
 ### Mathematics
 
