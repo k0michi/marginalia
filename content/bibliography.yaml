@@ -44,6 +44,14 @@ strassen1969gaussian:
   venue: Numerische Mathematik 13(4), 354–356
   doi: 10.1007/BF02165411
 
+blaser2013fast:
+  author: Markus Bläser
+  title: Fast matrix multiplication
+  year: 2013
+  venue: Theory of Computing Library, Graduate Surveys 5, 1–60
+  doi: 10.4086/toc.gs.2013.005
+  url: https://theoryofcomputing.org/articles/gs005/
+
 openai2026ninefourths:
   author: OpenAI
   title: The matrix multiplication exponent is nine fourths
