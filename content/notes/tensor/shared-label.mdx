@@ -29,6 +29,27 @@ $I$ の外の点の方向には、成分の配列の長さが $1$ しかない�
 
 </Remark>
 
+<Example title="形と次元">
+
+[=共有ラベル=] $D_I(q)$ の成分の配列は、$S$ の点ごとに軸を1本もち、$I$ の点の軸は長さ $q$、$I$ の外の点の軸は長さ $1$ である。よって形は
+
+$$
+\underbrace{q\times\cdots\times q}_{|I|\text{ 個}}\times\underbrace{1\times\cdots\times1}_{|S|-|I|\text{ 個}}
+$$
+
+（軸の順は $S$ の点の並べ方による）で、$D_I(q)$ が属する空間 $\bigotimes_{x\in S}V_x$ の次元は $q^{|I|}$ である。長さ $1$ の軸を除くと、中身は一辺 $q$ の $|I|$ 次元の配列で、主対角線 $(j,\dots,j)$（$j=1,\dots,q$）の $q$ 個の成分だけが $1$、残りの $q^{|I|}-q$ 個は $0$ である。
+
+| $\lvert I\rvert$ | 中身の形 | 次元 | 中身 |
+| --- | --- | --- | --- |
+| $1$ | 長さ $q$ のベクトル | $q$ | 成分が全て $1$ |
+| $2$ | $q\times q$ 行列 | $q^2$ | $q$ 次の単位行列 |
+| $3$ | $q\times q\times q$ の配列 | $q^3$ | 主対角線だけ $1$ |
+| $m$ | 一辺 $q$ の $m$ 次元の配列 | $q^m$ | 主対角線だけ $1$ |
+
+例えば $S=\{a,b,c\}$、$I=\{a,b\}$、$q=2$ なら、形は $2\times2\times1$、次元は $4$ で、中身は $2$ 次の単位行列である（[[#shared-label-on-three-points]] の2つ目の図）。
+
+</Example>
+
 <Definition id="wire" title="wire">
 
 相異なる2点 $a,b$ と正の整数 $q$ について、[=共有ラベル=] $D_{\{a,b\}}(q)$ を、$a$ と $b$ を結ぶ <dfn>wire</dfn> という [@openai2026adelic, §A1]。
