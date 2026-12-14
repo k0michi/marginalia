@@ -55,19 +55,7 @@ $n=2$ では $2^{9/4}=4\cdot2^{1/4}\approx4.76$ なので、[[#nine-fourths-rank
 
 ## 3本の wire と共有ラベル
 
-論文 §1.3 の見方は、このウィキの言葉でそのまま書ける。
-
-<Proposition id="matrix-multiplication-three-wires" title="行列乗算テンソルは3本の wire">
-
-$S=\{a,b,c\}$ 上で、$\langle n,n,n\rangle$ と $D_{\{a,b\}}(n)\otimes D_{\{b,c\}}(n)\otimes D_{\{c,a\}}(n)$ は、各点の基底の付け替えで互いに移り合う（[[shared-label#shared-label-tensor]]）。
-
-</Proposition>
-
-<Proof>
-
-右辺の点 $a$ の基底は $e_j\otimes1\otimes e_i$（$j$ は $ab$ の、$i$ は $ca$ の添字）で、これを $E_{ij}$ に移す。同様に点 $b$ では $ab$ の $j$ と $bc$ の $l$ を $E_{jl}$ に、点 $c$ では $bc$ の $l$ と $ca$ の $i$ を $E_{li}$ に移す。右辺の成分は3本の [=wire=] がそれぞれ両端で同じ添字をとるとき $1$ なので、移した先で $1$ になるのは $E_{ij}\otimes E_{jl}\otimes E_{li}$ の形の添字だけで、$\langle n,n,n\rangle$ に一致する。
-
-</Proof>
+論文 §1.3 の見方は、このウィキの言葉でそのまま書ける。[[graph-tensor#matrix-multiplication-three-wires]] より、$\langle n,n,n\rangle$ は三角形の3辺に [=wire=] を張った[=グラフテンソル=]と、各点の基底の付け替えで移り合う。
 
 <Corollary id="wire-values-bound-rank" title="wire の値でランクを下から押さえる">
 
@@ -81,7 +69,7 @@ $$
 
 <Proof>
 
-[[#matrix-multiplication-three-wires]] の付け替えは両向きの[=制限=]なので、$F$ の値は等しい。[=テンソル積=]で掛け算なので左辺は $F(\langle n,n,n\rangle)$ で、[[spectral-point#spectral-point-at-most-rank]] より $\operatorname R$ 以下。
+[[graph-tensor#matrix-multiplication-three-wires]] の付け替えは両向きの[=制限=]なので、$F$ の値は等しい。[=テンソル積=]で掛け算なので左辺は $F(\langle n,n,n\rangle)$ で、[[spectral-point#spectral-point-at-most-rank]] より $\operatorname R$ 以下。
 
 </Proof>
 

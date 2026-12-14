@@ -150,6 +150,7 @@ ids:
   - "juxtaposed-two-matrices"
   - "shared-label-intuition"
   - "shared-label-on-three-points"
+  - "graph-tensor"
 
 renamed: {}
 

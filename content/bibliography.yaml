@@ -64,3 +64,11 @@ openai2026monodromy:
   year: 2026
   venue: OpenAI Math Release preprint, December 11, 2026 edition
   url: https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf
+
+christandl2019graph:
+  author: Matthias Christandl, Péter Vrana, Jeroen Zuiddam
+  title: "Asymptotic tensor rank of graph tensors: beyond matrix multiplication"
+  year: 2019
+  venue: Computational Complexity 28
+  doi: 10.1007/s00037-018-0172-8
+  arxiv: "1609.07476"

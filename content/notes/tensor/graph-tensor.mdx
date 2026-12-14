@@ -1,0 +1,124 @@
+---
+title: グラフテンソル
+aliases: [graph tensor]
+tags: [テンソル]
+requires: [共有ラベル]
+---
+
+点の上に線や領域を描き、それぞれに[[shared-label|共有ラベル]]を置いてテンソル積をとったテンソル。どの点がどの添字を共有するかが、図にそのまま表れる。三角形の3辺に wire を張ると行列乗算テンソルになる。
+
+以下 $k$ は体、$S$ は空でない有限集合とする。
+
+<Definition id="graph-tensor" title="グラフテンソル">
+
+$m\ge1$ とし、$S$ の空でない部分集合 $I_1,\dots,I_m$（重複を許す）と正の整数 $q$ をとる。[=共有ラベル=]の[=テンソル積=]
+
+$$
+D_{I_1}(q)\otimes\cdots\otimes D_{I_m}(q)
+$$
+
+を、$I_1,\dots,I_m$ を辺とする<dfn>グラフテンソル</dfn>という。
+
+</Definition>
+
+<Remark title="文献との関係">
+
+[@christandl2019graph, §1] は、辺が全て2点のグラフについて、辺ごとに2点が添字を共有するテンソルを置き、頂点ごとにまとめてテンソル積をとったものをグラフテンソルとしている。ここでは3点以上の辺も許す。
+
+</Remark>
+
+<Example title="線と領域で描く">
+
+$S$ の点を頂点にし、2点の辺を2点を結ぶ線で、3点以上の辺をそれらの点を囲む領域で描く。線や領域に添えた文字は、それが触れる点が共有する添字で、$1$ から $q$ を動く。$S=\{a,b,c\}$ で、図と式を並べると次のとおり。
+
+<figure style={{margin: "1rem 0"}}>
+<div style={{display: "flex", flexWrap: "wrap", alignItems: "center", gap: "0 1.5rem", margin: "0.5rem 0"}}>
+<svg viewBox="0 0 180 140" role="img" aria-label="3点 a, b, c を囲む領域に文字 j" style={{width: "8rem", display: "block", flex: "none"}}>
+<polygon points="90,32 40,112 140,112" style={{fill: "var(--link)", stroke: "var(--link)", strokeWidth: 30, strokeLinejoin: "round", opacity: 0.22}} />
+<text x="90" y="92" textAnchor="middle" style={{fill: "var(--link)", fontFamily: "var(--font-serif)", fontStyle: "italic", fontSize: 20}}>j</text>
+<circle cx="90" cy="32" r="5.5" style={{fill: "var(--text)"}} />
+<circle cx="40" cy="112" r="5.5" style={{fill: "var(--text)"}} />
+<circle cx="140" cy="112" r="5.5" style={{fill: "var(--text)"}} />
+<text x="90" y="18" textAnchor="middle" style={{fill: "var(--text)", fontFamily: "var(--font-serif)", fontStyle: "italic", fontSize: 21}}>a</text>
+<text x="19" y="118" textAnchor="middle" style={{fill: "var(--text)", fontFamily: "var(--font-serif)", fontStyle: "italic", fontSize: 21}}>b</text>
+<text x="161" y="118" textAnchor="middle" style={{fill: "var(--text)", fontFamily: "var(--font-serif)", fontStyle: "italic", fontSize: 21}}>c</text>
+</svg>
+<div style={{flex: "1 1 15rem"}}>
+
+$$
+D_S(q)=\sum_{j}\underbrace{e_j}_{a}\otimes\underbrace{e_j}_{b}\otimes\underbrace{e_j}_{c}
+$$
+
+</div>
+</div>
+<div style={{display: "flex", flexWrap: "wrap", alignItems: "center", gap: "0 1.5rem", margin: "0.5rem 0"}}>
+<svg viewBox="0 0 180 140" role="img" aria-label="a と b を結ぶ線に文字 j、c はどこにもつながらない" style={{width: "8rem", display: "block", flex: "none"}}>
+<line x1="90" y1="32" x2="40" y2="112" style={{stroke: "var(--link)", strokeWidth: 3}} />
+<text x="52" y="68" textAnchor="middle" style={{fill: "var(--link)", fontFamily: "var(--font-serif)", fontStyle: "italic", fontSize: 20}}>j</text>
+<circle cx="90" cy="32" r="5.5" style={{fill: "var(--text)"}} />
+<circle cx="40" cy="112" r="5.5" style={{fill: "var(--text)"}} />
+<circle cx="140" cy="112" r="5.5" style={{fill: "var(--text)"}} />
+<text x="90" y="18" textAnchor="middle" style={{fill: "var(--text)", fontFamily: "var(--font-serif)", fontStyle: "italic", fontSize: 21}}>a</text>
+<text x="19" y="118" textAnchor="middle" style={{fill: "var(--text)", fontFamily: "var(--font-serif)", fontStyle: "italic", fontSize: 21}}>b</text>
+<text x="161" y="118" textAnchor="middle" style={{fill: "var(--text)", fontFamily: "var(--font-serif)", fontStyle: "italic", fontSize: 21}}>c</text>
+</svg>
+<div style={{flex: "1 1 15rem"}}>
+
+$$
+D_{\{a,b\}}(q)=\sum_{j}\underbrace{e_j}_{a}\otimes\underbrace{e_j}_{b}\otimes\underbrace{e_1}_{c}
+$$
+
+</div>
+</div>
+<div style={{display: "flex", flexWrap: "wrap", alignItems: "center", gap: "0 1.5rem", margin: "0.5rem 0"}}>
+<svg viewBox="0 0 180 140" role="img" aria-label="三角形の辺 ab に j、bc に l、ca に i" style={{width: "8rem", display: "block", flex: "none"}}>
+<line x1="90" y1="32" x2="40" y2="112" style={{stroke: "var(--link)", strokeWidth: 3}} />
+<line x1="40" y1="112" x2="140" y2="112" style={{stroke: "var(--link)", strokeWidth: 3}} />
+<line x1="140" y1="112" x2="90" y2="32" style={{stroke: "var(--link)", strokeWidth: 3}} />
+<text x="52" y="68" textAnchor="middle" style={{fill: "var(--link)", fontFamily: "var(--font-serif)", fontStyle: "italic", fontSize: 20}}>j</text>
+<text x="90" y="134" textAnchor="middle" style={{fill: "var(--link)", fontFamily: "var(--font-serif)", fontStyle: "italic", fontSize: 20}}>l</text>
+<text x="128" y="68" textAnchor="middle" style={{fill: "var(--link)", fontFamily: "var(--font-serif)", fontStyle: "italic", fontSize: 20}}>i</text>
+<circle cx="90" cy="32" r="5.5" style={{fill: "var(--text)"}} />
+<circle cx="40" cy="112" r="5.5" style={{fill: "var(--text)"}} />
+<circle cx="140" cy="112" r="5.5" style={{fill: "var(--text)"}} />
+<text x="90" y="18" textAnchor="middle" style={{fill: "var(--text)", fontFamily: "var(--font-serif)", fontStyle: "italic", fontSize: 21}}>a</text>
+<text x="19" y="118" textAnchor="middle" style={{fill: "var(--text)", fontFamily: "var(--font-serif)", fontStyle: "italic", fontSize: 21}}>b</text>
+<text x="161" y="118" textAnchor="middle" style={{fill: "var(--text)", fontFamily: "var(--font-serif)", fontStyle: "italic", fontSize: 21}}>c</text>
+</svg>
+<div style={{flex: "1 1 15rem"}}>
+
+$$
+\begin{aligned}&D_{\{a,b\}}(q)\otimes D_{\{b,c\}}(q)\otimes D_{\{c,a\}}(q)\\
+&=\sum_{i,j,l}\underbrace{e_j\otimes e_i}_{a}\otimes\underbrace{e_j\otimes e_l}_{b}\otimes\underbrace{e_l\otimes e_i}_{c}
+\end{aligned}
+$$
+
+</div>
+</div>
+</figure>
+
+- 1つ目は辺が $S$ だけのグラフテンソル $D_S(q)$ で、3点が同じ $e_j$ を持つ。
+- 2つ目は辺が $\{a,b\}$ だけのグラフテンソル、つまり [=wire=] $D_{\{a,b\}}(q)$ である。$c$ は何にも触れないので、$c$ の空間は $k$ で、そこには基底 $e_1$ しかない。
+- 3つ目は三角形の3辺を辺とするグラフテンソルである。各点に線が2本触れるので、点の空間は $k^q\otimes k^q$ で、基底は2つの文字の組になる。辺を足すことがテンソル積をとることにあたる。
+
+</Example>
+
+## 三角形と行列乗算
+
+<Proposition id="matrix-multiplication-three-wires" title="行列乗算テンソルは3本の wire">
+
+$S=\{a,b,c\}$ 上で、[=行列乗算テンソル=] $\langle n,n,n\rangle$ と $D_{\{a,b\}}(n)\otimes D_{\{b,c\}}(n)\otimes D_{\{c,a\}}(n)$ は、各点の基底の付け替えで互いに移り合う。
+
+</Proposition>
+
+<Proof>
+
+右辺の点 $a$ の基底は $e_j\otimes1\otimes e_i$（$j$ は $ab$ の、$i$ は $ca$ の添字）で、これを $E_{ij}$ に移す。同様に点 $b$ では $ab$ の $j$ と $bc$ の $l$ を $E_{jl}$ に、点 $c$ では $bc$ の $l$ と $ca$ の $i$ を $E_{li}$ に移す。右辺の成分は3本の [=wire=] がそれぞれ両端で同じ添字をとるとき $1$ なので、移した先で $1$ になるのは $E_{ij}\otimes E_{jl}\otimes E_{li}$ の形の添字だけで、$\langle n,n,n\rangle$ に一致する。
+
+</Proof>
+
+<Remark>
+
+[[#matrix-multiplication-three-wires]] の右辺で点 $a,b,c$ に来る添字 $\{i,j\}$、$\{j,l\}$、$\{l,i\}$ は、$\sum_{i,j,l}A_{ij}B_{jl}C_{li}=\operatorname{tr}(ABC)$ の $A,B,C$ の添字にあたる。三角形の各辺が、隣り合う2つの行列で揃えて足す添字である。[@christandl2019graph, §1] も、三角形のグラフテンソルを行列乗算テンソルとして挙げている。
+
+</Remark>
