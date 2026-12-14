@@ -4,6 +4,7 @@ import { CommandPalette, usePaletteShortcut } from "./CommandPalette";
 import { LinkPreview } from "./Preview";
 import { Sidebar } from "./Sidebar";
 import { DisplaySettings } from "./DisplaySettings";
+import { useSamePageLinks } from "./useSamePageLinks";
 import { repository, siteName } from "~/site";
 
 /**
@@ -17,6 +18,7 @@ export function Shell({ children }: { children: ReactNode }) {
   const [paletteOpen, setPaletteOpen] = useState(false);
   const openPalette = useCallback(() => setPaletteOpen(true), []);
   usePaletteShortcut(openPalette);
+  useSamePageLinks();
 
   return <div className="app" data-nav-open={navOpen || undefined}>
     <header className="topbar">
