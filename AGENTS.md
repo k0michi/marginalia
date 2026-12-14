@@ -98,7 +98,12 @@ $\gcd(a,b)=ax+by$ となる整数 $x,y$ が存在する。
 
 <Proof>
 
-…[[#gcd]] より…
+```lean
+@[wiki]
+theorem bezout (a b : ℤ) : ∃ x y : ℤ, Int.gcd a b = a * x + b * y := by
+  -- Mathlib の Int.gcd_eq_gcd_ab が係数を具体的に与える。
+  exact ⟨Int.gcdA a b, Int.gcdB a b, Int.gcd_eq_gcd_ab a b⟩
+```
 
 </Proof>
 ```
@@ -134,8 +139,9 @@ Block ids are permanent. Self-assessment kept in the browser is stored under the
 
 ### Proofs in Lean
 
-- Write proofs in Lean 4 with Mathlib, in a ```` ```lean ```` block inside the `<Proof>`. A proof in prose cannot be checked; one in Lean is checked on every build.
+- Proofs are written only in Lean 4, with Mathlib, in a ```` ```lean ```` block inside the `<Proof>`. Do not write proofs in prose: nothing checks them. Natural language goes in the Lean comments.
 - Explain the steps in Lean comments (`--`, `/-- … -/`), in Japanese, next to the step they explain. A `<Proof>` with Lean code holds only Lean code.
+- Proofs in prose written before this rule are replaced by Lean proofs over time; do not add new ones.
 - Mark the declaration that formalizes the block with `@[wiki]`: in a `Proof` it is the block proved, in a `Definition` the block itself. Each block with Lean code marks exactly one; helper lemmas in the same block stay unmarked.
 - State the Lean theorem so that it says what the Japanese statement says, no more and no less, and use the note's own definitions or Mathlib's. The reader checks the statements; Lean checks the rest.
 - A note's Lean code can use the Lean code of the notes in its `requires`. Code outside blocks holds notation and helpers.
@@ -143,15 +149,15 @@ Block ids are permanent. Self-assessment kept in the browser is stored under the
 
 #### Proof style
 
-A Lean proof here is read as a mathematical argument, not only run. Someone who knows the mathematics and only a little Lean should be able to follow it from the code and its comments, step by step, as they would follow a proof on paper.
+A Lean proof here is read as a mathematical argument, not only run. It is the only proof the note has, so someone who knows the mathematics and only a little Lean should be able to follow it from the code and its comments, step by step.
 
-- Lay out the argument as the proof on paper would go. Each step of the argument is one `have` (or `obtain`, `calc`, case split) whose type states what that step establishes, followed by its justification. The goal of the last line is the theorem.
+- Lay out the steps in the order a mathematician would argue. Each step of the argument is one `have` (or `obtain`, `calc`, case split) whose type states what that step establishes, followed by its justification. The goal of the last line is the theorem.
 - Put a comment above each step saying in Japanese what it shows and why, in mathematical terms: `-- a - a' = nk、b - b' = nl とおく。`, `-- ab - a'b' = a(b - b') + (a - a')b' なので n で割り切れる。`. Comments carry the idea; the code underneath confirms it.
 - Write chains of equalities and inequalities with `calc`, one relation per line, so each step can be read on its own.
 - Name hypotheses after what they say (`hk : a - a' = n * k`, `hr : r < n`), not `h1`, `h2`, `this`.
 - Mathlib may be used freely, for definitions and lemmas. When a step rests on a Mathlib lemma, call it by name and say in the comment what it states: `-- a - b は f(a) - f(b) を割る（Polynomial.sub_dvd_eval_sub）。`.
 - Automation is for the routine parts: `ring`, `linarith`, `linear_combination`, `omega`, `norm_num`, `positivity`, `simp` closing an obvious goal, `decide` on a finite check. Do not let it carry the idea of the proof. If one `simp`, `aesop`, `grind` or `exact?` result would replace an argument the reader should see, write the argument out with `have` steps instead. Leave no `exact?` or `simp?` in the code, and avoid `simp` that is not closing (use `simp only [...]` there).
-- When the mathematical argument and the Lean proof differ, such as an induction Lean needs on a different variable, say so in a comment and give the idea of the paper argument.
+- Where Lean forces a detour the mathematics does not need, such as an induction on a different variable or a cast between ℕ and ℤ, say in a comment what the detour is for, so the idea of the argument stays visible.
 - Keep helper lemmas small and stated mathematically, each with a doc comment (`/-- … -/`) in Japanese. A lemma that is a result of its own belongs in its own block.
 
 ### Mathematics
@@ -167,7 +173,7 @@ A Lean proof here is read as a mathematical argument, not only run. Someone who 
 ### Content written by agents
 
 - The owner's explanations are theirs. Fix mistakes and say why, but do not rewrite their wording or reasoning wholesale; suggest instead.
-- Check the mathematics. Write proofs that can be followed step by step, and mark anything uncertain in a `Remark` instead of stating it as fact.
+- Check the mathematics. Write proofs in Lean as "Proof style" describes, and mark anything uncertain in a `Remark` instead of stating it as fact.
 - Never invent references, page numbers or results. Cite a source only after reading the cited passage in the source itself, and point to the place read (section, theorem or page). An abstract, a summary by another agent or tool, another paper's account, or memory is not a check. When the source cannot be read, find another source that can, or leave the citation out.
 - Notes state mathematics, not how it was checked. Do not write that a source, step or claim was or was not checked or verified here; state an unrefereed result as its paper's claim.
 - State a result from an unrefereed paper as that paper's claim, with its citation, and prove only what you derive from it.
