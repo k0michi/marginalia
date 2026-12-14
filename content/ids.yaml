@@ -163,6 +163,22 @@ ids:
   - "witt-vectors-over-fp"
   - "witt-jet"
   - "witt-weighted-degree"
+  - "base-expansion"
+  - "base-expansion-addition"
+  - "base-expansion-unique"
+  - "binary-carry"
+  - "congruence-equivalence"
+  - "congruence-modulo"
+  - "congruence-polynomial"
+  - "congruence-respects-operations"
+  - "congruent-to-remainder"
+  - "division-with-remainder"
+  - "prime-number"
+  - "residue-class"
+  - "residue-class-operations-well-defined"
+  - "residues-mod-four"
+  - "residues-mod-power-as-digits"
+  - "witt-vectors-mod-nine"
 
 renamed: {}
 

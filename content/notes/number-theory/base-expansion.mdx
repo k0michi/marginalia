@@ -1,0 +1,100 @@
+---
+title: $b$ 進展開
+aliases: [p 進展開, 桁]
+tags: [数論]
+requires: [合同式]
+---
+
+$10$ 進法の一般化。整数 $b\ge2$ を底として、$0$ 以上の整数を $0,\dots,b-1$ の桁の列で表す。下から $s$ 桁だけを見ることは、$b^s$ を法として見ることと同じである。足し算は下の桁から繰り上がりを送りながら計算する。
+
+以下 $b\ge2$、$s\ge1$ は整数とする。
+
+<Definition id="base-expansion" title="$b$ 進展開">
+
+$0\le a_i<b$ を満たす整数の組 $(a_0,\dots,a_{s-1})$ で
+
+$$
+n=a_0+a_1b+a_2b^2+\cdots+a_{s-1}b^{s-1}
+$$
+
+となるものを、整数 $n$ の $s$ 桁の <dfn lt="b 進展開|p 進展開">$b$ 進展開</dfn>といい、$a_i$ をその第 $i$ <dfn>桁</dfn>という。
+
+</Definition>
+
+<Example title="2 進と 10 進">
+
+$b=10$、$s=3$ で $305=5+0\cdot10+3\cdot10^2$、桁は $(5,0,3)$。$b=2$、$s=4$ で $11=1+1\cdot2+0\cdot2^2+1\cdot2^3$、桁は $(1,1,0,1)$。桁は下の位から並べている。
+
+</Example>
+
+<Theorem id="base-expansion-unique" title="$b$ 進展開はただ1つ">
+
+$0\le n<b^s$ を満たす整数 $n$ は、$s$ 桁の [=b 進展開=]をちょうど1つもつ。
+
+</Theorem>
+
+<Proof>
+
+$s$ についての帰納法。$s=1$ では $0\le n<b$ で、桁は $a_0=n$ だけである。
+
+$s\ge2$ とする。
+
+1. 存在：[[整除#division-with-remainder]] で $n=qb+a_0$、$0\le a_0<b$ と書く。$0\le n<b^s$ から $0\le q<b^{s-1}$（$q\ge b^{s-1}$ なら $n\ge b^s$、$q<0$ なら $n<0$）。帰納法の仮定で $q=a_1+a_2b+\cdots+a_{s-1}b^{s-2}$ と書け、$n=a_0+a_1b+\cdots+a_{s-1}b^{s-1}$。
+2. 一意性：$n=a_0+b(a_1+a_2b+\cdots)$ なので $a_0$ は $n$ を $b$ で割った余りで、[[整除#division-with-remainder]] の一意性により決まる。商 $a_1+a_2b+\cdots+a_{s-1}b^{s-2}$ も決まるので、帰納法の仮定により $a_1,\dots,a_{s-1}$ も決まる。
+
+</Proof>
+
+<Corollary id="residues-mod-power-as-digits" title="$\mathbb Z/b^s\mathbb Z$ は $s$ 桁の列">
+
+桁の組 $(a_0,\dots,a_{s-1})$（$0\le a_i<b$）に [=剰余類=] $\bigl[\sum_{i<s}a_ib^i\bigr]_{b^s}$ を対応させる写像は、$b^s$ 個の桁の組の全体から $\mathbb Z/b^s\mathbb Z$ への全単射である。
+
+</Corollary>
+
+<Proof>
+
+[[合同式#residue-class-operations-well-defined]] により $\mathbb Z/b^s\mathbb Z$ の元は $[n]_{b^s}$（$0\le n<b^s$）とちょうど1回ずつ書ける。[[#base-expansion-unique]] によりそのような $n$ と桁の組はちょうど1対1に対応する。
+
+</Proof>
+
+<Proposition id="base-expansion-addition" title="繰り上がりのある足し算">
+
+$n=\sum_{i<s}a_ib^i$、$m=\sum_{i<s}a'_ib^i$ を $s$ 桁の [=b 進展開=]とする。$c_0=0$ とし、$i=0,1,\dots,s-1$ の順に
+
+$$
+a_i+a'_i+c_i=d_i+c_{i+1}b,\qquad 0\le d_i<b
+$$
+
+で $d_i$ と $c_{i+1}$ を定める（[[整除#division-with-remainder]]）。このとき $c_{i+1}\in\{0,1\}$ であり、
+
+$$
+n+m\equiv\sum_{i<s}d_ib^i\pmod{b^s}.
+$$
+
+つまり $(d_0,\dots,d_{s-1})$ は $[n+m]_{b^s}$ の桁である。
+
+</Proposition>
+
+<Proof>
+
+1. $c_i\in\{0,1\}$ を $i$ の帰納法で示す。$c_0=0$。$c_i\le1$ なら $0\le a_i+a'_i+c_i\le2(b-1)+1<2b$ なので、商 $c_{i+1}$ は $0$ か $1$。
+2. 定義の式に $b^i$ を掛けて $i=0,\dots,s-1$ について足すと
+
+$$
+n+m+\sum_{i<s}c_ib^i=\sum_{i<s}d_ib^i+\sum_{i<s}c_{i+1}b^{i+1}.
+$$
+
+両辺の $c$ の和は $c_1b,\dots,c_{s-1}b^{s-1}$ が打ち消し合い、$c_0=0$ なので $n+m=\sum_{i<s}d_ib^i+c_sb^s$。よって $n+m\equiv\sum_{i<s}d_ib^i\pmod{b^s}$。後半は [[#residues-mod-power-as-digits]] による。
+
+</Proof>
+
+<Example id="binary-carry" title="$b=2$、$s=2$">
+
+$1=(1,0)$ に $1=(1,0)$ を足すと、$1+1+0=0+1\cdot2$ で $d_0=0$、$c_1=1$。次に $0+0+1=1+0\cdot2$ で $d_1=1$。よって $2=(0,1)$。さらに $(0,1)+(1,0)=(1,1)=3$、$(1,1)+(1,0)$ では $d_0=0$、$c_1=1$、$1+0+1=0+1\cdot2$ で $d_1=0$ となり、$c_2=1$ は $4$ を法として消えて $(0,0)$。$\mathbb Z/4\mathbb Z$ で $3+1=0$ である。
+
+</Example>
+
+<Remark title="繰り上がりの式">
+
+$b=2$ では、$c_1$ は $a_0=a'_0=1$ のときだけ $1$ なので $c_1=a_0a'_0$ で、$d_1\equiv a_1+a'_1+a_0a'_0\pmod 2$ と桁の積和で書ける。一般の $b$ では $c_1$ は「$a_0+a'_0\ge b$ かどうか」という大小比較で決まる。[[witt-vector|Witt ベクトル]]は、桁の取り方を変えて繰り上がりを整数係数の多項式で書けるようにしたものである。
+
+</Remark>
