@@ -13,15 +13,21 @@ import { TensorCube } from "~/viz/TensorCube";
 
 <Definition id="shared-label-tensor" title="共有ラベル">
 
-空でない $I\subseteq S$ と正の整数 $q$ について、$I$ の各点 $x$ に $V_x=k^q$、他の点 $x$ に $V_x=k$ を置く。成分 $D_I(q)(i_x:x\in S)$ が、$I$ の全ての点の添字 $i_x$ が等しいとき $1$、それ以外で $0$ である $S$ 上の[=テンソル=] $D_I(q)$ を、$I$ 上の<dfn lt="GHZ テンソル">共有ラベル</dfn>という。$I$ の外の点の空間は $k$ で、添字はいつも $1$ なので、外の点の添字を忘れる写像で $\bigotimes_{x\in S}V_x$ を $\bigotimes_{x\in I}V_x$ と同一視する。この同一視で、[[tensor-product#iterated-tensor-product|多重テンソル積]]の基底を使うと
+空でない $I\subseteq S$ と正の整数 $q$ について、$I$ の各点 $x$ に $V_x=k^q$、他の点 $x$ に $V_x=k$ を置く。成分 $D_I(q)(i_x:x\in S)$ が、$I$ の全ての点の添字 $i_x$ が等しいとき $1$、それ以外で $0$ である $S$ 上の[=テンソル=] $D_I(q)$ を、$I$ 上の<dfn lt="GHZ テンソル">共有ラベル</dfn>という。
+
+</Definition>
+
+<Remark title="基底で表す">
+
+$I$ の外の点の添字は $1$ しかないので、$D_I(q)$ は $I$ の点の添字だけで決まる。$I$ の点だけを見れば、[[tensor-product#iterated-tensor-product|多重テンソル積]]の基底を使って
 
 $$
 D_I(q)=\sum_{j=1}^q\bigotimes_{x\in I}e_j
 $$
 
-である。
+と表せる。例えば $I=\{a,b\}$ なら $\sum_je_j\otimes e_j$ で、これは $q$ 次の単位行列である。
 
-</Definition>
+</Remark>
 
 <Definition id="wire" title="wire">
 
