@@ -1,0 +1,51 @@
+---
+title: Witt ジェット
+tags: [数論]
+requires: [Witt ベクトル]
+---
+
+テイラー展開を途中で打ち切ったもの（ジェット）を、[[witt-vector|Witt ベクトル]]の座標で作ったもの。点 $z$ に増分 $\Delta$ を Witt 環の足し算で足して展開し、重みの大きい項を捨てる。足し算に繰り上がりがあるので、重みの大きい成分にも小さい重みの項が現れる。[[openai-2026]] の論文が、多項式が点の近くで「高い次数まで一致する」ことを測るのに使う [@openai2026abc, §2.1]。
+
+以下 $p$ は[=?素数=]、$s\ge2$、$k$ は標数 $p$ の[=体=]、$W_s$ は長さ $s$ の [=Witt 環=]とする。
+
+<Definition id="witt-weighted-degree" title="成分の重み">
+
+$f\ge1$ 個の Witt 変数 $X^{(1)},\dots,X^{(f)}$ の成分 $X^{(m)}_j$（$0\le j<s$）の $k$ 係数の多項式を考える。成分 $X^{(m)}_j$ に重み $p^j$ を与え、単項式の重みを各変数の重みの和とする。多項式 $g$ の<dfn lt="重み付き次数">Witt の重み付き次数</dfn>を、$g$ に係数 $0$ でない単項式の重みの最大値とする。
+
+</Definition>
+
+<Definition id="witt-jet" title="Witt ジェット">
+
+[[#witt-weighted-degree]] の多項式 $g$、点 $z\in W_s(k)^f$、整数 $D\ge0$ をとる。新しい Witt 変数 $\Delta=(\Delta^{(1)},\dots,\Delta^{(f)})$ を $W_s$ の足し算で足し、$g(z+\Delta)$ を $\Delta$ の成分の多項式とみる。重みが $D$ を超える単項式を全て除いたものを、$g$ の $z$ での重み $D$ までの <dfn>Witt ジェット</dfn>という。
+
+</Definition>
+
+<Example title="長さ 2 の成分">
+
+$s=2$、$f=1$ とする。[[witt-vector#witt-polynomials-length-two]] の足し算の式に $X=z$、$Y=\Delta$ を入れると
+
+$$
+(z+\Delta)_0=z_0+\Delta_0,\qquad(z+\Delta)_1=z_1+\Delta_1-\sum_{a=1}^{p-1}\frac1p\binom pa z_0^{a}\Delta_0^{p-a}.
+$$
+
+$\Delta_0^{p-a}$ の重みは $p-a$、$\Delta_1$ の重みは $p$ である。重み $1$ までの [=Witt ジェット=]をとると、$a=p-1$ の項だけが残り（$\frac1p\binom p{p-1}=1$）
+
+$$
+g=X_0:\ z_0+\Delta_0,\qquad g=X_1:\ z_1-z_0^{p-1}\Delta_0.
+$$
+
+$X_1$ は重み $p$ の成分だが、そのジェットには重み $1$ の項 $-z_0^{p-1}\Delta_0$ がある。成分ごとに普通の差 $X_1(z+\Delta)-X_1(z)$ をとると考えると、この項は現れない。
+
+</Example>
+
+<Remark title="ジェットの一致は環の合同">
+
+重みが $D$ を超える単項式で生成される[=?イデアル=]を $J_D$ とおく。$g\mapsto g(z+\Delta)$ は多項式環の環準同型なので、$z$ での重み $D$ までの Witt ジェットが等しいことは $g(z+\Delta)\equiv h(z+\Delta)\pmod{J_D}$ と同じで、足し算と掛け算で保たれる。論文もこのことを述べている [@openai2026abc, §2.1]。
+
+</Remark>
+
+<Remark title="論文での使い方">
+
+論文は、abc の反例となる組ごとに整数行列（probe）を作り、大きな素数 $p$ で還元したうえで、1つの多項式行列 $G$ を掛けた積が、各組を表す点 $z_i$ で重み $\rho TP$（$P=p^{s-1}$）までの Witt ジェットとして一致することを求める。点 $z_i$ は整数の組で、[[witt-vector#witt-vectors-over-fp]] の対応で $W_s(\mathbb F_p)$ の点とみなす。論文の有限障害定理は、各素点での節約をもつ probe と、このような $G$ とが、組の個数や大きさについての条件の下で同時には存在しないことを主張する [@openai2026abc, §1, Theorem 2.1]。これらは査読前のプレプリントの主張である。
+
+</Remark>
