@@ -6,7 +6,7 @@ export const meta = () => [{ title: pageTitle("このサイトについて") }];
 export default function About() {
   return <div className="page about">
     <h1>このサイトについて</h1>
-    <p>{siteName} は、個人的な数学ノート集です。定義・定理・ノートが互いにどう依存しているかを、リンクとグラフでたどれるようにしています。</p>
+    <p>{siteName} は、個人的な数学 DeepWiki です。定義・定理・ノートが互いにどう依存しているかを、リンクとグラフでたどれるようにしています。</p>
 
     <h2>使い方</h2>
     <ul>
