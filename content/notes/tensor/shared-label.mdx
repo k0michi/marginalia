@@ -213,7 +213,7 @@ $S=\{a,b\}$ の行列は、[=wire=] の[=制限=]として作れる。
 
 <Proposition id="shared-label-cut-rank" title="共有ラベルの切断ランク">
 
-$S$ の切断 $A|B$ について、$I$ が $A$ と $B$ の両方と交わるなら $\operatorname{rk}_{A|B}(D_I(q))=q$、どちらか一方に含まれるなら $1$。
+$S$ の切断 $A|B$ について、$A\cap I\neq\emptyset$ かつ $B\cap I\neq\emptyset$ なら $\operatorname{rk}_{A|B}(D_I(q))=q$、$I\subseteq A$ または $I\subseteq B$ なら $\operatorname{rk}_{A|B}(D_I(q))=1$。
 
 </Proposition>
 
@@ -221,7 +221,7 @@ $S$ の切断 $A|B$ について、$I$ が $A$ と $B$ の両方と交わるな�
 
 $I\subseteq A$ なら、$B$ の点の空間は全て $k$ なので、行列 $M^{A|B}$ は列が1本で、$0$ でないから[=切断ランク=]は $1$。$I\subseteq B$ も同様。
 
-$I$ が両方と交わるとき、行の添字は $A\cap I$ の点の添字の組である。成分が $0$ でない行は全ての点で同じ $j$ をとる行 $r_j$ で、同様に列も $c_j$ だけで、$r_j$ と $c_{j'}$ の成分は $j=j'$ のときだけ $1$。よって行列は $0$ の行と列を除くと $q$ 次の単位行列で、階数は $q$。
+$A\cap I\neq\emptyset$ かつ $B\cap I\neq\emptyset$ のとき、行の添字は $A\cap I$ の点の添字の組である。成分が $0$ でない行は全ての点で同じ $j$ をとる行 $r_j$ で、同様に列も $c_j$ だけで、$r_j$ と $c_{j'}$ の成分は $j=j'$ のときだけ $1$。よって行列は $0$ の行と列を除くと $q$ 次の単位行列で、階数は $q$。
 
 </Proof>
 
