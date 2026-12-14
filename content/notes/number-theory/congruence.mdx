@@ -180,8 +180,8 @@ theorem ResidueClass.eq_iff {n a b : ℤ} :
   constructor
   -- a は [a]_n に属するので、[a]_n = [b]_n なら [b]_n にも属する。
   · intro h
-    have : a ∈ ResidueClass n b := h ▸ refl a
-    exact this
+    have ha : a ∈ ResidueClass n b := h ▸ refl a
+    exact ha
   -- a ≡ b なら、c ≡ a と c ≡ b は同値（推移律と対称律）。
   · intro h
     ext c

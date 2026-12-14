@@ -141,6 +141,19 @@ Block ids are permanent. Self-assessment kept in the browser is stored under the
 - A note's Lean code can use the Lean code of the notes in its `requires`. Code outside blocks holds notation and helpers.
 - Run `npm run lean` after changing Lean code. Its errors point at the note's lines. The build fails if the Lean code changed since Lean last checked it, or if a proof uses `sorry`.
 
+#### Proof style
+
+A Lean proof here is read as a mathematical argument, not only run. Someone who knows the mathematics and only a little Lean should be able to follow it from the code and its comments, step by step, as they would follow a proof on paper.
+
+- Lay out the argument as the proof on paper would go. Each step of the argument is one `have` (or `obtain`, `calc`, case split) whose type states what that step establishes, followed by its justification. The goal of the last line is the theorem.
+- Put a comment above each step saying in Japanese what it shows and why, in mathematical terms: `-- a - a' = nk、b - b' = nl とおく。`, `-- ab - a'b' = a(b - b') + (a - a')b' なので n で割り切れる。`. Comments carry the idea; the code underneath confirms it.
+- Write chains of equalities and inequalities with `calc`, one relation per line, so each step can be read on its own.
+- Name hypotheses after what they say (`hk : a - a' = n * k`, `hr : r < n`), not `h1`, `h2`, `this`.
+- Mathlib may be used freely, for definitions and lemmas. When a step rests on a Mathlib lemma, call it by name and say in the comment what it states: `-- a - b は f(a) - f(b) を割る（Polynomial.sub_dvd_eval_sub）。`.
+- Automation is for the routine parts: `ring`, `linarith`, `linear_combination`, `omega`, `norm_num`, `positivity`, `simp` closing an obvious goal, `decide` on a finite check. Do not let it carry the idea of the proof. If one `simp`, `aesop`, `grind` or `exact?` result would replace an argument the reader should see, write the argument out with `have` steps instead. Leave no `exact?` or `simp?` in the code, and avoid `simp` that is not closing (use `simp only [...]` there).
+- When the mathematical argument and the Lean proof differ, such as an induction Lean needs on a different variable, say so in a comment and give the idea of the paper argument.
+- Keep helper lemmas small and stated mathematically, each with a doc comment (`/-- … -/`) in Japanese. A lemma that is a result of its own belongs in its own block.
+
 ### Mathematics
 
 - Inline math is `$…$`; display math is `$$` on lines of its own. KaTeX errors fail the build.
