@@ -1,0 +1,10 @@
+name = "marginalia"
+defaultTargets = ["Marginalia", "WikiExport"]
+
+# Proofs for the wiki. A declaration tagged @[wiki "block-id"] formalizes that block.
+[[lean_lib]]
+name = "Marginalia"
+
+# Building this writes build/wiki.json: every tagged declaration, its statement and its axioms.
+[[lean_lib]]
+name = "WikiExport"
