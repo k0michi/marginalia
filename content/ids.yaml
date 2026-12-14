@@ -153,6 +153,16 @@ ids:
   - "graph-tensor"
   - "isomorphic-tensors-restrict"
   - "tensor-isomorphism"
+  - "ghost-polynomial"
+  - "power-congruence-lifts"
+  - "witt-polynomials-integral"
+  - "witt-polynomials-length-two"
+  - "witt-ring-axioms"
+  - "witt-vector-ring"
+  - "witt-vectors-mod-four"
+  - "witt-vectors-over-fp"
+  - "witt-jet"
+  - "witt-weighted-degree"
 
 renamed: {}
 
