@@ -6,7 +6,7 @@ import { analyze, parseNote, type Analysis } from "./analyze.ts";
 import { WikiError, type Problem } from "./errors.ts";
 import { checkLedger, follow, readLedger, type CurrentIds, type Ledger } from "./ids.ts";
 import { unlinkedTerms, type LintTerm } from "./lint.ts";
-import { findAnchor, type BlockRef, type Note, type NoteMeta, type Reference, type Typeset, type WikiIndex } from "./model.ts";
+import { findAnchor, type BlockRef, type LeanDeclaration, type Note, type NoteMeta, type Reference, type Typeset, type WikiIndex } from "./model.ts";
 import { mathProblems } from "./typeset.ts";
 import { readLean } from "./lean.ts";
 import { leanHash, leanModules, type LeanModule } from "./leanNotes.ts";
@@ -173,17 +173,6 @@ export async function loadWiki(root: string, options: { ledger?: boolean; lean?:
     (slug) => notes.get(slug)!.requires,
     (cycle) => ({ file: fileOf.get(cycle[0])!, message: `Prerequisite cycle: ${cycle.join(" → ")}` }),
   ));
-  const blockKey = ({ slug, id }: BlockRef) => `${slug}#${id}`;
-  const blocks = new Map([...notes.values()].flatMap((note) =>
-    note.blocks.flatMap((block) => block.id ? [[blockKey({ slug: note.slug, id: block.id }), { note, block }] as const] : [])));
-  problems.push(...findCycles(
-    [...blocks.keys()],
-    (key) => (blocks.get(key)!.block.uses ?? []).map(blockKey),
-    (cycle) => {
-      const { note, block } = blocks.get(cycle[0])!;
-      return { file: fileOf.get(note.slug)!, line: block.line, message: `Circular use: ${cycle.join(" → ")}` };
-    },
-  ));
   // Block ids are unique in the whole wiki: progress is stored under the id alone.
   const blockIds: CurrentIds = new Map();
   for (const { slug, file } of sources) {
@@ -197,7 +186,19 @@ export async function loadWiki(root: string, options: { ledger?: boolean; lean?:
   if (ledger && options.ledger !== false) problems.push(...checkLedger(ledger, blockIds, relative(paths.ids)));
   const modules = leanModules(sources.map(({ slug, file, analysis }) =>
     ({ slug, file, requires: notes.get(slug)!.requires, fences: analysis.lean })), problems);
-  readLean(paths.lean, relative(paths.lean), blockIds, problems, modules.length > 0 && options.lean !== false ? leanHash(modules) : undefined);
+  const lean = readLean(paths.lean, relative(paths.lean), blockIds, problems, modules.length > 0 && options.lean !== false ? leanHash(modules) : undefined);
+  addLeanUses(notes, lean);
+  const blockKey = ({ slug, id }: BlockRef) => `${slug}#${id}`;
+  const blocks = new Map([...notes.values()].flatMap((note) =>
+    note.blocks.flatMap((block) => block.id ? [[blockKey({ slug: note.slug, id: block.id }), { note, block }] as const] : [])));
+  problems.push(...findCycles(
+    [...blocks.keys()],
+    (key) => (blocks.get(key)!.block.uses ?? []).map(blockKey),
+    (cycle) => {
+      const { note, block } = blocks.get(cycle[0])!;
+      return { file: fileOf.get(note.slug)!, line: block.line, message: `Circular use: ${cycle.join(" → ")}` };
+    },
+  ));
 
   // Note and block titles may contain inline math, typeset here so that a TeX error fails the build.
   const math: Record<string, Typeset> = {};
@@ -312,6 +313,24 @@ function collectUses(
     uses.get(owner)!.set(`${to.slug}#${block}`, { slug: to.slug, id: block });
   }
   for (const [owner, targets] of uses) note.blocks[owner].uses = [...targets.values()];
+}
+
+/**
+ * Adds the uses Lean found: a block uses the blocks whose declarations its own
+ * declaration mentions. They count like links, in the block's uses and in the
+ * note's, so they appear in the "使う / 使われる" lists and the block graph.
+ */
+function addLeanUses(notes: Map<string, Note>, lean: Record<string, LeanDeclaration>) {
+  const at = new Map([...notes.values()].flatMap((note) =>
+    note.blocks.flatMap((block) => (block.id && !block.generated ? [[block.id, { note, block }] as const] : []))));
+  for (const [id, { uses }] of Object.entries(lean)) {
+    const { note, block } = at.get(id)!;
+    for (const used of uses) {
+      const to = { slug: at.get(used)!.note.slug, id: used };
+      if (!(block.uses ??= []).some((ref) => ref.slug === to.slug && ref.id === to.id)) block.uses.push(to);
+      note.uses.push({ to, from: id });
+    }
+  }
 }
 
 /** Reports one problem for each cycle found by following `next` from every node. */

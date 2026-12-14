@@ -30,8 +30,8 @@ export type Use = { to: BlockRef; from?: string; section?: string };
  * `line` is where the item starts in the note, so headings and blocks can be listed in order.
  * Every numbered block has an id; `generated` marks one made from its kind
  * and number, which changes as blocks are added and so cannot be linked to.
- * `uses` are the blocks it and its proof link to or take terms from: the
- * note's `uses` counted per block. `of` is the block a proof proves, if named.
+ * `uses` are the blocks it and its proof link to or take terms from (the
+ * note's `uses` counted per block), and those its Lean code uses. `of` is the block a proof proves, if named.
  */
 export type Block = {
   kind: BlockKind;
@@ -102,6 +102,8 @@ export type LeanDeclaration = {
   name: string;
   kind: string;
   statement: string;
+  /** The blocks whose declarations its statement or proof mentions, through helpers in the notes. */
+  uses: string[];
   axioms: string[];
 };
 

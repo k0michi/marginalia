@@ -7,7 +7,7 @@ import type { Problem } from "./errors.ts";
 import { readLean } from "./lean.ts";
 import { leanHash, leanModuleName, leanModules } from "./leanNotes.ts";
 
-const declaration = (id: string, name: string, axioms: string[] = []) => ({ id, name, kind: "theorem", statement: `${name} : True`, axioms });
+const declaration = (id: string, name: string, axioms: string[] = []) => ({ id, name, kind: "theorem", statement: `${name} : True`, uses: [], axioms });
 
 async function exportFile(content: unknown) {
   const file = path.join(await mkdtemp(path.join(tmpdir(), "lean-")), "wiki.json");
