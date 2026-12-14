@@ -23,7 +23,7 @@ $$
 
 <Remark title="文献との関係">
 
-[@christandl2019graph, §1] は、辺が全て2点のグラフについて、辺ごとに2点が添字を共有するテンソルを置き、頂点ごとにまとめてテンソル積をとったものをグラフテンソルとしている。ここでは3点以上の辺も許す。
+[@christandl2019graph, Definition 1.1.1] は、単純グラフ $G=(V,E)$ と $n$ について、各辺に $\sum_{i=1}^n b_i\otimes b_i$ を置き、頂点ごとにまとめてテンソル積をとったものを $\mathrm T_n(G)$ としている。これは、辺が全て2点で重複がなく、$q=n$ の場合にあたる。同じ箇所で、この定義はハイパーグラフに自然に一般化されるとも述べている。ここでは3点以上の辺と、辺の重複も許す。
 
 </Remark>
 
@@ -119,6 +119,6 @@ $S=\{a,b,c\}$ 上で、[=行列乗算テンソル=] $\langle n,n,n\rangle$ と $
 
 <Remark>
 
-[[#matrix-multiplication-three-wires]] の右辺で点 $a,b,c$ に来る添字 $\{i,j\}$、$\{j,l\}$、$\{l,i\}$ は、$\sum_{i,j,l}A_{ij}B_{jl}C_{li}=\operatorname{tr}(ABC)$ の $A,B,C$ の添字にあたる。三角形の各辺が、隣り合う2つの行列で揃えて足す添字である。[@christandl2019graph, §1] も、三角形のグラフテンソルを行列乗算テンソルとして挙げている。
+[[#matrix-multiplication-three-wires]] の右辺で点 $a,b,c$ に来る添字 $\{i,j\}$、$\{j,l\}$、$\{l,i\}$ は、$\sum_{i,j,l}A_{ij}B_{jl}C_{li}=\operatorname{tr}(ABC)$ の $A,B,C$ の添字にあたる。三角形の各辺が、隣り合う2つの行列で揃えて足す添字である。[@christandl2019graph, Example 1.1.2] も、三角形 $C_3=K_3$ のグラフテンソル $\mathrm T_n(C_3)$ を $n$ 次の行列乗算テンソル $\langle n,n,n\rangle$ として挙げている。
 
 </Remark>
