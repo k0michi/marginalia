@@ -15,6 +15,13 @@ requires: [整除]
 
 整数 $a,b$ について、$n$ が $a-b$ を[=割る=]とき、$a$ と $b$ は $n$ を法として<dfn lt="合同である|合同な|合同式">合同</dfn>であるといい、$a\equiv b\pmod n$ と書く。
 
+```lean
+@[wiki]
+def ModEq (n a b : ℤ) : Prop := n ∣ a - b
+
+notation:50 a " ≡ " b " [mod " n "]" => ModEq n a b
+```
+
 </Definition>
 
 <Example title="7 を法として">
@@ -35,11 +42,23 @@ $17\equiv3\pmod 7$（$17-3=14=2\cdot7$）、$-1\equiv6\pmod 7$（$-1-6=-7$）、
 
 <Proof>
 
-[[#congruence-modulo]] に戻って確かめる。
-
-1. $a-a=0=0\cdot n$。
-2. $a-b=kn$ なら $b-a=(-k)n$。
-3. $a-b=kn$、$b-c=ln$ なら $a-c=(k+l)n$。
+```lean
+@[wiki]
+theorem ModEq.equivalence (n : ℤ) :
+    (∀ a, a ≡ a [mod n]) ∧
+    (∀ a b, a ≡ b [mod n] → b ≡ a [mod n]) ∧
+    (∀ a b c, a ≡ b [mod n] → b ≡ c [mod n] → a ≡ c [mod n]) := by
+  refine ⟨fun a => ?_, fun a b h => ?_, fun a b c h h' => ?_⟩
+  -- 1. a - a = 0 = n * 0
+  · exact ⟨0, by ring⟩
+  -- 2. a - b = n * k なら b - a = n * (-k)
+  · obtain ⟨k, hk⟩ := h
+    exact ⟨-k, by linear_combination -hk⟩
+  -- 3. a - b = n * k、b - c = n * l なら a - c = n * (k + l)
+  · obtain ⟨k, hk⟩ := h
+    obtain ⟨l, hl⟩ := h'
+    exact ⟨k + l, by linear_combination hk + hl⟩
+```
 
 </Proof>
 
@@ -55,12 +74,19 @@ $$
 
 <Proof>
 
-$a-a'=kn$、$b-b'=ln$ とおく。
-
-1. $(a+b)-(a'+b')=(k+l)n$。
-2. $ab-a'b'=a(b-b')+(a-a')b'=(al+kb')n$。
-
-どちらも $n$ で割り切れる。
+```lean
+@[wiki]
+theorem ModEq.add_mul {n a a' b b' : ℤ} (ha : a ≡ a' [mod n]) (hb : b ≡ b' [mod n]) :
+    a + b ≡ a' + b' [mod n] ∧ a * b ≡ a' * b' [mod n] := by
+  -- a - a' = n * k、b - b' = n * l とおく。
+  obtain ⟨k, hk⟩ := ha
+  obtain ⟨l, hl⟩ := hb
+  constructor
+  -- 1. (a + b) - (a' + b') = n * (k + l)
+  · exact ⟨k + l, by linear_combination hk + hl⟩
+  -- 2. ab - a'b' = a(b - b') + (a - a')b' = n * (a * l + k * b')
+  · exact ⟨a * l + k * b', by linear_combination a * hl + b' * hk⟩
+```
 
 </Proof>
 
@@ -72,7 +98,13 @@ $f(x)=c_0+c_1x+\cdots+c_mx^m$（$c_i$ は整数）とする。$a\equiv b\pmod n$
 
 <Proof>
 
-[[#congruence-respects-operations]] の掛け算を $k$ 回使うと $a^k\equiv b^k\pmod n$。両辺に $c_k\equiv c_k$ を掛けて $c_ka^k\equiv c_kb^k$。これらを $k=0,\dots,m$ について [[#congruence-respects-operations]] の足し算で順に足すと $f(a)\equiv f(b)$。
+```lean
+@[wiki]
+theorem ModEq.eval {n a b : ℤ} (f : Polynomial ℤ) (h : a ≡ b [mod n]) :
+    f.eval a ≡ f.eval b [mod n] :=
+  -- n は a - b を割り、a - b は f(a) - f(b) を割る（Mathlib の Polynomial.sub_dvd_eval_sub）。
+  dvd_trans h (Polynomial.sub_dvd_eval_sub a b f)
+```
 
 </Proof>
 
@@ -92,9 +124,19 @@ $f(x)=c_0+c_1x+\cdots+c_mx^m$（$c_i$ は整数）とする。$a\equiv b\pmod n$
 
 <Proof>
 
-[[整除#division-with-remainder]] により $a=qn+r$、$0\le r<n$ と書け、$a-r=qn$ なので $a\equiv r\pmod n$。$0\le r,r'<n$ がともに $a$ と合同なら、[[#congruence-equivalence]] より $r\equiv r'$ で、$n$ が $r-r'$ を割り、$|r-r'|<n$ なので $r=r'$。
-
-後半：$a,b$ の余りを $r,s$ とする。$r=s$ なら $a\equiv r=s\equiv b$。逆に $a\equiv b$ なら $r\equiv a\equiv b$ で、$r$ は $b$ と合同な $0,\dots,n-1$ のうちの1つなので $r=s$。
+```lean
+@[wiki]
+theorem ModEq.remainder {n : ℤ} (hn : 0 < n) (a : ℤ) :
+    0 ≤ a % n ∧ a % n < n ∧ a ≡ a % n [mod n] ∧
+    ∀ r, 0 ≤ r → r < n → a ≡ r [mod n] → r = a % n := by
+  refine ⟨Int.emod_nonneg a hn.ne', Int.emod_lt_of_pos a hn, ⟨a / n, ?_⟩, ?_⟩
+  -- a = n * (a / n) + a % n（除法の原理）なので a - a % n = n * (a / n)。
+  · linarith [Int.mul_ediv_add_emod a n]
+  -- a - r = n * k なら a = r + n * k で、a % n = r % n = r（0 ≤ r < n）。
+  · intro r h0 hr ⟨k, hk⟩
+    have ha : a = r + n * k := by linarith
+    rw [ha, Int.add_mul_emod_self_left, Int.emod_eq_of_lt h0 hr]
+```
 
 </Proof>
 
@@ -114,6 +156,12 @@ $$
 
 で定める。
 
+```lean
+-- 剰余類 [a]_n は集合として定める。ℤ/nℤ の演算が代表によらないことは下の命題で示す。
+@[wiki]
+def ResidueClass (n a : ℤ) : Set ℤ := {b | b ≡ a [mod n]}
+```
+
 </Definition>
 
 <Proposition id="residue-class-operations-well-defined" title="剰余類の演算は代表によらない">
@@ -124,9 +172,44 @@ $$
 
 <Proof>
 
-$[a]_n=[a']_n$ なら $a'\in[a]_n$ なので $a\equiv a'$。同様に $[b]_n=[b']_n$ なら $b\equiv b'$。[[#congruence-respects-operations]] より $a+b\equiv a'+b'$、$ab\equiv a'b'$ なので、[[#congruence-equivalence]] から $[a+b]_n=[a'+b']_n$、$[ab]_n=[a'b']_n$。
+```lean
+/-- 剰余類が等しいことと合同であることは同じ。 -/
+theorem ResidueClass.eq_iff {n a b : ℤ} :
+    ResidueClass n a = ResidueClass n b ↔ a ≡ b [mod n] := by
+  obtain ⟨refl, symm, trans⟩ := ModEq.equivalence n
+  constructor
+  -- a は [a]_n に属するので、[a]_n = [b]_n なら [b]_n にも属する。
+  · intro h
+    have : a ∈ ResidueClass n b := h ▸ refl a
+    exact this
+  -- a ≡ b なら、c ≡ a と c ≡ b は同値（推移律と対称律）。
+  · intro h
+    ext c
+    exact ⟨fun hc => trans c a b hc h, fun hc => trans c b a hc (symm a b h)⟩
 
-後半は [[#congruent-to-remainder]] から従う。どの $a$ も余り $r$ と合同なので $[a]_n=[r]_n$ で、$0\le r<s<n$ なら $r\not\equiv s$ なので $[r]_n\neq[s]_n$。
+@[wiki]
+theorem ResidueClass.well_defined {n a a' b b' : ℤ}
+    (ha : ResidueClass n a = ResidueClass n a') (hb : ResidueClass n b = ResidueClass n b') :
+    ResidueClass n (a + b) = ResidueClass n (a' + b') ∧
+      ResidueClass n (a * b) = ResidueClass n (a' * b') := by
+  -- 剰余類が等しいことを合同に言い換えると、合同が和と積で保たれることそのもの。
+  rw [ResidueClass.eq_iff] at ha hb
+  rw [ResidueClass.eq_iff, ResidueClass.eq_iff]
+  exact ModEq.add_mul ha hb
+
+/-- n > 0 のとき、剰余類は [0]_n, …, [n - 1]_n のどれかに等しく、これらは相異なる。 -/
+theorem ResidueClass.representatives {n : ℤ} (hn : 0 < n) (a : ℤ) :
+    (∃ r, 0 ≤ r ∧ r < n ∧ ResidueClass n a = ResidueClass n r) ∧
+    ∀ r s, 0 ≤ r → r < n → 0 ≤ s → s < n →
+      ResidueClass n r = ResidueClass n s → r = s := by
+  obtain ⟨h0, hlt, hmod, -⟩ := ModEq.remainder hn a
+  -- [a]_n = [a % n]_n で、0 ≤ a % n < n。
+  refine ⟨⟨a % n, h0, hlt, ResidueClass.eq_iff.mpr hmod⟩, fun r s hr0 hr hs0 hs h => ?_⟩
+  -- [r]_n = [s]_n なら s ≡ r なので、r は s の余り s % n = s に等しい。
+  have hsr : s ≡ r [mod n] := (ModEq.equivalence n).2.1 r s (ResidueClass.eq_iff.mp h)
+  obtain ⟨-, -, -, unique⟩ := ModEq.remainder hn s
+  rw [unique r hr0 hr hsr, Int.emod_eq_of_lt hs0 hs]
+```
 
 </Proof>
 
