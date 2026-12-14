@@ -221,7 +221,8 @@ dfn.preview-target { background: var(--highlight); }
 .block-proof { margin-top: -.5rem; padding-block: .4rem .2rem; background: none; color: var(--text); }
 .block-proof .block-label { color: var(--muted); font-weight: 600; }
 .block-proof > :last-child::after { content: "∎"; float: right; color: var(--muted); }
-:target { scroll-margin-top: 4.5rem; }
+/* Every scroll to an element, by the browser or the router, stops below the sticky top bar. */
+html { scroll-padding-top: 4.5rem; }
 .block:is(:target, .is-target) { outline: 2px solid var(--block-label, var(--link)); outline-offset: 2px; }
 
 .wikilink { text-decoration-thickness: 1px; }
@@ -229,7 +230,7 @@ dfn.preview-target { background: var(--highlight); }
 .references { margin-top: 2.5rem; padding-top: .5rem; border-top: 1px solid var(--rule); }
 .references h2 { font-size: 1rem; }
 .references ol { font-size: .9rem; }
-.references li:target { background: var(--highlight); }
+.references li:is(:target, .is-target) { background: var(--highlight); }
 
 /* Index */
 .search { width: 100%; padding: .45rem .6rem; font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--rule); }
