@@ -144,7 +144,8 @@ Block ids are permanent. Self-assessment kept in the browser is stored under the
 
 - The owner's explanations are theirs. Fix mistakes and say why, but do not rewrite their wording or reasoning wholesale; suggest instead.
 - Check the mathematics. Write proofs that can be followed step by step, and mark anything uncertain in a `Remark` instead of stating it as fact.
-- Never invent references, page numbers or results. Cite a source only after reading the cited passage in the source itself, and point to the place read (section, theorem or page). An abstract, a summary by another agent or tool, another paper's account, or memory is not a check. When the source cannot be read, say in the note that it is unchecked instead of citing it as if it were.
+- Never invent references, page numbers or results. Cite a source only after reading the cited passage in the source itself, and point to the place read (section, theorem or page). An abstract, a summary by another agent or tool, another paper's account, or memory is not a check. When the source cannot be read, find another source that can, or leave the citation out.
+- Notes state mathematics, not how it was checked. Do not write that a source, step or claim was or was not checked or verified here; state an unrefereed result as its paper's claim.
 - State a result from an unrefereed paper as that paper's claim, with its citation, and prove only what you derive from it.
 - Prefer `[=?term=]` and a new small note to a long digression.
 
