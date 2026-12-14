@@ -55,8 +55,11 @@ theorem ModEq.add_mul {n a a' b b' : ℤ} (ha : a ≡ a' [mod n]) (hb : b ≡ b'
   notes in `requires`, and `@[wiki]` becomes `@[wiki "block-id"]`. Then
   `lake build` checks everything. Lean's errors are printed against the note:
   `content/notes/number-theory/congruence.mdx:60:17: ring failed`.
-- The build exports each marked declaration with its statement and the axioms
-  it depends on (`collectAxioms`), together with a hash of all the Lean code in
+- The build exports each marked declaration with its statement, the blocks it
+  uses and the axioms it depends on (`collectAxioms`). The uses come from the
+  constants the declaration's type and proof contain, followed through
+  unmarked helpers in the notes up to the next `@[wiki]` declaration; they join
+  the links in the "使う / 使われる" lists and the block graph, together with a hash of all the Lean code in
   the notes.
 - `npm run build` fails when that hash differs from the Lean code in the notes
   now (Lean has not checked the current text), when a proof rests on `sorryAx`,

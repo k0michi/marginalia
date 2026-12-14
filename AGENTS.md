@@ -145,6 +145,7 @@ Block ids are permanent. Self-assessment kept in the browser is stored under the
 - Mark the declaration that formalizes the block with `@[wiki]`: in a `Proof` it is the block proved, in a `Definition` the block itself. Each block with Lean code marks exactly one; helper lemmas in the same block stay unmarked.
 - State the Lean theorem so that it says what the Japanese statement says, no more and no less, and use the note's own definitions or Mathlib's. The reader checks the statements; Lean checks the rest.
 - A note's Lean code can use the Lean code of the notes in its `requires`. Code outside blocks holds notation and helpers.
+- A block uses the blocks whose `@[wiki]` declarations its own `@[wiki]` declaration mentions, in its statement or proof, directly or through unmarked helpers in the notes. These uses count like links. So the `@[wiki]` declaration states the whole block, and helper lemmas are used by it rather than standing beside it.
 - Run `npm run lean` after changing Lean code. Its errors point at the note's lines. The build fails if the Lean code changed since Lean last checked it, or if a proof uses `sorry`.
 
 #### Proof style
