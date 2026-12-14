@@ -187,8 +187,8 @@ theorem ResidueClass.eq_iff {n a b : ℤ} :
     ext c
     exact ⟨fun hc => trans c a b hc h, fun hc => trans c b a hc (symm a b h)⟩
 
-@[wiki]
-theorem ResidueClass.well_defined {n a a' b b' : ℤ}
+/-- 代表を取り替えても、和と積の剰余類は変わらない。 -/
+theorem ResidueClass.add_mul_eq {n a a' b b' : ℤ}
     (ha : ResidueClass n a = ResidueClass n a') (hb : ResidueClass n b = ResidueClass n b') :
     ResidueClass n (a + b) = ResidueClass n (a' + b') ∧
       ResidueClass n (a * b) = ResidueClass n (a' * b') := by
@@ -209,6 +209,19 @@ theorem ResidueClass.representatives {n : ℤ} (hn : 0 < n) (a : ℤ) :
   have hsr : s ≡ r [mod n] := (ModEq.equivalence n).2.1 r s (ResidueClass.eq_iff.mp h)
   obtain ⟨-, -, -, unique⟩ := ModEq.remainder hn s
   rw [unique r hr0 hr hsr, Int.emod_eq_of_lt hs0 hs]
+
+@[wiki]
+theorem ResidueClass.well_defined (n : ℤ) (hn : 0 < n) :
+    (∀ a a' b b', ResidueClass n a = ResidueClass n a' → ResidueClass n b = ResidueClass n b' →
+      ResidueClass n (a + b) = ResidueClass n (a' + b') ∧
+        ResidueClass n (a * b) = ResidueClass n (a' * b')) ∧
+    (∀ a, ∃ r, 0 ≤ r ∧ r < n ∧ ResidueClass n a = ResidueClass n r) ∧
+    (∀ r s, 0 ≤ r → r < n → 0 ≤ s → s < n →
+      ResidueClass n r = ResidueClass n s → r = s) :=
+  -- 演算が代表によらないことと、[0]_n, …, [n - 1]_n がちょうど1回ずつ現れることを合わせる。
+  ⟨fun _ _ _ _ ha hb => ResidueClass.add_mul_eq ha hb,
+    fun a => (ResidueClass.representatives hn a).1,
+    (ResidueClass.representatives hn 0).2⟩
 ```
 
 </Proof>
