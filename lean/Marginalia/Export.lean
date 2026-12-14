@@ -29,4 +29,6 @@ elab "#export_wiki " path:str : command => do
       tagged := tagged.push (name, id)
   let sorted := tagged.qsort (fun a b => a.2 < b.2)
   let entries ← liftTermElabM <| sorted.mapM fun (name, id) => describeWiki id name
-  IO.FS.writeFile path.getString ((Json.arr entries).pretty ++ "\n")
+  let file : System.FilePath := path.getString
+  if let some dir := file.parent then IO.FS.createDirAll dir
+  IO.FS.writeFile file ((Json.arr entries).pretty ++ "\n")
