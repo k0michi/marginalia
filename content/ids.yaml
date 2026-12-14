@@ -156,3 +156,4 @@ renamed: {}
 retired:
   - "shared-label-intuition"
   - "iterated-linear-map-tensor-product"
+  - "shared-label-on-three-points"
