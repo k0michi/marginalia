@@ -66,6 +66,50 @@ $S=\{a,b,c\}$、$q=2$ とする。成分を $(a,b,c)$ の添字の順に書く�
 
 </Example>
 
+<Example title="共有を線と領域で描く">
+
+$S$ の点を頂点にし、2点の共有ラベルを2点を結ぶ線で、3点以上の共有ラベルをそれらの点を囲む領域で描く。テンソル積は、図を重ねることにあたる。$S=\{a,b,c\}$ で描くと次のとおり。
+
+<figure style={{display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "1rem 2rem", margin: "1rem 0"}}>
+<svg viewBox="0 0 180 135" role="img" aria-label="左：3点 a, b, c を囲む1つの領域" style={{width: "8rem", display: "block"}}>
+<polygon points="90,32 40,112 140,112" style={{fill: "var(--link)", stroke: "var(--link)", strokeWidth: 30, strokeLinejoin: "round", opacity: 0.22}} />
+<circle cx="90" cy="32" r="5.5" style={{fill: "var(--text)"}} />
+<circle cx="40" cy="112" r="5.5" style={{fill: "var(--text)"}} />
+<circle cx="140" cy="112" r="5.5" style={{fill: "var(--text)"}} />
+<text x="90" y="18" textAnchor="middle" style={{fill: "var(--text)", fontFamily: "var(--font-serif)", fontStyle: "italic", fontSize: 21}}>a</text>
+<text x="19" y="118" textAnchor="middle" style={{fill: "var(--text)", fontFamily: "var(--font-serif)", fontStyle: "italic", fontSize: 21}}>b</text>
+<text x="161" y="118" textAnchor="middle" style={{fill: "var(--text)", fontFamily: "var(--font-serif)", fontStyle: "italic", fontSize: 21}}>c</text>
+</svg>
+<svg viewBox="0 0 180 135" role="img" aria-label="中：a と b を結ぶ線だけで、c はどこにもつながらない" style={{width: "8rem", display: "block"}}>
+<line x1="90" y1="32" x2="40" y2="112" style={{stroke: "var(--link)", strokeWidth: 3}} />
+<circle cx="90" cy="32" r="5.5" style={{fill: "var(--text)"}} />
+<circle cx="40" cy="112" r="5.5" style={{fill: "var(--text)"}} />
+<circle cx="140" cy="112" r="5.5" style={{fill: "var(--text)"}} />
+<text x="90" y="18" textAnchor="middle" style={{fill: "var(--text)", fontFamily: "var(--font-serif)", fontStyle: "italic", fontSize: 21}}>a</text>
+<text x="19" y="118" textAnchor="middle" style={{fill: "var(--text)", fontFamily: "var(--font-serif)", fontStyle: "italic", fontSize: 21}}>b</text>
+<text x="161" y="118" textAnchor="middle" style={{fill: "var(--text)", fontFamily: "var(--font-serif)", fontStyle: "italic", fontSize: 21}}>c</text>
+</svg>
+<svg viewBox="0 0 180 135" role="img" aria-label="右：3辺を全て結んだ三角形" style={{width: "8rem", display: "block"}}>
+<line x1="90" y1="32" x2="40" y2="112" style={{stroke: "var(--link)", strokeWidth: 3}} />
+<line x1="40" y1="112" x2="140" y2="112" style={{stroke: "var(--link)", strokeWidth: 3}} />
+<line x1="140" y1="112" x2="90" y2="32" style={{stroke: "var(--link)", strokeWidth: 3}} />
+<circle cx="90" cy="32" r="5.5" style={{fill: "var(--text)"}} />
+<circle cx="40" cy="112" r="5.5" style={{fill: "var(--text)"}} />
+<circle cx="140" cy="112" r="5.5" style={{fill: "var(--text)"}} />
+<text x="90" y="18" textAnchor="middle" style={{fill: "var(--text)", fontFamily: "var(--font-serif)", fontStyle: "italic", fontSize: 21}}>a</text>
+<text x="19" y="118" textAnchor="middle" style={{fill: "var(--text)", fontFamily: "var(--font-serif)", fontStyle: "italic", fontSize: 21}}>b</text>
+<text x="161" y="118" textAnchor="middle" style={{fill: "var(--text)", fontFamily: "var(--font-serif)", fontStyle: "italic", fontSize: 21}}>c</text>
+</svg>
+</figure>
+
+- 左は $D_S(q)$ である。3点が1つのラベルを共有する。
+- 中は [=wire=] $D_{\{a,b\}}(q)$ である。$c$ はどの線にもつながらず、$c$ の空間は $k$ で、添字はいつも $1$ である。
+- 右は3本の wire の[=テンソル積=] $D_{\{a,b\}}(n)\otimes D_{\{b,c\}}(n)\otimes D_{\{c,a\}}(n)$ である。点ごとの空間は $k^n\otimes k^n$ で、各点に線が2本来るので添字が2つになる。基底の対応 $E_{ij}\leftrightarrow e_i\otimes e_j$ を除いて $n$ 次の[=行列乗算テンソル=]に一致する。
+
+中の図のように $I\ne S$ の共有ラベルも $S$ 上に置いておくと、右の図のように点ごとのテンソル積で組み合わせられる。
+
+</Example>
+
 ## 制限で移り合う
 
 <Proposition id="shared-label-is-sum-of-units" title="全ての点の共有ラベルは単位の直和">
