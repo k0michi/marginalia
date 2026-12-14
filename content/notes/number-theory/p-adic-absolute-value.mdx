@@ -1,5 +1,5 @@
 ---
-title: p 進絶対値と積公式
+title: $p$ 進絶対値と積公式
 aliases: [p 進絶対値, 積公式]
 tags: [数論]
 requires: [整除]
@@ -11,19 +11,19 @@ requires: [整除]
 
 ## p 進付値
 
-<Definition id="p-adic-valuation" title="p 進付値">
+<Definition id="p-adic-valuation" title="$p$ 進付値">
 
 $0$ でない整数 $n$ について、$p^e$ が $n$ を[=割る=]ような最大の整数 $e\ge0$ を $n$ の <dfn lt="p 進付値">$p$ 進付値</dfn>といい、$\operatorname{ord}_p(n)$ と書く。$0$ でない有理数 $x=m/n$（$m,n$ は $0$ でない整数）には $\operatorname{ord}_p(x)=\operatorname{ord}_p(m)-\operatorname{ord}_p(n)$ と定める。
 
 </Definition>
 
-<Example title="72 の p 進付値">
+<Example title="72 の $p$ 進付値">
 
 $72=2^3\cdot3^2$ なので $\operatorname{ord}_2(72)=3$、$\operatorname{ord}_3(72)=2$、$p\ge5$ では $\operatorname{ord}_p(72)=0$。$\operatorname{ord}_2(3/8)=0-3=-3$。
 
 </Example>
 
-<Lemma id="p-adic-valuation-multiplicative" title="p 進付値は積を和にする">
+<Lemma id="p-adic-valuation-multiplicative" title="$p$ 進付値は積を和にする">
 
 $0$ でない整数 $m,n$ について $\operatorname{ord}_p(mn)=\operatorname{ord}_p(m)+\operatorname{ord}_p(n)$。特に、有理数の [=p 進付値=] は分数の表し方によらない。
 
@@ -39,7 +39,7 @@ $m=p^{e}u$、$n=p^{f}v$（$e=\operatorname{ord}_p(m)$、$f=\operatorname{ord}_p(
 
 ## p 進絶対値
 
-<Definition id="p-adic-absolute-value" title="p 進絶対値">
+<Definition id="p-adic-absolute-value" title="$p$ 進絶対値">
 
 有理数 $x$ の <dfn lt="p 進絶対値">$p$ 進絶対値</dfn>を、$x\ne0$ なら $|x|_p=p^{-\operatorname{ord}_p(x)}$、$x=0$ なら $|0|_p=0$ で定める。普通の絶対値は $|x|_\infty$ と書く。
 
@@ -51,7 +51,7 @@ $|72|_2=1/8$、$|72|_3=1/9$、$p\ge5$ では $|72|_p=1$、そして $|72|_\infty
 
 </Example>
 
-<Proposition id="p-adic-absolute-value-properties" title="p 進絶対値の性質">
+<Proposition id="p-adic-absolute-value-properties" title="$p$ 進絶対値の性質">
 
 有理数 $x,y$ について次が成り立つ。
 
