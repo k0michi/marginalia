@@ -6,7 +6,8 @@ import { analyze, parseNote, type Analysis } from "./analyze.ts";
 import { WikiError, type Problem } from "./errors.ts";
 import { checkLedger, follow, readLedger, type CurrentIds, type Ledger } from "./ids.ts";
 import { unlinkedTerms, type LintTerm } from "./lint.ts";
-import { findAnchor, type BlockRef, type Note, type NoteMeta, type Reference, type WikiIndex } from "./model.ts";
+import { findAnchor, type BlockRef, type Note, type NoteMeta, type Reference, type Typeset, type WikiIndex } from "./model.ts";
+import { mathProblems } from "./typeset.ts";
 
 export type Wiki = {
   index: WikiIndex;
@@ -87,10 +88,10 @@ export async function loadWiki(root: string, options: { ledger?: boolean } = {})
     }
   }
 
-  // Every slug, title and alias names exactly one note.
+  // Every slug, title and alias names exactly one note; a title with math also does without its `$`.
   const names = new Map<string, string>();
   for (const { slug, file, meta } of sources) {
-    for (const name of new Set([slug, meta.title, ...meta.aliases].map(normalize))) {
+    for (const name of new Set([slug, meta.title, meta.title.replaceAll("$", ""), ...meta.aliases].map(normalize))) {
       const other = names.get(name);
       if (other && other !== slug) problems.push({ file, message: `Name "${name}" is also used by ${other}` });
       else names.set(name, slug);
@@ -189,6 +190,17 @@ export async function loadWiki(root: string, options: { ledger?: boolean } = {})
   }
   if (ledger && options.ledger !== false) problems.push(...checkLedger(ledger, blockIds, relative(paths.ids)));
 
+  // Note and block titles may contain inline math, typeset here so that a TeX error fails the build.
+  const math: Record<string, Typeset> = {};
+  for (const { slug, file } of sources) {
+    const note = notes.get(slug)!;
+    for (const message of mathProblems(note.title, macros, math)) problems.push({ file, message });
+    for (const block of note.blocks) {
+      if (block.title === undefined) continue;
+      for (const message of mathProblems(block.title, macros, math)) problems.push({ file, line: block.line, message });
+    }
+  }
+
   if (problems.length > 0) throw new WikiError(problems);
 
   const lintTerms: LintTerm[] = [...notes.values()].flatMap((note) =>
@@ -201,6 +213,7 @@ export async function loadWiki(root: string, options: { ledger?: boolean } = {})
 
   const index: WikiIndex = {
     notes: [...notes.values()],
+    math,
     bibliography,
     ids: { renamed: ledger?.renamed ?? {}, retired: ledger?.retired ?? [] },
   };

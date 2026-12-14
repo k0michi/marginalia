@@ -4,7 +4,7 @@ import { SKIP, visit } from "unist-util-visit";
 import type { VFile } from "vfile";
 import { analyze } from "./analyze.ts";
 import type { Wiki } from "./load.ts";
-import { findAnchor, linkText, notePath } from "./model.ts";
+import { findAnchor, linkText, notePath, splitMath } from "./model.ts";
 import { scan } from "./syntax.ts";
 
 /**
@@ -51,8 +51,10 @@ export function remarkWiki({ getWiki, slugOf }: { getWiki: () => Wiki; slugOf: (
         if (segment.anchor !== undefined && !findAnchor(target, segment.anchor)) {
           file.fail(`No anchor #${segment.anchor} in ${target.slug}`, node);
         }
-        const text = segment.text ?? linkText(note, target, segment.anchor);
-        return element("WikiLink", { to: notePath(target.slug, segment.anchor) }, [{ type: "text", value: text }]);
+        const children: PhrasingContent[] = segment.text !== undefined
+          ? [{ type: "text", value: segment.text }]
+          : withMath(linkText(note, target, segment.anchor));
+        return element("WikiLink", { to: notePath(target.slug, segment.anchor) }, children);
       });
       parent.children.splice(index, 1, ...replacement);
       return [SKIP, index + replacement.length];
@@ -65,6 +67,20 @@ export function remarkWiki({ getWiki, slugOf }: { getWiki: () => Wiki; slugOf: (
       }
     }
   };
+}
+
+/**
+ * Default link text, which repeats titles, with their inline math as the
+ * nodes remark-math makes, so that rehype-katex typesets it.
+ */
+function withMath(text: string): PhrasingContent[] {
+  return (splitMath(text) ?? [{ type: "text", value: text }]).map(({ type, value }) => type === "text"
+    ? { type: "text", value }
+    : {
+      type: "inlineMath",
+      value,
+      data: { hName: "code", hProperties: { className: ["language-math", "math-inline"] }, hChildren: [{ type: "text", value }] },
+    } as unknown as PhrasingContent);
 }
 
 function element(name: string, props: Record<string, string>, children: PhrasingContent[]): MdxJsxTextElement {

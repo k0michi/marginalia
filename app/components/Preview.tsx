@@ -6,6 +6,7 @@ import { noteContent } from "~/content";
 import { getNote } from "~/wiki";
 import { CurrentNote } from "./Block";
 import { mdxComponents } from "./mdx";
+import { MathText } from "./MathText";
 
 const base = import.meta.env.BASE_URL;
 const notesPrefix = `${base}notes/`;
@@ -147,7 +148,7 @@ export function LinkPreview() {
     navigate(`/${url.pathname.slice(base.length)}${url.hash}`);
   };
   return <div ref={box} className="preview" role="tooltip" style={shown.style} onClick={follow}>
-    <p className="preview-note">{shown.title}</p>
+    <p className="preview-note"><MathText text={shown.title} /></p>
     <div className="preview-body" dangerouslySetInnerHTML={{ __html: shown.html }} />
   </div>;
 }

@@ -1,9 +1,10 @@
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router";
 import { search, searchItems } from "~/lib/search";
-import { notes } from "~/wiki";
+import { notes, plainText } from "~/wiki";
+import { MathText } from "./MathText";
 
-const items = searchItems(notes);
+const items = searchItems(notes, plainText);
 
 /** Jump to any note or labelled block. Opens with ⌘K / Ctrl+K or "/". */
 export function CommandPalette({ open, onClose }: { open: boolean; onClose: () => void }) {
@@ -65,8 +66,8 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
         onMouseMove={() => setActive(index)}
         onClick={() => go(index)}
       >
-        <span className="palette-title">{item.title}</span>
-        {item.context && <span className="palette-context">{item.context}</span>}
+        <span className="palette-title"><MathText text={item.title} /></span>
+        {item.context && <span className="palette-context"><MathText text={item.context} /></span>}
       </li>)}
       {results.length === 0 && <li className="palette-empty">見つかりません</li>}
     </ul>

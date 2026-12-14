@@ -31,3 +31,18 @@ test("wiki syntax compiles to components", async () => {
   assert.match(output, /to: "\/notes\/base#dfn-点",\s*kind: "term",\s*children: "点"/);
   assert.match(output, /_jsx\(UndefinedTerm, \{\s*children: "線"/);
 });
+
+test("default link text keeps the math of a title for KaTeX", async () => {
+  const root = await mkdtemp(path.join(tmpdir(), "wiki-"));
+  const notes = path.join(root, "content", "notes");
+  await mkdir(notes, { recursive: true });
+  await writeFile(path.join(notes, "ring.mdx"), '---\ntitle: 環\n---\n\n<Proposition id="fp" title="$\\mathbb F_p$ 上の環">\n\n命題。\n\n</Proposition>\n');
+  const user = "---\ntitle: 使う\n---\n\n[[環#fp]]\n";
+  await writeFile(path.join(notes, "user.mdx"), user);
+  const wiki = await loadWiki(root, { ledger: false });
+  const output = String(await compile(
+    { path: path.join(notes, "user.mdx"), value: user },
+    { remarkPlugins: [...markdownPlugins, [remarkWiki, { getWiki: () => wiki, slugOf: (file: string) => slugOf(notes, file) }]] },
+  ));
+  assert.match(output, /className: "language-math math-inline",\s*children: "\\\\mathbb F_p"/);
+});

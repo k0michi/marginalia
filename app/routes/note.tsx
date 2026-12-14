@@ -6,14 +6,20 @@ import { mdxComponents } from "~/components/mdx";
 import { NoteRail } from "~/components/NoteRail";
 import { References, ReferenceText } from "~/components/References";
 import { noteContent, noteFile } from "~/content";
-import { ancestors, backlinks, bibliography, childrenOf, dependents, getNote, notePath, prerequisites } from "~/wiki";
+import { ancestors, backlinks, bibliography, childrenOf, dependents, getNote, notePath, plainText, prerequisites } from "~/wiki";
 import type { Route } from "./+types/note";
 import { pageTitle, sourceUrl } from "~/site";
+import { MathText } from "~/components/MathText";
 
 // Prerendered pages are requested with a trailing slash.
 const slugFromPath = (path = "") => path.replace(/\/+$/, "");
 
-export const meta = ({ params }: Route.MetaArgs) => [{ title: pageTitle(getNote(slugFromPath(params["*"]))?.title ?? "見つかりません") }];
+const plainTitleOf = (slug: string) => {
+  const note = getNote(slug);
+  return note ? plainText(note.title) : "見つかりません";
+};
+
+export const meta = ({ params }: Route.MetaArgs) => [{ title: pageTitle(plainTitleOf(slugFromPath(params["*"]))) }];
 
 export default function NotePage({ params }: Route.ComponentProps) {
   useHashTarget();
@@ -28,12 +34,12 @@ export default function NotePage({ params }: Route.ComponentProps) {
     <article className="note">
       <header className="note-header">
         {note.parent && <nav className="breadcrumbs" aria-label="階層">
-          <ol>{ancestors(note.slug).map((entry) => <li key={entry.slug}><Link to={notePath(entry.slug)}>{entry.title}</Link></li>)}</ol>
+          <ol>{ancestors(note.slug).map((entry) => <li key={entry.slug}><Link to={notePath(entry.slug)}><MathText text={entry.title} /></Link></li>)}</ol>
         </nav>}
         {note.tags.length > 0 && <p className="note-tags">
           {note.tags.map((tag) => <Link key={tag} to={`/?tag=${encodeURIComponent(tag)}`}>#{tag}</Link>)}
         </p>}
-        <h1>{note.title}</h1>
+        <h1><MathText text={note.title} /></h1>
         {note.aliases.length > 0 && <p className="note-meta">別名：{note.aliases.join("、")}</p>}
         {note.paper && <p className="note-meta">論文：<ReferenceText reference={bibliography[note.paper]} /></p>}
       </header>

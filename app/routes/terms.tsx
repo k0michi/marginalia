@@ -1,6 +1,7 @@
 import { Link } from "react-router";
 import { notePath, terms, wantedTerms } from "~/wiki";
 import { pageTitle } from "~/site";
+import { MathText } from "~/components/MathText";
 
 export const meta = () => [{ title: pageTitle("用語") }];
 
@@ -15,7 +16,7 @@ export default function Terms() {
           {terms.map((term) => <div key={`${term.note.slug}#${term.id}`}>
             <dt><Link to={notePath(term.note.slug, term.id)} className="term-ref">{term.text}</Link>
               {term.names.length > 1 && <span className="note-meta">　{term.names.slice(1).join("、")}</span>}</dt>
-            <dd><Link to={notePath(term.note.slug)}>{term.note.title}</Link></dd>
+            <dd><Link to={notePath(term.note.slug)}><MathText text={term.note.title} /></Link></dd>
           </div>)}
         </dl>}
     </section>
@@ -26,7 +27,7 @@ export default function Terms() {
         : <dl className="glossary">
           {wantedTerms.map(({ term, notes }) => <div key={term}>
             <dt><span className="term-undefined">{term}</span></dt>
-            <dd>{notes.map((note, index) => <span key={note.slug}>{index > 0 && "、"}<Link to={notePath(note.slug)}>{note.title}</Link></span>)}</dd>
+            <dd>{notes.map((note, index) => <span key={note.slug}>{index > 0 && "、"}<Link to={notePath(note.slug)}><MathText text={note.title} /></Link></span>)}</dd>
           </div>)}
         </dl>}
     </section>

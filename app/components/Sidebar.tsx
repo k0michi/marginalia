@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
 import { NavLink, useLocation } from "react-router";
-import { ancestors, childrenOf, notePath, notes, type Note } from "~/wiki";
+import { ancestors, childrenOf, notePath, notes, plainText, type Note } from "~/wiki";
+import { MathText } from "./MathText";
 
 const normalize = (text: string) => text.normalize("NFKC").toLowerCase();
 const matches = (note: Note, query: string) =>
-  [note.title, note.slug, ...note.aliases].some((text) => normalize(text).includes(query));
+  [note.title, plainText(note.title), note.slug, ...note.aliases].some((text) => normalize(text).includes(query));
 
 /** The slug of the note shown at a path, if any. */
 const slugAt = (pathname: string) =>
@@ -51,7 +52,7 @@ export function Sidebar() {
       />
       {query
         ? <ul className="tree">{notes.filter((note) => matches(note, query)).map((note) => <li key={note.slug}>
-          <div className="tree-row"><NavLink to={notePath(note.slug)}>{note.title}</NavLink></div>
+          <div className="tree-row"><NavLink to={notePath(note.slug)}><MathText text={note.title} /></NavLink></div>
         </li>)}</ul>
         : <Tree parent={undefined} expanded={expanded} toggle={toggle} />}
     </nav>
@@ -69,11 +70,11 @@ function Tree({ parent, expanded, toggle }: { parent?: string; expanded: Set<str
         <div className="tree-row">
           {hasChildren
             ? <button type="button" className="tree-toggle" aria-expanded={open}
-              aria-label={`${note.title}を${open ? "閉じる" : "開く"}`} onClick={() => toggle(note.slug)}>
+              aria-label={`${plainText(note.title)}を${open ? "閉じる" : "開く"}`} onClick={() => toggle(note.slug)}>
               <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M3 1.5L7 5L3 8.5" fill="none" stroke="currentColor" strokeWidth="1.5" /></svg>
             </button>
             : <span className="tree-toggle" aria-hidden="true" />}
-          <NavLink to={notePath(note.slug)} end>{note.title}</NavLink>
+          <NavLink to={notePath(note.slug)} end><MathText text={note.title} /></NavLink>
         </div>
         {hasChildren && open && <Tree parent={note.slug} expanded={expanded} toggle={toggle} />}
       </li>;

@@ -92,12 +92,32 @@ export type Note = NoteMeta & {
   uses: Use[];
 };
 
+/** Inline math typeset at build time: KaTeX markup, and plain text for places without markup. */
+export type Typeset = { html: string; plain: string };
+
 export type WikiIndex = {
   notes: Note[];
+  /** Every inline math in a note or block title, by its TeX. */
+  math: Record<string, Typeset>;
   bibliography: Record<string, Reference>;
   /** Block ids that were renamed or retired, so stored progress can follow them. */
   ids: { renamed: Record<string, string>; retired: string[] };
 };
+
+/**
+ * Splits a title into text and the TeX of its inline math, written `$…$`.
+ * Undefined when a `$` is not closed.
+ */
+export type MathSegment = { type: "text" | "math"; value: string };
+
+export function splitMath(text: string): MathSegment[] | undefined {
+  const parts = text.split("$");
+  if (parts.length % 2 === 0) return undefined;
+  return parts.flatMap((value, index): MathSegment[] => {
+    if (index % 2 === 1) return [{ type: "math", value }];
+    return value ? [{ type: "text", value }] : [];
+  });
+}
 
 /** The anchor of the `occurrence`-th citation of `key` in a note, counted from 1 in reading order. */
 export const citationAnchor = (key: string, occurrence: number) => `cite-${key}-${occurrence}`;

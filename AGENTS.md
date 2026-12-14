@@ -68,7 +68,7 @@ A note's page shows what each block uses and where the block and its terms are u
 
 ```yaml
 ---
-title: 最大公約数           # required
+title: 最大公約数           # required; may contain $…$
 aliases: [gcd]              # other names to link by
 tags: [数論]
 requires: [整除]            # notes to understand first
@@ -106,7 +106,7 @@ $\gcd(a,b)=ax+by$ となる整数 $x,y$ が存在する。
 - Write a `Definition` formally: state only the objects and conditions, with no asides on intuition or on how to read the notation. Put those in an `Example` or `Remark` right after it.
 - Put the opening and closing tags on lines of their own, with a blank line on each side of the content, as above.
 - Every `Definition`, `Theorem`, `Proposition`, `Lemma`, `Corollary` and `Conjecture` needs an `id`; give one to any other block that is linked to. An `Example` or `Remark` without one gets an id such as `example-4` for internal use only: linking to it is an error, because it changes with the numbering. See "Block ids" below.
-- `title` is a short name for the result. It is plain text, not TeX.
+- `title` is a short name for the result. Write math in it as `$…$`, as in `title="$\mathbb F_p$ 上の Witt 環"`; it is typeset wherever the title is shown, and shown as plain text where markup cannot go, such as the browser tab. The same holds for a note's `title`, which also names the note without its `$`.
 - A `Proof` proves the theorem, proposition, lemma or corollary right before it. Otherwise name the block it proves with `<Proof of="id">`, which must come after that block.
 
 ### Block ids

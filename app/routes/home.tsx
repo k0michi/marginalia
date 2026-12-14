@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router";
-import { notePath, notes, type Note } from "~/wiki";
+import { notePath, notes, plainText, type Note } from "~/wiki";
 import { pageTitle } from "~/site";
+import { MathText } from "~/components/MathText";
 
 export const meta = () => [{ title: pageTitle() }];
 
@@ -9,7 +10,7 @@ const tags = [...new Set(notes.flatMap((note) => note.tags))].sort((a, b) => a.l
 const normalize = (text: string) => text.normalize("NFKC").toLowerCase();
 
 const matches = (note: Note, query: string) =>
-  [note.title, note.slug, ...note.aliases, ...note.tags].some((text) => normalize(text).includes(query));
+  [note.title, plainText(note.title), note.slug, ...note.aliases, ...note.tags].some((text) => normalize(text).includes(query));
 
 export default function Home() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -39,7 +40,7 @@ export default function Home() {
     <p className="count">{visible.length} / {notes.length} ノート</p>
     <ul className="index">
       {visible.map((note) => <li key={note.slug}>
-        <Link to={notePath(note.slug)}>{note.title}</Link>
+        <Link to={notePath(note.slug)}><MathText text={note.title} /></Link>
         {note.aliases.length > 0 && <span className="aliases">{note.aliases.join("、")}</span>}
       </li>)}
     </ul>

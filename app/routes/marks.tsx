@@ -4,6 +4,7 @@ import { deleteMark, importMarks, useAllMarks, type StoredMark } from "~/lib/mar
 import { exportMarks, gradeOf, grades, groupMarks, orphanMarks, parseMarks, type Grade } from "~/lib/marks";
 import { pageTitle } from "~/site";
 import { allBlocks, blockLabel, idLedger, notePath } from "~/wiki";
+import { MathText } from "~/components/MathText";
 
 export const meta = () => [{ title: pageTitle("評価履歴") }];
 
@@ -48,8 +49,8 @@ export default function Marks() {
               <summary>
                 <span className={`marks-state grade-${last?.grade ?? 0}`}>{last ? gradeOf(last.grade).symbol : "–"}</span>
                 <span className="marks-block">
-                  <Link to={notePath(note.slug, block.id)}>{blockLabel(block)}{block.title && ` ${block.title}`}</Link>
-                  <span className="marks-note">{note.title}</span>
+                  <Link to={notePath(note.slug, block.id)}>{blockLabel(block)}{block.title && <> <MathText text={block.title} /></>}</Link>
+                  <span className="marks-note"><MathText text={note.title} /></span>
                 </span>
                 <span className="marks-meta">{history.length > 0 ? `${history.length} 回・${time.format(last!.at)}` : "未評価"}</span>
               </summary>

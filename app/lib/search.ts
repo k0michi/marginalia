@@ -12,8 +12,12 @@ export type SearchItem = {
 
 export const normalize = (text: string) => text.normalize("NFKC").toLowerCase();
 
-/** Notes, and every block that can be linked to, as palette entries. */
-export function searchItems(notes: Note[]): SearchItem[] {
+/**
+ * Notes, and every block that can be linked to, as palette entries.
+ * `plain` turns a title with math into plain text, so that both can be searched.
+ */
+export function searchItems(notes: Note[], plain = (text: string) => text): SearchItem[] {
+  const titles = (text: string) => [text, plain(text)];
   return notes.flatMap((note) => [
     {
       key: note.slug,
@@ -21,7 +25,7 @@ export function searchItems(notes: Note[]): SearchItem[] {
       title: note.title,
       context: note.aliases.join("、") || undefined,
       kind: "note" as const,
-      haystack: normalize([note.title, note.slug, ...note.aliases, ...note.tags].join(" ")),
+      haystack: normalize([...titles(note.title), note.slug, ...note.aliases, ...note.tags].join(" ")),
     },
     ...note.terms.map((term) => ({
       key: `${note.slug}#${term.id}`,
@@ -29,7 +33,7 @@ export function searchItems(notes: Note[]): SearchItem[] {
       title: term.text,
       context: `用語 · ${note.title}`,
       kind: "term" as const,
-      haystack: normalize([...term.names, note.title].join(" ")),
+      haystack: normalize([...term.names, ...titles(note.title)].join(" ")),
     })),
     ...note.blocks.filter(isNamed).map((block) => {
       const label = blockLabel(block);
@@ -40,7 +44,7 @@ export function searchItems(notes: Note[]): SearchItem[] {
         title,
         context: note.title,
         kind: "block" as const,
-        haystack: normalize([label, block.title ?? "", block.id!, note.title, ...note.aliases].join(" ")),
+        haystack: normalize([label, ...titles(block.title ?? ""), block.id!, ...titles(note.title), ...note.aliases].join(" ")),
       };
     }),
   ]);

@@ -3,6 +3,7 @@ import { blockLabel, blockUsages, getNote, linkText, referencesFrom, type BlockR
 import { MarkButton } from "./MarkButton";
 import { TargetLinks, UsageLinks } from "./Usages";
 import type { BlockKind } from "../../wiki/model.ts";
+import { MathText } from "./MathText";
 
 /** The slug of the note being rendered, for blocks to find themselves in the index. */
 export const CurrentNote = createContext<string | undefined>(undefined);
@@ -17,7 +18,7 @@ function Block({ kind, id, title, number, children }: BlockProps & { kind: Block
   return <section id={id} className={`block block-${kind.toLowerCase()}`}>
     <p className="block-head">
       <span className="block-label">{blockLabel({ kind, number: number ? Number(number) : undefined })}</span>
-      {title && <span className="block-title">{title}</span>}
+      {title && <span className="block-title"><MathText text={title} /></span>}
       {markable && <MarkButton id={id} />}
     </p>
     {children}
@@ -45,7 +46,7 @@ function BlockUses({ self }: { self: BlockRef }) {
       <summary>使われる<span className="count">{total}</span></summary>
       {grouped
         ? <dl>{groups.map(({ target, usages }) => <div key={target.id}>
-          <dt>{linkText(getNote(self.slug)!, getNote(self.slug)!, target.id)}</dt>
+          <dt><MathText text={linkText(getNote(self.slug)!, getNote(self.slug)!, target.id)} /></dt>
           <dd><UsageLinks from={self.slug} usages={usages} /></dd>
         </div>)}</dl>
         : <p><UsageLinks from={self.slug} usages={groups[0].usages} /></p>}

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { blockLabel, isNamed, notePath, type Note } from "~/wiki";
+import { MathText } from "./MathText";
 
 type OutlineItem = { id: string; text: string; depth: number; kind?: string };
 
@@ -52,7 +53,7 @@ export function NoteRail({ note, children, chain, usedBy, linkedFrom }: {
       <h2 id="rail-outline">目次</h2>
       <ol className="outline">
         {items.map(({ id, text, depth, kind }) => <li key={id} className={`outline-depth-${depth}${kind ? ` outline-${kind}` : ""}`}>
-          <a href={`#${id}`} aria-current={id === active ? "location" : undefined}>{text}</a>
+          <a href={`#${id}`} aria-current={id === active ? "location" : undefined}><MathText text={text} /></a>
         </li>)}
       </ol>
     </nav>}
@@ -68,7 +69,7 @@ function RailNotes({ title, notes, emphasise = [] }: { title: string; notes: Not
     <h2>{title}</h2>
     <ul className="rail-notes">
       {notes.map((note) => <li key={note.slug}>
-        <Link to={notePath(note.slug)} className={emphasise.includes(note.slug) ? "direct" : undefined}>{note.title}</Link>
+        <Link to={notePath(note.slug)} className={emphasise.includes(note.slug) ? "direct" : undefined}><MathText text={note.title} /></Link>
       </li>)}
     </ul>
   </section>;

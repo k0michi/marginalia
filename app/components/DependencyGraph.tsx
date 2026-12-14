@@ -2,7 +2,7 @@ import { useMemo, useState, type CSSProperties } from "react";
 import { Link, NavLink } from "react-router";
 import { layeredLayout, smoothPath } from "~/lib/layout";
 import { usePanZoom } from "~/lib/usePanZoom";
-import { allBlocks, blockLabel, notePath, type Note } from "~/wiki";
+import { allBlocks, blockLabel, notePath, plainText, type Note } from "~/wiki";
 
 const fontSize = 14;
 const nodeHeight = 30;
@@ -105,7 +105,7 @@ export function DependencyGraph({ notes, current }: { notes: Note[]; current?: s
   const edges = notes.flatMap((note) =>
     note.requires.filter((slug) => slugs.has(slug)).map((from) => ({ from, to: note.slug })));
   return <Graph
-    nodes={notes.map(({ slug, title }) => ({ id: slug, label: title, to: notePath(slug) }))}
+    nodes={notes.map(({ slug, title }) => ({ id: slug, label: plainText(title), to: notePath(slug) }))}
     edges={edges}
     current={current}
     immersive
@@ -134,8 +134,8 @@ export function BlockGraph({ around }: { around?: string }) {
     const here = note.slug === around;
     return {
       id: blockKey(note.slug, block.id!),
-      label: block.title ?? (here ? blockLabel(block) : `${blockLabel(block)}（${note.title}）`),
-      tooltip: here ? undefined : note.title,
+      label: plainText(block.title ?? (here ? blockLabel(block) : `${blockLabel(block)}（${note.title}）`)),
+      tooltip: here ? undefined : plainText(note.title),
       to: notePath(note.slug, block.id),
       kind: block.kind.toLowerCase(),
       external: around !== undefined && !here,

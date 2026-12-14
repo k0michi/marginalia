@@ -1,9 +1,20 @@
 import index from "virtual:wiki";
-import type { BlockRef, Note } from "../wiki/model.ts";
+import { splitMath, type BlockRef, type Note } from "../wiki/model.ts";
 
 export { blockLabel, citationAnchor, isNamed, linkText, notePath, type Block, type BlockRef, type Use, type Note, type Reference } from "../wiki/model.ts";
 
-export const byTitle = (a: Note, b: Note) => a.title.localeCompare(b.title, "ja");
+/** Math in a title, typeset at build time. A TeX missing from the index throws, so the prerender fails. */
+export function typesetMath(tex: string) {
+  const found = Object.hasOwn(index.math, tex) ? index.math[tex] : undefined;
+  if (!found) throw new Error(`Math "${tex}" was not typeset at build time`);
+  return found;
+}
+
+/** A title or link text as plain text, for the browser tab, figures and search. */
+export const plainText = (text: string) =>
+  (splitMath(text) ?? []).map(({ type, value }) => (type === "text" ? value : typesetMath(value).plain)).join("") || text;
+
+export const byTitle = (a: Note, b: Note) => plainText(a.title).localeCompare(plainText(b.title), "ja");
 
 export const notes = [...index.notes].sort(byTitle);
 export const bibliography = index.bibliography;
