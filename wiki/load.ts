@@ -111,6 +111,7 @@ export async function loadWiki(root: string, options: { ledger?: boolean } = {})
     blocks: analysis.blocks.map((block) => ({ ...block })),
     links: [],
     citations: [],
+    citationCounts: {},
     terms: analysis.terms.map(({ owner, section, ...term }) => withBlock(term, blockIdAt(analysis, owner))),
     wanted: [],
     uses: [],
@@ -155,6 +156,7 @@ export async function loadWiki(root: string, options: { ledger?: boolean } = {})
       return [];
     });
     note.citations = [...new Set([...(meta.paper ? [meta.paper] : []), ...cited])];
+    for (const key of cited) note.citationCounts[key] = (note.citationCounts[key] ?? 0) + 1;
   }
 
   for (const { slug, analysis } of sources) collectUses(notes.get(slug)!, analysis, notes, resolve, resolveTerm);

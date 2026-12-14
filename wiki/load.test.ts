@@ -36,6 +36,7 @@ test("builds an index with numbering, links and citations", async () => {
       '<Definition id="d" title="点">\n\nx\n\n</Definition>',
       "<Proof of=\"d\">\n\ny\n\n</Proof>",
       '<Theorem id="t">\n\nz [@smith, p. 3]\n\n</Theorem>',
+      "[@smith]",
     ].join("\n\n")),
     "notes/top.mdx": note("title: 上\nrequires: [土台]", "[[基礎#t]] と [[base]] と [[#top-anchor]]\n\n## Top anchor"),
   });
@@ -46,6 +47,7 @@ test("builds an index with numbering, links and citations", async () => {
   assert.deepEqual(base.headings, [{ id: "準備", depth: 2, text: "準備", line: 6 }]);
   assert.deepEqual(base.blocks.map(({ line }) => line), [8, 14, 20]);
   assert.deepEqual(base.citations, ["smith"]);
+  assert.deepEqual(base.citationCounts, { smith: 2 });
   const top = wiki.notes.get("top")!;
   assert.deepEqual(top.requires, ["base"]);
   assert.deepEqual(top.links, ["base"]);

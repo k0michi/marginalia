@@ -83,6 +83,8 @@ export type Note = NoteMeta & {
   links: string[];
   /** Bibliography keys in citation order. */
   citations: string[];
+  /** How often the text cites each key; a key cited only as the note's paper is missing. */
+  citationCounts: Record<string, number>;
   terms: Term[];
   /** Terms referenced with [=?term=] because nothing defines them yet. */
   wanted: string[];
@@ -96,6 +98,9 @@ export type WikiIndex = {
   /** Block ids that were renamed or retired, so stored progress can follow them. */
   ids: { renamed: Record<string, string>; retired: string[] };
 };
+
+/** The anchor of the `occurrence`-th citation of `key` in a note, counted from 1 in reading order. */
+export const citationAnchor = (key: string, occurrence: number) => `cite-${key}-${occurrence}`;
 
 export const notePath = (slug: string, anchor?: string) =>
   `/notes/${slug}${anchor ? `#${anchor}` : ""}`;

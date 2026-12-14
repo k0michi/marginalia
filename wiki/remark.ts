@@ -19,6 +19,7 @@ export function remarkWiki({ getWiki, slugOf }: { getWiki: () => Wiki; slugOf: (
     const note = wiki.notes.get(slugOf(file.path));
     if (!note) file.fail(`Note is missing from the index: ${file.path}`);
     analyze(tree, file.path);
+    const occurrences = new Map<string, number>();
 
     visit(tree, "text", (node, index, parent) => {
       if (!parent || index === undefined) return;
@@ -31,7 +32,9 @@ export function remarkWiki({ getWiki, slugOf }: { getWiki: () => Wiki; slugOf: (
           const items = segment.items.map(({ key, locator }) => {
             const number = note.citations.indexOf(key) + 1;
             if (number === 0) file.fail(`Unknown citation key "${key}"`, node);
-            return { key, locator, number };
+            const occurrence = (occurrences.get(key) ?? 0) + 1;
+            occurrences.set(key, occurrence);
+            return { key, locator, number, occurrence };
           });
           return element("Cite", { items: JSON.stringify(items) }, []);
         }
@@ -54,6 +57,13 @@ export function remarkWiki({ getWiki, slugOf }: { getWiki: () => Wiki; slugOf: (
       parent.children.splice(index, 1, ...replacement);
       return [SKIP, index + replacement.length];
     });
+
+    // The reference list links back to each citation by the counts of the index.
+    for (const key of new Set([...occurrences.keys(), ...Object.keys(note.citationCounts)])) {
+      if (occurrences.get(key) !== note.citationCounts[key]) {
+        file.fail(`Citations of "${key}" counted ${occurrences.get(key) ?? 0} times here but ${note.citationCounts[key] ?? 0} times in the index`);
+      }
+    }
   };
 }
 

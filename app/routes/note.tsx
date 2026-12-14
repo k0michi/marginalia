@@ -39,7 +39,7 @@ export default function NotePage({ params }: Route.ComponentProps) {
       </header>
       <div className="prose"><CurrentNote value={note.slug}><Content components={mdxComponents} /></CurrentNote></div>
       <LocalGraph slug={note.slug} />
-      {note.citations.length > 0 && <References keys={note.citations} />}
+      {note.citations.length > 0 && <References keys={note.citations} counts={note.citationCounts} />}
       <p className="note-source"><a href={sourceUrl(noteFile(note.slug)!)}>このノートのソース（GitHub）</a></p>
     </article>
     <NoteRail

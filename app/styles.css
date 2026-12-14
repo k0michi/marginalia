@@ -231,6 +231,10 @@ html { scroll-padding-top: 4.5rem; }
 .references h2 { font-size: 1rem; }
 .references ol { font-size: .9rem; }
 .references li:is(:target, .is-target) { background: var(--highlight); }
+.references .backlinks { margin-inline-end: .4rem; font-family: var(--font-sans); font-size: .85em; color: var(--muted); text-decoration: none; }
+.references span.backlinks { display: inline-flex; gap: .3rem; }
+.references span.backlinks a { text-decoration: none; }
+.cite a:is(:target, .is-target) { background: var(--highlight); }
 
 /* Index */
 .search { width: 100%; padding: .45rem .6rem; font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--rule); }
