@@ -8,6 +8,7 @@
   },
   "scripts": {
     "dev": "react-router dev",
+    "lean": "cd lean && lake build",
     "build": "react-router build",
     "preview": "python3 -m http.server 4173 --bind 127.0.0.1 --directory build/client",
     "typecheck": "react-router typegen && tsc",

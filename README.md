@@ -22,6 +22,7 @@ npm test           # unit tests
 npm run typecheck  # route types and TypeScript
 npm run ids        # record new block ids in content/ids.yaml
 npm run lint       # suggest terms to link in the notes
+npm run lean       # check the Lean proofs in lean/ and export them for the build (needs elan)
 ```
 
 The build fails on any broken link, anchor, citation, prerequisite, frontmatter field or TeX error.

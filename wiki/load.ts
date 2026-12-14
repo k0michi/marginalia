@@ -8,6 +8,7 @@ import { checkLedger, follow, readLedger, type CurrentIds, type Ledger } from ".
 import { unlinkedTerms, type LintTerm } from "./lint.ts";
 import { findAnchor, type BlockRef, type Note, type NoteMeta, type Reference, type Typeset, type WikiIndex } from "./model.ts";
 import { mathProblems } from "./typeset.ts";
+import { readLean } from "./lean.ts";
 
 export type Wiki = {
   index: WikiIndex;
@@ -31,6 +32,7 @@ export const contentPaths = (root: string) => ({
   bibliography: path.join(root, "content", "bibliography.yaml"),
   macros: path.join(root, "content", "macros.yaml"),
   ids: path.join(root, "content", "ids.yaml"),
+  lean: path.join(root, "lean", "build", "wiki.json"),
 });
 
 /**
@@ -189,6 +191,7 @@ export async function loadWiki(root: string, options: { ledger?: boolean } = {})
     }
   }
   if (ledger && options.ledger !== false) problems.push(...checkLedger(ledger, blockIds, relative(paths.ids)));
+  const lean = readLean(paths.lean, relative(paths.lean), blockIds, problems);
 
   // Note and block titles may contain inline math, typeset here so that a TeX error fails the build.
   const math: Record<string, Typeset> = {};
@@ -214,6 +217,7 @@ export async function loadWiki(root: string, options: { ledger?: boolean } = {})
   const index: WikiIndex = {
     notes: [...notes.values()],
     math,
+    lean,
     bibliography,
     ids: { renamed: ledger?.renamed ?? {}, retired: ledger?.retired ?? [] },
   };

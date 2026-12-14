@@ -1,5 +1,5 @@
 import { createContext, useContext, type ReactNode } from "react";
-import { blockLabel, blockUsages, getNote, linkText, referencesFrom, type BlockRef } from "~/wiki";
+import { blockLabel, blockUsages, getNote, leanOf, linkText, referencesFrom, type BlockRef } from "~/wiki";
 import { MarkButton } from "./MarkButton";
 import { TargetLinks, UsageLinks } from "./Usages";
 import type { BlockKind } from "../../wiki/model.ts";
@@ -22,8 +22,19 @@ function Block({ kind, id, title, number, children }: BlockProps & { kind: Block
       {markable && <MarkButton id={id} />}
     </p>
     {children}
+    {id !== undefined && <LeanStatement id={id} />}
     {slug !== undefined && id !== undefined && <BlockUses self={{ slug, id }} />}
   </section>;
+}
+
+/** The Lean declaration that formalizes the block, checked by Lean when the wiki is built. */
+function LeanStatement({ id }: { id: string }) {
+  const lean = leanOf(id);
+  if (!lean) return null;
+  return <details className="block-lean">
+    <summary>Lean で検証済み<span className="block-lean-name">{lean.name}</span></summary>
+    <pre><code>{lean.statement}</code></pre>
+  </details>;
 }
 
 /**

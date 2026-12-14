@@ -206,6 +206,11 @@ dfn.preview-target { background: var(--highlight); }
 .block-label { color: var(--block-label); font-weight: 700; }
 .block-title { color: var(--muted); }
 .block-title::before { content: "　"; }
+.block-lean { margin: .6rem 0 0; font-family: var(--font-sans); font-size: .8rem; }
+.block-lean summary { color: var(--muted); cursor: pointer; }
+.block-lean summary:hover { color: var(--text); }
+.block-lean-name { margin-inline-start: .6rem; font-family: var(--font-mono, ui-monospace, monospace); }
+.block-lean pre { margin: .3rem 0 0; padding: .5rem .7rem; overflow-x: auto; background: color-mix(in srgb, var(--block-label) 8%, transparent); font-size: .78rem; line-height: 1.5; }
 .block-uses { display: flex; flex-wrap: wrap; align-items: start; gap: .1rem 1.25rem; margin: .6rem 0 0; padding-top: .3rem; border-top: 1px solid color-mix(in srgb, var(--block-label) 25%, transparent); font-family: var(--font-sans); font-size: .8rem; line-height: 1.5; }
 .block-uses summary { color: var(--muted); cursor: pointer; }
 .block-uses summary:hover { color: var(--text); }

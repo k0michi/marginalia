@@ -95,8 +95,13 @@ export type Note = NoteMeta & {
 /** Inline math typeset at build time: KaTeX markup, and plain text for places without markup. */
 export type Typeset = { html: string; plain: string };
 
+/** A Lean declaration that formalizes a block, as `lean/` exports it. */
+export type LeanDeclaration = { name: string; kind: string; statement: string; axioms: string[] };
+
 export type WikiIndex = {
   notes: Note[];
+  /** The Lean declaration that formalizes each block, by block id. */
+  lean: Record<string, LeanDeclaration>;
   /** Every inline math in a note or block title, by its TeX. */
   math: Record<string, Typeset>;
   bibliography: Record<string, Reference>;
