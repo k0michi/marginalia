@@ -1,0 +1,66 @@
+---
+title: $p$ 進整数
+aliases: [p 進整数環]
+tags: [数論]
+requires: [b 進展開, 可換環]
+---
+
+$p^s$ を法とする余りを、$s=1,2,3,\dots$ と全ての $s$ について矛盾なく並べたもの。$p$ 進の桁が左へ無限に続く「整数」とも見られる。普通の整数は桁が途中から全て $0$（負の数なら全て $p-1$）になるものに当たり、それ以外の $p$ 進整数もある。
+
+以下 $p$ は[=素数=]とする。
+
+<Proposition id="reduction-mod-prime-power" title="$p^{s+1}$ から $p^s$ への還元">
+
+$s\ge1$ について、写像 $\mathbb Z/p^{s+1}\mathbb Z\to\mathbb Z/p^s\mathbb Z$、$[a]_{p^{s+1}}\mapsto[a]_{p^s}$ は代表 $a$ の選び方によらず、[=環準同型=]である。
+
+</Proposition>
+
+<Proof>
+
+$[a]_{p^{s+1}}=[a']_{p^{s+1}}$ なら $p^{s+1}$ が $a-a'$ を割り、$p^s$ も割るので $[a]_{p^s}=[a']_{p^s}$。足し算と掛け算と $1$ を保つことは、[[合同式#residue-class]] の演算の定義から直ちに従う。
+
+</Proof>
+
+<Definition id="p-adic-integers" title="$p$ 進整数">
+
+[=剰余類=]の列 $a=(a_1,a_2,\dots)$、$a_s\in\mathbb Z/p^s\mathbb Z$ で、全ての $s$ について $a_{s+1}$ の [[#reduction-mod-prime-power|還元]]が $a_s$ であるものを <dfn lt="p 進整数環">$p$ 進整数</dfn>という。その全体を $\mathbb Z_p$ と書き、足し算と掛け算を成分ごとに定める。
+
+</Definition>
+
+<Proposition id="p-adic-integers-ring" title="$\mathbb Z_p$ は可換環で整数を含む">
+
+$\mathbb Z_p$ は[=可換環=]である。整数 $n$ に $([n]_p,[n]_{p^2},\dots)$ を対応させる写像 $\mathbb Z\to\mathbb Z_p$ は単射な[=環準同型=]である。
+
+</Proposition>
+
+<Proof>
+
+1. 成分ごとの和と積が再び $\mathbb Z_p$ に入ることは、[[#reduction-mod-prime-power]] が環準同型であることによる。環の規則は成分ごとに $\mathbb Z/p^s\mathbb Z$ で成り立つ（代表をとって整数の規則で計算すればよい）ことから従う。
+2. 整数からの写像が環準同型であることは、各成分 $n\mapsto[n]_{p^s}$ が足し算と掛け算と $1$ を保つことによる。
+3. 単射：$n\neq0$ なら $|n|<p^s$ となる $s$ がある。$p^s$ は $0<|n|<p^s$ の $n$ を割らないので $[n]_{p^s}\neq0$。
+
+</Proof>
+
+<Proposition id="p-adic-integers-as-digits" title="$p$ 進整数は無限の桁の列">
+
+$p$ 進整数 $a$ に対し、$0\le d_i<p$ の列 $(d_0,d_1,\dots)$ で、全ての $s$ について $(d_0,\dots,d_{s-1})$ が $a_s$ の $s$ 桁の [=b 進展開|p 進展開=]（[[b 進展開#residues-mod-power-as-digits]]）であるものがただ1つある。逆にどの列 $(d_0,d_1,\dots)$ もこうして $p$ 進整数を1つ定める。
+
+</Proposition>
+
+<Proof>
+
+$a_s=[r_s]_{p^s}$、$0\le r_s<p^s$ とする。$a_{s+1}$ の還元が $a_s$ なので $r_{s+1}\equiv r_s\pmod{p^s}$。$r_{s+1}$ の $s+1$ 桁の展開を $(e_0,\dots,e_s)$ とすると $r_{s+1}-e_sp^s=\sum_{i<s}e_ip^i$ は $0$ 以上 $p^s$ 未満で $r_s$ と合同なので、[[合同式#congruent-to-remainder]] より $r_s$ に等しい。よって [[b 進展開#base-expansion-unique]] から、$r_s$ の桁は $r_{s+1}$ の桁の最初の $s$ 個である。桁が $s$ を増やしても変わらないので、ただ1つの列 $(d_i)$ が決まる。逆は、$a_s=\bigl[\sum_{i<s}d_ip^i\bigr]_{p^s}$ が還元の条件を満たすことによる。
+
+</Proof>
+
+<Example id="minus-one-p-adic" title="$-1$ の桁">
+
+$-1\equiv p^s-1=\sum_{i<s}(p-1)p^i\pmod{p^s}$ なので、$-1\in\mathbb Z_p$ の桁は全て $p-1$ である。$10$ 進で $\dots999$ に $1$ を足すと繰り上がりがどこまでも続いて全ての桁が $0$ になる、という計算と同じ形である。
+
+</Example>
+
+<Example id="geometric-series-p-adic" title="整数でない $p$ 進整数">
+
+全ての桁が $1$ の $p$ 進整数 $x$、つまり $x_s=[1+p+\cdots+p^{s-1}]_{p^s}$ をとる。$(1-p)(1+p+\cdots+p^{s-1})=1-p^s\equiv1\pmod{p^s}$ なので $(1-p)x=1$。$p\ge3$ なら $1-p$ は $\mathbb Z$ で逆元をもたないので、$x$ は整数の像ではない。$x$ は「$1/(1-p)$」である。
+
+</Example>
