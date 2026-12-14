@@ -13,19 +13,19 @@ import { TensorCube } from "~/viz/TensorCube";
 
 <Definition id="shared-label-tensor" title="共有ラベル">
 
-空でない $I\subseteq S$ と正の整数 $q$ について、$I$ の各点 $x$ に $V_x=k^q$、他の点 $x$ に $V_x=k$ を置く。成分 $D_I(q)(i_x:x\in S)$ が、$I$ の全ての点の添字 $i_x$ が等しいとき $1$、それ以外で $0$ である $S$ 上の[=テンソル=] $D_I(q)$ を、$I$ 上の<dfn lt="GHZ テンソル">共有ラベル</dfn>という。
+空でない $I\subseteq S$ と正の整数 $q$ について、$I$ の各点 $x$ に $V_x=k^q$、他の点 $x$ に $V_x=k$ を置く。成分 $D_I(q)(i_x:x\in S)$ が、$I$ の全ての点の添字 $i_x$ が等しいとき $1$、それ以外で $0$ である $S$ 上の[=テンソル=] $D_I(q)$ を、$I$ 上の<dfn lt="GHZ テンソル">共有ラベル</dfn>という。$I$ の外の点の添字は $1$ しかないので、[[tensor-product#iterated-tensor-product|多重テンソル積]]の基底で $I$ の点の分だけを並べて
+
+$$
+D_I(q)=\sum_{j=1}^q\bigotimes_{x\in I}e_j
+$$
+
+と書く。
 
 </Definition>
 
 <Remark title="基底で表す">
 
-$I$ の外の点 $x$ では $V_x=k$ なので、添字 $i_x$ は $1$ しかとらない。そのため $D_I(q)$ の成分の配列は、$I$ の外の点の方向には長さが $1$ しかなく、$I$ の点の添字だけで成分を並べたものと同じ数の並びになる。この並びを[[tensor-product#iterated-tensor-product|多重テンソル積]]の基底で表すと
-
-$$
-\sum_{j=1}^q\bigotimes_{x\in I}e_j
-$$
-
-である。例えば $S=\{a,b,c\}$、$I=\{a,b\}$ なら、$D_I(q)$ は $q\times q\times1$ の配列で、成分 $(i,j,1)$ は $i=j$ のとき $1$ である。中身は $\sum_je_j\otimes e_j$、つまり $q$ 次の単位行列である。以下、この形で $D_I(q)=\sum_{j=1}^q\bigotimes_{x\in I}e_j$ と表す。
+$I$ の外の点の方向には、成分の配列の長さが $1$ しかない。そのため、$I$ の点の添字だけで成分を並べたものと同じ数の並びになる。例えば $S=\{a,b,c\}$、$I=\{a,b\}$ なら、$D_I(q)$ は $q\times q\times1$ の配列で、成分 $(i,j,1)$ は $i=j$ のとき $1$ である。中身は $\sum_je_j\otimes e_j$、つまり $q$ 次の単位行列である。
 
 </Remark>
 
