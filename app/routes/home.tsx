@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router";
-import { notePath, notes, plainText, type Note } from "~/wiki";
+import { notePath, notes, plainText, type Note } from "~/marginalia";
 import { pageTitle } from "~/site";
 import { MathText } from "~/components/MathText";
 

@@ -1,7 +1,7 @@
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router";
 import { search, searchItems } from "~/lib/search";
-import { notes, plainText } from "~/wiki";
+import { notes, plainText } from "~/marginalia";
 import { MathText } from "./MathText";
 
 const items = searchItems(notes, plainText);

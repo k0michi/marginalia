@@ -3,7 +3,7 @@ import { flushSync } from "react-dom";
 import { createRoot } from "react-dom/client";
 import { MemoryRouter, useNavigate } from "react-router";
 import { noteContent } from "~/content";
-import { getNote } from "~/wiki";
+import { getNote } from "~/marginalia";
 import { CurrentNote } from "./Block";
 import { mdxComponents } from "./mdx";
 import { MathText } from "./MathText";

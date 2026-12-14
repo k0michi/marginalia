@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
-import { blockLabel, isNamed, notePath, type Note } from "~/wiki";
+import { blockLabel, isNamed, notePath, type Note } from "~/marginalia";
 import { MathText } from "./MathText";
 
 type OutlineItem = { id: string; text: string; depth: number; kind?: string };

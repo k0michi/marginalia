@@ -3,7 +3,7 @@
  * and kept in memory; every change goes to both.
  */
 import { useSyncExternalStore } from "react";
-import { idLedger } from "~/wiki";
+import { idLedger } from "~/marginalia";
 import { groupMarks, newMarks, type Grade, type Mark } from "./marks";
 
 /** A mark with its key in the database, to delete it by. */

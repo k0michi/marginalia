@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import type { Note } from "../../wiki/model.ts";
+import type { Note } from "../../marginalia/model.ts";
 import { search, searchItems } from "./search.ts";
 
 const note = (slug: string, title: string, extra: Partial<Note> = {}): Note => ({

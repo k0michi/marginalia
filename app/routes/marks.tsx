@@ -3,7 +3,7 @@ import { Link } from "react-router";
 import { deleteMark, importMarks, useAllMarks, type StoredMark } from "~/lib/markStore";
 import { exportMarks, gradeOf, grades, groupMarks, orphanMarks, parseMarks, type Grade } from "~/lib/marks";
 import { pageTitle } from "~/site";
-import { allBlocks, blockLabel, idLedger, notePath } from "~/wiki";
+import { allBlocks, blockLabel, idLedger, notePath } from "~/marginalia";
 import { MathText } from "~/components/MathText";
 
 export const meta = () => [{ title: pageTitle("評価履歴") }];

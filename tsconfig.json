@@ -1,5 +1,5 @@
 {
-  "include": ["app", "wiki", "scripts", "*.ts", ".react-router/types/**/*"],
+  "include": ["app", "marginalia", "scripts", "*.ts", ".react-router/types/**/*"],
   "compilerOptions": {
     "target": "ES2024",
     "lib": ["DOM", "DOM.Iterable", "ES2024"],

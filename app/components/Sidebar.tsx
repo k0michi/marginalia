@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { NavLink, useLocation } from "react-router";
-import { ancestors, childrenOf, notePath, notes, plainText, type Note } from "~/wiki";
+import { ancestors, childrenOf, notePath, notes, plainText, type Note } from "~/marginalia";
 import { MathText } from "./MathText";
 
 const normalize = (text: string) => text.normalize("NFKC").toLowerCase();

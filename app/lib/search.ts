@@ -1,4 +1,4 @@
-import { blockLabel, isNamed, notePath, type Note } from "../../wiki/model.ts";
+import { blockLabel, isNamed, notePath, type Note } from "../../marginalia/model.ts";
 
 export type SearchItem = {
   key: string;

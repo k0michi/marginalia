@@ -3,11 +3,11 @@ import { mkdir, mkdtemp, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { test } from "node:test";
-import { WikiError } from "./errors.ts";
-import { loadWiki } from "./load.ts";
+import { MarginaliaError } from "./errors.ts";
+import { loadMarginalia } from "./load.ts";
 
 async function fixture(files: Record<string, string>) {
-  const root = await mkdtemp(path.join(tmpdir(), "wiki-"));
+  const root = await mkdtemp(path.join(tmpdir(), "marginalia-"));
   await mkdir(path.join(root, "content", "notes"), { recursive: true });
   for (const [name, source] of Object.entries(files)) {
     await mkdir(path.dirname(path.join(root, "content", name)), { recursive: true });
@@ -20,9 +20,9 @@ const note = (frontmatter: string, body = "") => `---\n${frontmatter}\n---\n\n${
 
 async function problems(files: Record<string, string>) {
   try {
-    await loadWiki(await fixture(files));
+    await loadMarginalia(await fixture(files));
   } catch (error) {
-    if (error instanceof WikiError) return error.problems.map(({ message }) => message);
+    if (error instanceof MarginaliaError) return error.problems.map(({ message }) => message);
     throw error;
   }
   return [];
@@ -40,18 +40,18 @@ test("builds an index with numbering, links and citations", async () => {
     ].join("\n\n")),
     "notes/top.mdx": note("title: 上\nrequires: [土台]", "[[基礎#t]] と [[base]] と [[#top-anchor]]\n\n## Top anchor"),
   });
-  const wiki = await loadWiki(root);
-  const base = wiki.notes.get("base")!;
+  const marginalia = await loadMarginalia(root);
+  const base = marginalia.notes.get("base")!;
   assert.deepEqual(base.blocks.map(({ kind, number }) => [kind, number]),
     [["Definition", 1], ["Proof", undefined], ["Theorem", 2]]);
   assert.deepEqual(base.headings, [{ id: "準備", depth: 2, text: "準備", line: 6 }]);
   assert.deepEqual(base.blocks.map(({ line }) => line), [8, 14, 20]);
   assert.deepEqual(base.citations, ["smith"]);
   assert.deepEqual(base.citationCounts, { smith: 2 });
-  const top = wiki.notes.get("top")!;
+  const top = marginalia.notes.get("top")!;
   assert.deepEqual(top.requires, ["base"]);
   assert.deepEqual(top.links, ["base"]);
-  assert.equal(wiki.resolve("ＢＡＳＥ"), "base");
+  assert.equal(marginalia.resolve("ＢＡＳＥ"), "base");
 });
 
 test("reports every problem", async () => {
@@ -84,7 +84,7 @@ test("imported components are allowed", async () => {
 });
 
 test("folders form a hierarchy", async () => {
-  const wiki = await loadWiki(await fixture({
+  const marginalia = await loadMarginalia(await fixture({
     "notes/algebra/index.mdx": note("title: 代数"),
     "notes/algebra/group.mdx": note("title: 群"),
     "notes/algebra/ring/index.mdx": note("title: 環"),
@@ -92,11 +92,11 @@ test("folders form a hierarchy", async () => {
     "notes/geometry/ideal.mdx": note("title: 理想点", "[[algebra/ring/ideal]] [[group]]"),
     "notes/geometry/index.mdx": note("title: 幾何"),
   }));
-  assert.equal(wiki.notes.get("algebra/ring/ideal")!.parent, "algebra/ring");
-  assert.equal(wiki.notes.get("algebra")!.parent, undefined);
-  assert.equal(wiki.resolve("group"), "algebra/group");
-  assert.equal(wiki.resolve("ideal"), undefined, "a shared last part names no note");
-  assert.deepEqual(wiki.notes.get("geometry/ideal")!.links, ["algebra/ring/ideal", "algebra/group"]);
+  assert.equal(marginalia.notes.get("algebra/ring/ideal")!.parent, "algebra/ring");
+  assert.equal(marginalia.notes.get("algebra")!.parent, undefined);
+  assert.equal(marginalia.resolve("group"), "algebra/group");
+  assert.equal(marginalia.resolve("ideal"), undefined, "a shared last part names no note");
+  assert.deepEqual(marginalia.notes.get("geometry/ideal")!.links, ["algebra/ring/ideal", "algebra/group"]);
 });
 
 test("a folder without its own note is reported", async () => {
@@ -107,15 +107,15 @@ test("a folder without its own note is reported", async () => {
 });
 
 test("terms are defined once and referenced by any of their names", async () => {
-  const wiki = await loadWiki(await fixture({
+  const marginalia = await loadMarginalia(await fixture({
     "notes/a.mdx": note("title: A", '<dfn lt="coprime|互いに素な">互いに素</dfn>と<dfn id="rad">radical</dfn>'),
     "notes/b.mdx": note("title: B", "[=COPRIME=]、[=互いに素な|そう=]、[=?ハッセ原理=]、[=?ハッセ原理=]"),
   }));
-  assert.deepEqual(wiki.notes.get("a")!.terms.map(({ id, names }) => [id, names]),
+  assert.deepEqual(marginalia.notes.get("a")!.terms.map(({ id, names }) => [id, names]),
     [["dfn-互いに素", ["互いに素", "coprime", "互いに素な"]], ["rad", ["radical"]]]);
-  assert.deepEqual(wiki.resolveTerm("Radical"), { slug: "a", id: "rad" });
-  assert.deepEqual(wiki.notes.get("b")!.links, ["a"]);
-  assert.deepEqual(wiki.notes.get("b")!.wanted, ["ハッセ原理"]);
+  assert.deepEqual(marginalia.resolveTerm("Radical"), { slug: "a", id: "rad" });
+  assert.deepEqual(marginalia.notes.get("b")!.links, ["a"]);
+  assert.deepEqual(marginalia.notes.get("b")!.wanted, ["ハッセ原理"]);
 });
 
 test("term problems", async () => {
@@ -131,7 +131,7 @@ test("term problems", async () => {
 });
 
 test("blocks use what they and their proofs link to or take terms from", async () => {
-  const wiki = await loadWiki(await fixture({
+  const marginalia = await loadMarginalia(await fixture({
     "notes/a.mdx": note("title: A", [
       '<Definition id="coprime">\n\n<dfn>互いに素</dfn>\n\n</Definition>',
       '<Theorem id="t">\n\n[=互いに素=]なら\n\n</Theorem>',
@@ -143,7 +143,7 @@ test("blocks use what they and their proofs link to or take terms from", async (
       "[[a#coprime]] outside any block",
     ].join("\n\n")),
   }));
-  const uses = (slug: string) => wiki.notes.get(slug)!.blocks.map(({ id, uses }) => [id, uses ?? []]);
+  const uses = (slug: string) => marginalia.notes.get(slug)!.blocks.map(({ id, uses }) => [id, uses ?? []]);
   assert.deepEqual(uses("a"), [
     ["coprime", []],
     ["t", [{ slug: "a", id: "coprime" }]],
@@ -153,7 +153,7 @@ test("blocks use what they and their proofs link to or take terms from", async (
     ["l", [{ slug: "a", id: "t" }, { slug: "a", id: "coprime" }]],
     [undefined, []],
   ]);
-  assert.deepEqual(wiki.resolveTerm("互いに素"), { slug: "a", id: "dfn-互いに素", block: "coprime" });
+  assert.deepEqual(marginalia.resolveTerm("互いに素"), { slug: "a", id: "dfn-互いに素", block: "coprime" });
 });
 
 test("circular use is reported", async () => {
@@ -164,20 +164,20 @@ test("circular use is reported", async () => {
 });
 
 test("every reference to a block or term is kept with where it comes from", async () => {
-  const wiki = await loadWiki(await fixture({
+  const marginalia = await loadMarginalia(await fixture({
     "notes/a.mdx": note("title: A", [
       '<Definition id="d">\n\n<dfn>素</dfn>と<dfn>素な組</dfn>。[=素=]\n\n</Definition>',
       '<Theorem id="t">\n\n[=素=]と[=素な組=]と[=素=]\n\n</Theorem>',
     ].join("\n\n")),
     "notes/b.mdx": note("title: B", "[=素=]\n\n## 節\n\n[[a#d]] と [[a#dfn-素な組]] と [[a]]"),
   }));
-  assert.deepEqual(wiki.notes.get("a")!.uses, [
+  assert.deepEqual(marginalia.notes.get("a")!.uses, [
     { to: { slug: "a", id: "dfn-素" }, from: "t" },
     { to: { slug: "a", id: "dfn-素な組" }, from: "t" },
     { to: { slug: "a", id: "dfn-素" }, from: "t" },
   ]);
-  assert.deepEqual(wiki.notes.get("a")!.blocks.map(({ uses }) => uses), [undefined, [{ slug: "a", id: "d" }]]);
-  assert.deepEqual(wiki.notes.get("b")!.uses, [
+  assert.deepEqual(marginalia.notes.get("a")!.blocks.map(({ uses }) => uses), [undefined, [{ slug: "a", id: "d" }]]);
+  assert.deepEqual(marginalia.notes.get("b")!.uses, [
     { to: { slug: "a", id: "dfn-素" } },
     { to: { slug: "a", id: "d" }, section: "節" },
     { to: { slug: "a", id: "dfn-素な組" }, section: "節" },
@@ -191,7 +191,7 @@ test("generated ids cannot be linked to", async () => {
 });
 
 test("a proof proves the statement before it or the block it names", async () => {
-  const wiki = await loadWiki(await fixture({
+  const marginalia = await loadMarginalia(await fixture({
     "notes/a.mdx": note("title: A", [
       '<Theorem id="t">\n\nx\n\n</Theorem>',
       '<Definition id="d">\n\n<dfn>点</dfn>\n\n</Definition>',
@@ -199,7 +199,7 @@ test("a proof proves the statement before it or the block it names", async () =>
       '<Proof of="t">\n\n[=点=]\n\n</Proof>',
     ].join("\n\n")),
   }));
-  assert.deepEqual(wiki.notes.get("a")!.blocks[0].uses, [{ slug: "a", id: "d" }]);
+  assert.deepEqual(marginalia.notes.get("a")!.blocks[0].uses, [{ slug: "a", id: "d" }]);
 
   assert.deepEqual(await problems({
     "notes/a.mdx": note("title: A", [
@@ -218,7 +218,7 @@ test("a proof proves the statement before it or the block it names", async () =>
   ]);
 });
 
-test("statements need ids that are unique in the whole wiki", async () => {
+test("statements need ids that are unique in all the notes", async () => {
   assert.deepEqual((await problems({
     "notes/a.mdx": note("title: A", '<Theorem>\n\nx\n\n</Theorem>\n\n<Lemma id="key">\n\ny\n\n</Lemma>\n\n<Example>\n\nz\n\n</Example>'),
     "notes/b.mdx": note("title: B", '<Definition id="key">\n\nw\n\n</Definition>\n\n<Example>\n\nv\n\n</Example>'),
@@ -237,11 +237,11 @@ test("block ids are checked against content/ids.yaml", async () => {
     "No anchor #old in a; it was renamed to #new",
     'New block id "new": run npm run ids to record it in content/ids.yaml',
   ]);
-  const wiki = await loadWiki(await fixture({
+  const marginalia = await loadMarginalia(await fixture({
     "ids.yaml": 'ids: ["old", "new"]\nrenamed: { old: new }\n',
     "notes/a.mdx": note("title: A", theorem("new")),
   }));
-  assert.deepEqual(wiki.index.ids, { renamed: { old: "new" }, retired: [] });
+  assert.deepEqual(marginalia.index.ids, { renamed: { old: "new" }, retired: [] });
 });
 
 test("blocks named by number and definitions outside a Definition are errors", async () => {
@@ -258,7 +258,7 @@ test("blocks named by number and definitions outside a Definition are errors", a
 });
 
 test("lint suggests linking a defined term a block writes without a link", async () => {
-  const { warnings } = await loadWiki(await fixture({
+  const { warnings } = await loadMarginalia(await fixture({
     "notes/a.mdx": note("title: A", [
       "<Definition id=\"q\">", "", "<dfn>質</dfn>と<dfn>割る</dfn>を定める。", "", "</Definition>",
       "", "<Theorem id=\"uses-quality\">", "", "この組の質は大きく、2 は 4 を割る。", "", "</Theorem>",

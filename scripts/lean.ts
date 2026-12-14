@@ -7,10 +7,10 @@
 import { spawn } from "node:child_process";
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { WikiError } from "../wiki/errors.ts";
-import type { LeanExport } from "../wiki/lean.ts";
-import { leanHash, type LeanModule } from "../wiki/leanNotes.ts";
-import { loadWiki } from "../wiki/load.ts";
+import { MarginaliaError } from "../marginalia/errors.ts";
+import type { LeanExport } from "../marginalia/lean.ts";
+import { leanHash, type LeanModule } from "../marginalia/leanNotes.ts";
+import { loadMarginalia } from "../marginalia/load.ts";
 
 const root = process.cwd();
 const leanDir = path.join(root, "lean");
@@ -34,8 +34,8 @@ function lake(args: string[], modules: LeanModule[]) {
 }
 
 try {
-  const wiki = await loadWiki(root, { lean: false });
-  const modules = wiki.leanModules;
+  const marginalia = await loadMarginalia(root, { lean: false });
+  const modules = marginalia.leanModules;
   await rm(path.join(leanDir, "Notes"), { recursive: true, force: true });
   for (const module of modules) {
     const file = path.join(leanDir, module.path);
@@ -55,7 +55,7 @@ try {
     console.log(`Lean checked ${declarations.length} declarations in ${modules.length} notes.`);
   }
 } catch (error) {
-  if (!(error instanceof WikiError)) throw error;
+  if (!(error instanceof MarginaliaError)) throw error;
   console.error(error.message);
   process.exitCode = 1;
 }

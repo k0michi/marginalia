@@ -3,16 +3,16 @@ import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { parse as parseYaml } from "yaml";
 import { analyze, parseNote, type Analysis } from "./analyze.ts";
-import { WikiError, type Problem } from "./errors.ts";
+import { MarginaliaError, type Problem } from "./errors.ts";
 import { checkLedger, follow, readLedger, type CurrentIds, type Ledger } from "./ids.ts";
 import { unlinkedTerms, type LintTerm } from "./lint.ts";
-import { findAnchor, type BlockRef, type LeanDeclaration, type Note, type NoteMeta, type Reference, type Typeset, type WikiIndex } from "./model.ts";
+import { findAnchor, type BlockRef, type LeanDeclaration, type Note, type NoteMeta, type Reference, type Typeset, type MarginaliaIndex } from "./model.ts";
 import { mathProblems } from "./typeset.ts";
 import { readLean } from "./lean.ts";
 import { leanHash, leanModules, type LeanModule } from "./leanNotes.ts";
 
-export type Wiki = {
-  index: WikiIndex;
+export type Marginalia = {
+  index: MarginaliaIndex;
   notes: Map<string, Note>;
   /** KaTeX macros shared by every note. */
   macros: Record<string, string>;
@@ -58,7 +58,7 @@ const normalize = (name: string) => name.normalize("NFKC").trim().toLowerCase();
  * script that updates it. `lean: false` skips reading what Lean checked, for
  * the script that runs Lean.
  */
-export async function loadWiki(root: string, options: { ledger?: boolean; lean?: boolean } = {}): Promise<Wiki> {
+export async function loadMarginalia(root: string, options: { ledger?: boolean; lean?: boolean } = {}): Promise<Marginalia> {
   const paths = contentPaths(root);
   const problems: Problem[] = [];
   const relative = (file: string) => path.relative(root, file);
@@ -124,7 +124,7 @@ export async function loadWiki(root: string, options: { ledger?: boolean; lean?:
     uses: [],
   }]));
 
-  // Every name of a term is defined once in the whole wiki.
+  // Every name of a term is defined once in all the notes.
   const termNames = new Map<string, TermTarget>();
   for (const { slug, file } of sources) {
     for (const term of notes.get(slug)!.terms) {
@@ -173,7 +173,7 @@ export async function loadWiki(root: string, options: { ledger?: boolean; lean?:
     (slug) => notes.get(slug)!.requires,
     (cycle) => ({ file: fileOf.get(cycle[0])!, message: `Prerequisite cycle: ${cycle.join(" → ")}` }),
   ));
-  // Block ids are unique in the whole wiki: progress is stored under the id alone.
+  // Block ids are unique in all the notes: progress is stored under the id alone.
   const blockIds: CurrentIds = new Map();
   for (const { slug, file } of sources) {
     for (const block of notes.get(slug)!.blocks) {
@@ -211,7 +211,7 @@ export async function loadWiki(root: string, options: { ledger?: boolean; lean?:
     }
   }
 
-  if (problems.length > 0) throw new WikiError(problems);
+  if (problems.length > 0) throw new MarginaliaError(problems);
 
   const lintTerms: LintTerm[] = [...notes.values()].flatMap((note) =>
     note.terms.map((term) => ({ key: `${note.slug}#${term.id}`, names: term.names, block: term.block, slug: note.slug })));
@@ -221,7 +221,7 @@ export async function loadWiki(root: string, options: { ledger?: boolean; lean?:
   };
   const warnings = sources.flatMap(({ slug, file, analysis }) => unlinkedTerms(file, slug, analysis, lintTerms, termKey));
 
-  const index: WikiIndex = {
+  const index: MarginaliaIndex = {
     notes: [...notes.values()],
     math,
     bibliography,

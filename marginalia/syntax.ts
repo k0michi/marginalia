@@ -13,11 +13,11 @@
  *   [=?term=]             a term with no definition yet, shown without a link
  */
 
-export type WikiLinkSyntax = { type: "link"; target: string; anchor?: string; text?: string };
+export type NoteLinkSyntax = { type: "link"; target: string; anchor?: string; text?: string };
 export type CitationItem = { key: string; locator?: string };
 export type CitationSyntax = { type: "cite"; items: CitationItem[] };
 export type TermSyntax = { type: "term"; term: string; text?: string; wanted: boolean };
-export type Segment = { type: "text"; value: string } | WikiLinkSyntax | CitationSyntax | TermSyntax;
+export type Segment = { type: "text"; value: string } | NoteLinkSyntax | CitationSyntax | TermSyntax;
 
 const pattern = /\[\[([^[\]\n]+?)\]\]|\[(@[^[\]\n]+)\]|\[=([^=[\]\n]+?)=\]/g;
 const citationItem = /^@([\w.:-]+)\s*(?:,\s*(.+))?$/;
@@ -36,7 +36,7 @@ export function scan(value: string): Segment[] {
   return segments;
 }
 
-function parseLink(body: string): WikiLinkSyntax {
+function parseLink(body: string): NoteLinkSyntax {
   const bar = body.indexOf("|");
   const reference = bar < 0 ? body : body.slice(0, bar);
   const text = bar < 0 ? undefined : body.slice(bar + 1).trim();
@@ -44,7 +44,7 @@ function parseLink(body: string): WikiLinkSyntax {
   const target = (hash < 0 ? reference : reference.slice(0, hash)).trim();
   const anchor = hash < 0 ? undefined : reference.slice(hash + 1).trim();
   if (anchor === "" || text === "" || (!target && anchor === undefined)) {
-    throw new SyntaxError(`Malformed wiki link [[${body}]]`);
+    throw new SyntaxError(`Malformed link [[${body}]]`);
   }
   return { type: "link", target, anchor, text };
 }

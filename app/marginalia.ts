@@ -1,7 +1,7 @@
-import index from "virtual:wiki";
-import { splitMath, type BlockRef, type Note } from "../wiki/model.ts";
+import index from "virtual:marginalia";
+import { splitMath, type BlockRef, type Note } from "../marginalia/model.ts";
 
-export { blockLabel, citationAnchor, isNamed, linkText, notePath, type Block, type BlockRef, type Use, type Note, type Reference } from "../wiki/model.ts";
+export { blockLabel, citationAnchor, isNamed, linkText, notePath, type Block, type BlockRef, type Use, type Note, type Reference } from "../marginalia/model.ts";
 
 /** Math in a title, typeset at build time. A TeX missing from the index throws, so the prerender fails. */
 export function typesetMath(tex: string) {

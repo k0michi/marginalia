@@ -13,7 +13,7 @@ import { visit } from "unist-util-visit";
 import { parse as parseYaml } from "yaml";
 import type { Problem } from "./errors.ts";
 import { blockKinds, isBlockKind, type Block, type Heading, type Term } from "./model.ts";
-import { scan, type CitationItem, type TermSyntax, type WikiLinkSyntax } from "./syntax.ts";
+import { scan, type CitationItem, type TermSyntax, type NoteLinkSyntax } from "./syntax.ts";
 
 /** Markdown extensions used both for indexing and for compiling notes. */
 export const markdownPlugins = [remarkFrontmatter, remarkGfm, remarkMath];
@@ -33,7 +33,7 @@ export type Analysis = {
   frontmatter: unknown;
   headings: Heading[];
   blocks: Block[];
-  links: Owned<Located<WikiLinkSyntax>>[];
+  links: Owned<Located<NoteLinkSyntax>>[];
   citations: Located<CitationItem>[];
   terms: Owned<Term>[];
   termRefs: Owned<Located<TermSyntax>>[];

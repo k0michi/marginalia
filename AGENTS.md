@@ -10,15 +10,15 @@ Marginalia is a personal mathematics wiki. Every feature exists to show how defi
 - Code, comments, the README, commit messages and these guides are in English. Notes are in Japanese.
 - Work in small steps, each committed with a Conventional Commits message (`feat:`, `fix:`, `style:`, `docs:`, `ci:`, `refactor:`, `test:`, `chore:`).
 - Keep the design plain: square corners, Mincho for text and a sans-serif face for navigation and labels, colours from the `light-dark()` tokens in `app/styles.css` so both themes work. Animations go through `--motion-*`, which reduced motion turns off.
-- Broken content must never render quietly. Problems are collected and reported all at once with their file and line (`WikiError`); the build fails and the dev server shows an overlay.
+- Broken content must never render quietly. Problems are collected and reported all at once with their file and line (`MarginaliaError`); the build fails and the dev server shows an overlay.
 - The README covers only setup, commands, deployment and links; how to write notes lives in this guide. When the syntax changes, update the syntax table and the writing guide below and the tests together.
 
 ## Layout
 
 ```
-wiki/       build-time index: syntax.ts scans [[…]], [@…] and [=…=]; analyze.ts reads one note;
-            load.ts builds and validates the whole wiki; remark.ts compiles the syntax into components;
-            vite.ts serves the index as virtual:wiki; model.ts holds the types shared with the app
+marginalia/ build-time index: syntax.ts scans [[…]], [@…] and [=…=]; analyze.ts reads one note;
+            load.ts builds and validates all the notes; remark.ts compiles the syntax into components;
+            vite.ts serves the index as virtual:marginalia; model.ts holds the types shared with the app
 app/        React Router app (prerendered, no server): routes/, components/, lib/, styles.css
 content/    notes/ (MDX), bibliography.yaml, macros.yaml
 ```
@@ -120,14 +120,14 @@ theorem bezout (a b : ℤ) : ∃ x y : ℤ, Int.gcd a b = a * x + b * y := by
 
 Block ids are permanent. Self-assessment kept in the browser is stored under the id alone, so an id that changes or disappears loses it.
 
-- An id is unique in the whole wiki, not just in its note. Make it say what the block is without its note around it: `mason-stothers`, `abc-quality`, `wronskian-nonzero`, not `main-theorem`, `quality` or `lemma-2`. Use lowercase kebab-case English.
+- An id is unique across all the notes, not just in its note. Make it say what the block is without its note around it: `mason-stothers`, `abc-quality`, `wronskian-nonzero`, not `main-theorem`, `quality` or `lemma-2`. Use lowercase kebab-case English.
 - `content/ids.yaml` lists every id ever issued. After adding blocks, run `npm run ids` to append their ids, and commit the file with the notes. The build fails on an id that is not listed.
 - Do not rename or remove an id casually. When one has to go, keep its entry under `ids` and record it under `renamed` (`old-id: new-id`) or `retired`; the site moves stored progress along `renamed`. A renamed or retired id is never used again. The build fails on an id that left the notes without such a record.
 - Never delete or change an entry of `content/ids.yaml`. CI compares it with the previous commit and fails if anything was dropped (`npm run check:ids -- <commit>` runs the same check).
 
 ### Terms
 
-- Define each term once in the whole wiki with `<dfn>`, inside the `Definition` that defines it. Add other forms with `lt`: `<dfn lt="互いに素な">互いに素</dfn>`.
+- Define each term once across all the notes with `<dfn>`, inside the `Definition` that defines it. Add other forms with `lt`: `<dfn lt="互いに素な">互いに素</dfn>`.
 - Reference a term with `[=term=]` or `[=term|shown text=]` where the definition matters, such as in statements and in the step of a proof that uses it, not at every occurrence.
 - Write `[=?term=]` for a term that has no definition yet. It shows which notes are still to be written; change it to `[=term=]` once the term is defined (the build says so).
 

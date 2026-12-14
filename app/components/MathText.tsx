@@ -1,6 +1,6 @@
 import { Fragment } from "react";
-import { typesetMath } from "~/wiki";
-import { splitMath } from "../../wiki/model.ts";
+import { typesetMath } from "~/marginalia";
+import { splitMath } from "../../marginalia/model.ts";
 
 /**
  * A title or link text with its `$…$` typeset; the math was typeset at build

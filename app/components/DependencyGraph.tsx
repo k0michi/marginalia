@@ -2,7 +2,7 @@ import { useMemo, useState, type CSSProperties } from "react";
 import { Link, NavLink } from "react-router";
 import { layeredLayout, smoothPath } from "~/lib/layout";
 import { usePanZoom } from "~/lib/usePanZoom";
-import { allBlocks, blockLabel, notePath, plainText, type Note } from "~/wiki";
+import { allBlocks, blockLabel, notePath, plainText, type Note } from "~/marginalia";
 
 const fontSize = 14;
 const nodeHeight = 30;

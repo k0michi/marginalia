@@ -1,4 +1,4 @@
-import { bibliography, citationAnchor, type Reference } from "~/wiki";
+import { bibliography, citationAnchor, type Reference } from "~/marginalia";
 
 export const referenceAnchor = (key: string) => `ref-${key}`;
 

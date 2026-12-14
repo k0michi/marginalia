@@ -5,8 +5,8 @@
  */
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
-import type { Problem } from "../wiki/errors.ts";
-import { droppedEntries, emptyLedger, parseLedger, type Ledger } from "../wiki/ids.ts";
+import type { Problem } from "../marginalia/errors.ts";
+import { droppedEntries, emptyLedger, parseLedger, type Ledger } from "../marginalia/ids.ts";
 
 const base = process.argv[2];
 const file = "content/ids.yaml";

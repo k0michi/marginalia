@@ -1,6 +1,6 @@
 import { useContext, useRef, useState, type ReactNode } from "react";
 import { useDismiss } from "~/lib/useDismiss";
-import { usagesOf } from "~/wiki";
+import { usagesOf } from "~/marginalia";
 import { CurrentNote } from "./Block";
 import { UsageLinks } from "./Usages";
 

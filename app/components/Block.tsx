@@ -1,8 +1,8 @@
 import { createContext, useContext, type ReactNode } from "react";
-import { blockLabel, blockUsages, getNote, linkText, referencesFrom, type BlockRef } from "~/wiki";
+import { blockLabel, blockUsages, getNote, linkText, referencesFrom, type BlockRef } from "~/marginalia";
 import { MarkButton } from "./MarkButton";
 import { TargetLinks, UsageLinks } from "./Usages";
-import type { BlockKind } from "../../wiki/model.ts";
+import type { BlockKind } from "../../marginalia/model.ts";
 import { MathText } from "./MathText";
 import { leanTokens } from "~/lib/leanSource";
 

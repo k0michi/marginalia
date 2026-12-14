@@ -6,7 +6,7 @@ test("plain text is returned unchanged", () => {
   assert.deepEqual(scan("a [b] c"), [{ type: "text", value: "a [b] c" }]);
 });
 
-test("wiki links", () => {
+test("links", () => {
   assert.deepEqual(scan("see [[radical]]."), [
     { type: "text", value: "see " },
     { type: "link", target: "radical", anchor: undefined, text: undefined },

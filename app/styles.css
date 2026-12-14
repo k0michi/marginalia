@@ -227,7 +227,7 @@ dfn.preview-target { background: var(--highlight); }
 html { scroll-padding-top: 4.5rem; }
 .block:is(:target, .is-target) { outline: 2px solid var(--block-label, var(--link)); outline-offset: 2px; }
 
-.wikilink { text-decoration-thickness: 1px; }
+.note-link { text-decoration-thickness: 1px; }
 .cite { white-space: nowrap; }
 .references { margin-top: 2.5rem; padding-top: .5rem; border-top: 1px solid var(--rule); }
 .references h2 { font-size: 1rem; }

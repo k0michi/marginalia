@@ -3,7 +3,7 @@ import { mkdir, mkdtemp, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { test } from "node:test";
-import { loadWiki } from "./load.ts";
+import { loadMarginalia } from "./load.ts";
 import { splitMath } from "./model.ts";
 import { mathProblems, typeset } from "./typeset.ts";
 
@@ -33,23 +33,23 @@ test("broken math in a title is a problem", () => {
 });
 
 test("the index typesets math in note and block titles and reports errors with their line", async () => {
-  const root = await mkdtemp(path.join(tmpdir(), "wiki-"));
+  const root = await mkdtemp(path.join(tmpdir(), "marginalia-"));
   const notes = path.join(root, "content", "notes");
   await mkdir(notes, { recursive: true });
   await writeFile(path.join(notes, "ring.mdx"), '---\ntitle: $\\mathbb Z$ の環\n---\n\n<Example title="$p=2$">\n\n例。\n\n</Example>\n');
-  const wiki = await loadWiki(root);
-  assert.deepEqual(Object.keys(wiki.index.math).sort(), ["\\mathbb Z", "p=2"]);
+  const marginalia = await loadMarginalia(root);
+  assert.deepEqual(Object.keys(marginalia.index.math).sort(), ["\\mathbb Z", "p=2"]);
 
   await writeFile(path.join(notes, "ring.mdx"), '---\ntitle: 環\n---\n\n<Example title="$\\frac{$">\n\n例。\n\n</Example>\n');
-  await assert.rejects(loadWiki(root), /content\/notes\/ring\.mdx:5: TeX error/);
+  await assert.rejects(loadMarginalia(root), /content\/notes\/ring\.mdx:5: TeX error/);
 });
 
 test("a note with math in its title is named without the dollars too", async () => {
-  const root = await mkdtemp(path.join(tmpdir(), "wiki-"));
+  const root = await mkdtemp(path.join(tmpdir(), "marginalia-"));
   const notes = path.join(root, "content", "notes");
   await mkdir(notes, { recursive: true });
   await writeFile(path.join(notes, "ring.mdx"), "---\ntitle: $p$ 進の環\n---\n\n環。\n");
-  const wiki = await loadWiki(root);
-  assert.equal(wiki.resolve("p 進の環"), "ring");
-  assert.equal(wiki.resolve("$p$ 進の環"), "ring");
+  const marginalia = await loadMarginalia(root);
+  assert.equal(marginalia.resolve("p 進の環"), "ring");
+  assert.equal(marginalia.resolve("$p$ 進の環"), "ring");
 });

@@ -5,8 +5,8 @@ import { Dfn } from "./Dfn";
 import { Cite } from "./References";
 
 /** Rendered from `[[…]]` and, with kind "term", from `[=term=]`. */
-function WikiLink({ to, kind, children }: { to: string; kind?: "term"; children: ReactNode }) {
-  return <Link to={to} className={kind === "term" ? "term-ref" : "wikilink"}>{children}</Link>;
+function NoteLink({ to, kind, children }: { to: string; kind?: "term"; children: ReactNode }) {
+  return <Link to={to} className={kind === "term" ? "term-ref" : "note-link"}>{children}</Link>;
 }
 
 /** Rendered from `[=?term=]`: a term with no definition or page yet. */
@@ -15,4 +15,4 @@ function UndefinedTerm({ children }: { children: ReactNode }) {
 }
 
 /** Components available to every note without importing them. */
-export const mdxComponents = { ...blocks, WikiLink, UndefinedTerm, Cite, Dfn, LeanCode };
+export const mdxComponents = { ...blocks, NoteLink, UndefinedTerm, Cite, Dfn, LeanCode };

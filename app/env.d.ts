@@ -1,4 +1,4 @@
-declare module "virtual:wiki" {
-  const index: import("../wiki/model.ts").WikiIndex;
+declare module "virtual:marginalia" {
+  const index: import("../marginalia/model.ts").MarginaliaIndex;
   export default index;
 }

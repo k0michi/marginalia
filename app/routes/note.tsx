@@ -6,7 +6,7 @@ import { mdxComponents } from "~/components/mdx";
 import { NoteRail } from "~/components/NoteRail";
 import { References, ReferenceText } from "~/components/References";
 import { noteContent, noteFile } from "~/content";
-import { ancestors, backlinks, bibliography, childrenOf, dependents, getNote, notePath, plainText, prerequisites } from "~/wiki";
+import { ancestors, backlinks, bibliography, childrenOf, dependents, getNote, notePath, plainText, prerequisites } from "~/marginalia";
 import type { Route } from "./+types/note";
 import { pageTitle, sourceUrl } from "~/site";
 import { MathText } from "~/components/MathText";

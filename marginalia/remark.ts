@@ -3,20 +3,20 @@ import type { MdxJsxTextElement } from "mdast-util-mdx-jsx";
 import { SKIP, visit } from "unist-util-visit";
 import type { VFile } from "vfile";
 import { analyze } from "./analyze.ts";
-import type { Wiki } from "./load.ts";
+import type { Marginalia } from "./load.ts";
 import { findAnchor, linkText, notePath, splitMath } from "./model.ts";
 import { scan } from "./syntax.ts";
 
 /**
- * Compiles wiki syntax in a note into components:
- * `[[…]]` and `[=term=]` become `<WikiLink to>`, `[=?term=]` becomes
+ * Compiles Marginalia syntax in a note into components:
+ * `[[…]]` and `[=term=]` become `<NoteLink to>`, `[=?term=]` becomes
  * `<UndefinedTerm>` and `[@…]` becomes `<Cite items>`.
  * Headings get ids and numbered blocks get a `number` prop.
  */
-export function remarkWiki({ getWiki, slugOf }: { getWiki: () => Wiki; slugOf: (file: string) => string }) {
+export function remarkMarginalia({ getMarginalia, slugOf }: { getMarginalia: () => Marginalia; slugOf: (file: string) => string }) {
   return (tree: Root, file: VFile) => {
-    const wiki = getWiki();
-    const note = wiki.notes.get(slugOf(file.path));
+    const marginalia = getMarginalia();
+    const note = marginalia.notes.get(slugOf(file.path));
     if (!note) file.fail(`Note is missing from the index: ${file.path}`);
     analyze(tree, file.path);
     const occurrences = new Map<string, number>();
@@ -48,12 +48,12 @@ export function remarkWiki({ getWiki, slugOf }: { getWiki: () => Wiki; slugOf: (
         if (segment.type === "term") {
           const text: PhrasingContent[] = [{ type: "text", value: segment.text ?? segment.term }];
           if (segment.wanted) return element("UndefinedTerm", {}, text);
-          const found = wiki.resolveTerm(segment.term);
+          const found = marginalia.resolveTerm(segment.term);
           if (!found) file.fail(`Undefined term "${segment.term}"`, node);
-          return element("WikiLink", { to: notePath(found.slug, found.id), kind: "term" }, text);
+          return element("NoteLink", { to: notePath(found.slug, found.id), kind: "term" }, text);
         }
-        const slug = segment.target ? wiki.resolve(segment.target) : note.slug;
-        const target = slug && wiki.notes.get(slug);
+        const slug = segment.target ? marginalia.resolve(segment.target) : note.slug;
+        const target = slug && marginalia.notes.get(slug);
         if (!target) file.fail(`Unknown note "${segment.target}"`, node);
         if (segment.anchor !== undefined && !findAnchor(target, segment.anchor)) {
           file.fail(`No anchor #${segment.anchor} in ${target.slug}`, node);
@@ -61,7 +61,7 @@ export function remarkWiki({ getWiki, slugOf }: { getWiki: () => Wiki; slugOf: (
         const children: PhrasingContent[] = segment.text !== undefined
           ? [{ type: "text", value: segment.text }]
           : withMath(linkText(note, target, segment.anchor));
-        return element("WikiLink", { to: notePath(target.slug, segment.anchor) }, children);
+        return element("NoteLink", { to: notePath(target.slug, segment.anchor) }, children);
       });
       parent.children.splice(index, 1, ...replacement);
       return [SKIP, index + replacement.length];

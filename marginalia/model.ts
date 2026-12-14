@@ -107,7 +107,7 @@ export type LeanDeclaration = {
   axioms: string[];
 };
 
-export type WikiIndex = {
+export type MarginaliaIndex = {
   notes: Note[];
   /** Every inline math in a note or block title, by its TeX. */
   math: Record<string, Typeset>;

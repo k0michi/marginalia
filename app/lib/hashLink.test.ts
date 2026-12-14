@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { samePageHash } from "./hashLink.ts";
 
-const here = { origin: "https://wiki.test", pathname: "/notes/tensor/graph-tensor", search: "" };
+const here = { origin: "https://marginalia.test", pathname: "/notes/tensor/graph-tensor", search: "" };
 
 test("a bare hash stays on the page", () => {
   assert.equal(samePageHash("#ref-christandl2019graph", here), "#ref-christandl2019graph");
@@ -11,7 +11,7 @@ test("a bare hash stays on the page", () => {
 test("a path to the current note with a hash stays on the page", () => {
   assert.equal(samePageHash("/notes/tensor/graph-tensor#graph-tensor", here), "#graph-tensor");
   assert.equal(samePageHash("/notes/tensor/graph-tensor/#graph-tensor", here), "#graph-tensor");
-  assert.equal(samePageHash("https://wiki.test/notes/tensor/graph-tensor#graph-tensor", here), "#graph-tensor");
+  assert.equal(samePageHash("https://marginalia.test/notes/tensor/graph-tensor#graph-tensor", here), "#graph-tensor");
 });
 
 test("encoded and plain paths are the same page", () => {

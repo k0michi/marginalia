@@ -15,7 +15,7 @@
     "ids": "node scripts/ids.ts",
     "lint": "node scripts/lint.ts",
     "check:ids": "node scripts/check-ids-history.ts",
-    "test": "node --test \"*.test.ts\" \"wiki/**/*.test.ts\" \"app/**/*.test.ts\""
+    "test": "node --test \"*.test.ts\" \"marginalia/**/*.test.ts\" \"app/**/*.test.ts\""
   },
   "dependencies": {
     "@dagrejs/dagre": "^3.1.5",

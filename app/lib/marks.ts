@@ -2,7 +2,7 @@
  * Self-assessment marks. Every mark is kept as one record, so the history
  * stays and a block shows its latest mark.
  */
-import { follow } from "../../wiki/model.ts";
+import { follow } from "../../marginalia/model.ts";
 
 // Records keep only the value, so the wording can change without touching the history.
 export const grades = [

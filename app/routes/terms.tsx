@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import { notePath, terms, wantedTerms } from "~/wiki";
+import { notePath, terms, wantedTerms } from "~/marginalia";
 import { pageTitle } from "~/site";
 import { MathText } from "~/components/MathText";
 

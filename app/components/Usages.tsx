@@ -1,6 +1,6 @@
 import { Fragment } from "react";
 import { Link } from "react-router";
-import { getNote, linkText, notePath, type BlockRef, type Usage } from "~/wiki";
+import { getNote, linkText, notePath, type BlockRef, type Usage } from "~/marginalia";
 import { MathText } from "./MathText";
 
 /** Links to blocks and terms, named as seen from the note `from`. */

@@ -1,5 +1,5 @@
 import { DependencyGraph, GraphTabs } from "~/components/DependencyGraph";
-import { notes } from "~/wiki";
+import { notes } from "~/marginalia";
 import { pageTitle } from "~/site";
 
 export const meta = () => [{ title: pageTitle("依存グラフ") }];

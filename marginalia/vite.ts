@@ -4,24 +4,24 @@ import rehypeKatex from "rehype-katex";
 import type { VFile } from "vfile";
 import type { Plugin, ViteDevServer } from "vite";
 import { markdownPlugins } from "./analyze.ts";
-import { contentPaths, loadWiki, slugOf, type Wiki } from "./load.ts";
-import { remarkWiki } from "./remark.ts";
+import { contentPaths, loadMarginalia, slugOf, type Marginalia } from "./load.ts";
+import { remarkMarginalia } from "./remark.ts";
 
-const virtualId = "virtual:wiki";
+const virtualId = "virtual:marginalia";
 const resolvedId = `\0${virtualId}`;
 
 /**
- * Builds the wiki index, serves it as `virtual:wiki` and compiles notes.
+ * Builds the index of the notes, serves it as `virtual:marginalia` and compiles notes.
  * In development any change under `content/` rebuilds the index and reloads the page.
  */
-export function wiki({ root = process.cwd() } = {}): Plugin[] {
+export function marginalia({ root = process.cwd() } = {}): Plugin[] {
   const paths = contentPaths(root);
-  let current: Wiki | undefined;
+  let current: Marginalia | undefined;
   let failure: unknown;
   let serving = false;
-  const getWiki = () => {
+  const getMarginalia = () => {
     if (failure) throw failure;
-    if (!current) throw new Error("The wiki index has not been built");
+    if (!current) throw new Error("The index of the notes has not been built");
     return current;
   };
   // rehype-katex reads its options on every run, so macros can be filled in after loading.
@@ -29,7 +29,7 @@ export function wiki({ root = process.cwd() } = {}): Plugin[] {
   // A build fails on broken content; the dev server keeps running and shows the error instead.
   const load = async () => {
     try {
-      current = await loadWiki(root);
+      current = await loadMarginalia(root);
       failure = undefined;
     } catch (error) {
       failure = error;
@@ -41,13 +41,13 @@ export function wiki({ root = process.cwd() } = {}): Plugin[] {
   };
 
   const compiler = mdx({
-    remarkPlugins: [...markdownPlugins, [remarkWiki, { getWiki, slugOf: (file: string) => slugOf(paths.notes, file) }]],
+    remarkPlugins: [...markdownPlugins, [remarkMarginalia, { getMarginalia, slugOf: (file: string) => slugOf(paths.notes, file) }]],
     rehypePlugins: [[rehypeKatex, katex], rehypeFailOnMathErrors],
   });
 
   return [
     {
-      name: "wiki",
+      name: "marginalia",
       enforce: "pre",
       configResolved(config) {
         serving = config.command === "serve";
@@ -59,7 +59,7 @@ export function wiki({ root = process.cwd() } = {}): Plugin[] {
         if (id === virtualId) return resolvedId;
       },
       load(id) {
-        if (id === resolvedId) return `export default ${JSON.stringify(getWiki().index)};`;
+        if (id === resolvedId) return `export default ${JSON.stringify(getMarginalia().index)};`;
       },
       configureServer(server) {
         server.watcher.add(paths.dir);
@@ -67,7 +67,7 @@ export function wiki({ root = process.cwd() } = {}): Plugin[] {
           if (!file.startsWith(paths.dir + path.sep)) return;
           await load();
           invalidateAll(server);
-          if (failure) server.ws.send({ type: "error", err: { message: String((failure as Error).message), stack: "", plugin: "wiki" } });
+          if (failure) server.ws.send({ type: "error", err: { message: String((failure as Error).message), stack: "", plugin: "marginalia" } });
           else server.ws.send({ type: "full-reload" });
         };
         server.watcher.on("add", reload).on("change", reload).on("unlink", reload);
