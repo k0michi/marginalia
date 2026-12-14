@@ -1,0 +1,115 @@
+---
+title: 多項式環
+aliases: [多項式, 代入]
+tags: [代数]
+requires: [可換環]
+---
+
+係数を[=可換環=]にとった多項式全体も、また可換環になる。多項式の変数には、どの可換環の元も代入でき、代入は足し算と掛け算を保つ。そのため、整数係数の多項式として成り立つ等式は、どの可換環でも成り立つ。
+
+以下 $R$ は[=可換環=]とする。
+
+## 多項式環
+
+<Definition id="polynomial-ring" title="多項式環">
+
+$k\ge1$ とし、$X_1,\dots,X_k$ を変数とする。非負整数の組 $\alpha=(\alpha_1,\dots,\alpha_k)$ に対し $X^\alpha=X_1^{\alpha_1}\cdots X_k^{\alpha_k}$ を単項式という。$R$ を係数とする<dfn lt="多項式">多項式</dfn>とは、有限個を除いて $0$ である係数 $c_\alpha\in R$ の族で、$f=\sum_\alpha c_\alpha X^\alpha$ と書く。多項式全体を $R[X_1,\dots,X_k]$ と書き、足し算と掛け算を
+
+$$
+\begin{aligned}
+\sum_\alpha c_\alpha X^\alpha+\sum_\alpha d_\alpha X^\alpha&=\sum_\alpha(c_\alpha+d_\alpha)X^\alpha,\\
+\Bigl(\sum_\alpha c_\alpha X^\alpha\Bigr)\Bigl(\sum_\beta d_\beta X^\beta\Bigr)&=\sum_\gamma\Bigl(\sum_{\alpha+\beta=\gamma}c_\alpha d_\beta\Bigr)X^\gamma
+\end{aligned}
+$$
+
+で定める（$\alpha+\beta$ は成分ごとの和）。これを $R$ 上の<dfn>多項式環</dfn>という。変数が $X_0,X_1,\dots$ と無限個あるときも、各多項式が有限個の変数しか含まないものとして同じように定める。
+
+</Definition>
+
+<Proposition id="polynomial-ring-is-commutative-ring" title="多項式環は可換環">
+
+$R[X_1,\dots,X_k]$ は、$0$ を全ての係数が $0$ の多項式、$1$ を $X^{(0,\dots,0)}$ の係数だけが $1$ の多項式とする[=可換環=]である。
+
+</Proposition>
+
+<Proof>
+
+足し算の規則は、係数ごとに $R$ の規則から従う。掛け算については $f=\sum c_\alpha X^\alpha$、$g=\sum d_\beta X^\beta$、$h=\sum e_\gamma X^\gamma$ とする。
+
+1. 交換法則：$fg$ の $X^\gamma$ の係数 $\sum_{\alpha+\beta=\gamma}c_\alpha d_\beta$ は、$\alpha$ と $\beta$ の役を入れ替えても同じ和である。
+2. 結合法則：$(fg)h$ と $f(gh)$ の $X^\delta$ の係数は、どちらも $\sum_{\alpha+\beta+\gamma=\delta}c_\alpha d_\beta e_\gamma$ である。
+3. 分配法則：$f(g+h)$ の $X^\gamma$ の係数は $\sum_{\alpha+\beta=\gamma}c_\alpha(d_\beta+e_\beta)$ で、$R$ の分配法則により $fg+fh$ の係数と等しい。
+4. $1\cdot f$ の $X^\gamma$ の係数は、$\alpha=(0,\dots,0)$ の項だけが残って $c_\gamma$。
+
+</Proof>
+
+<Proposition id="integer-polynomial-not-zero-divisor" title="整数係数の多項式で整数は零因子でない">
+
+$0$ でない整数 $n$ は、$\mathbb Z[X_1,\dots,X_k]$ の[=零因子=]でない。
+
+</Proposition>
+
+<Proof>
+
+$nf=0$ なら、$f$ の各係数 $c_\alpha$ について $nc_\alpha=0$ が $\mathbb Z$ で成り立つので $c_\alpha=0$。よって $f=0$。
+
+</Proof>
+
+## 代入
+
+<Definition id="polynomial-evaluation" title="代入">
+
+[=環準同型=] $\varphi:R\to S$ と $S$ の元 $s_1,\dots,s_k$ について、多項式 $f=\sum_\alpha c_\alpha X^\alpha\in R[X_1,\dots,X_k]$ の $s=(s_1,\dots,s_k)$ での値を
+
+$$
+f(s)=\sum_\alpha\varphi(c_\alpha)\,s_1^{\alpha_1}\cdots s_k^{\alpha_k}\in S
+$$
+
+で定める。$R=\mathbb Z$ のときは $\varphi$ は [[可換環#integers-initial-ring]] のただ1つの環準同型とする。
+
+</Definition>
+
+<Theorem id="evaluation-is-homomorphism" title="代入は環準同型">
+
+[[#polynomial-evaluation]] の記号の下で、$f\mapsto f(s)$ は[=環準同型=] $R[X_1,\dots,X_k]\to S$ である。
+
+</Theorem>
+
+<Proof>
+
+$s^\alpha=s_1^{\alpha_1}\cdots s_k^{\alpha_k}$ とおく。$S$ は可換なので $s^\alpha s^\beta=s^{\alpha+\beta}$。
+
+1. 足し算：$(f+g)(s)=\sum\varphi(c_\alpha+d_\alpha)s^\alpha=\sum\varphi(c_\alpha)s^\alpha+\sum\varphi(d_\alpha)s^\alpha$。
+2. 掛け算：分配法則で展開して $s^\alpha s^\beta=s^{\alpha+\beta}$ を使うと
+
+$$
+f(s)g(s)=\sum_{\alpha,\beta}\varphi(c_\alpha)\varphi(d_\beta)s^{\alpha+\beta}=\sum_\gamma\varphi\Bigl(\sum_{\alpha+\beta=\gamma}c_\alpha d_\beta\Bigr)s^\gamma=(fg)(s).
+$$
+
+3. $1(s)=\varphi(1)=1$。
+
+</Proof>
+
+<Corollary id="polynomial-identities-hold-everywhere" title="多項式の恒等式はどの環でも成り立つ">
+
+$f,g\in\mathbb Z[X_1,\dots,X_k]$ が多項式として等しく、それぞれが変数と整数から $+$、$-$、$\times$ で組み立てた式で与えられているとする。このとき、どの[=可換環=] $S$ のどの元 $s_1,\dots,s_k$ についても、同じ式を $S$ で計算した値は等しい。
+
+</Corollary>
+
+<Proof>
+
+[[#evaluation-is-homomorphism]] より、式を多項式環で計算してから $s$ を代入した値は、[[可換環#ring-homomorphism-zero-and-negatives]] も合わせて、式の各演算を $S$ で行った値と等しい。$f=g$ なので代入した値も等しい。
+
+</Proof>
+
+<Example id="binomial-in-any-ring" title="二項展開">
+
+$\mathbb Z[X,Y]$ で $(X+Y)^2=X^2+2XY+Y^2$ なので、どの[=可換環=]でも $(a+b)^2=a^2+2ab+b^2$。ここで $2ab$ は $(2\cdot1)ab$ である。同じように、二項定理 $(X+Y)^m=\sum_{i=0}^m\binom mi X^iY^{m-i}$ が $\mathbb Z[X,Y]$ で成り立つので、$(a+b)^m=\sum_{i=0}^m\binom mi a^ib^{m-i}$ もどの可換環でも成り立つ。
+
+</Example>
+
+<Remark title="整数係数に戻して示す">
+
+[[#polynomial-identities-hold-everywhere]] により、ある等式を全ての可換環で示すには、変数を不定元とした整数係数の多項式環で示せば足りる。そこでは [[#integer-polynomial-not-zero-divisor]] により整数で割ることもできる（$nf=ng$ なら $f=g$）。$p\cdot1=0$ となる環では $p$ で割れないが、整数係数で示した等式を代入すればよい。
+
+</Remark>

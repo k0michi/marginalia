@@ -179,6 +179,23 @@ ids:
   - "residues-mod-four"
   - "residues-mod-power-as-digits"
   - "witt-vectors-mod-nine"
+  - "binomial-in-any-ring"
+  - "commutative-ring"
+  - "congruence-modulo-ideal"
+  - "evaluation-is-homomorphism"
+  - "ideal"
+  - "integer-multiple-of-one"
+  - "integer-polynomial-not-zero-divisor"
+  - "integers-initial-ring"
+  - "polynomial-evaluation"
+  - "polynomial-identities-hold-everywhere"
+  - "polynomial-ring"
+  - "polynomial-ring-is-commutative-ring"
+  - "ring-characteristic-p"
+  - "ring-homomorphism"
+  - "ring-homomorphism-zero-and-negatives"
+  - "ring-zero-and-signs"
+  - "zero-divisor"
 
 renamed: {}
 
