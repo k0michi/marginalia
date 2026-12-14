@@ -19,13 +19,13 @@ import { TensorCube } from "~/viz/TensorCube";
 
 <Remark title="基底で表す">
 
-$I$ の外の点の添字は $1$ しかないので、$D_I(q)$ は $I$ の点の添字だけで決まる。$I$ の点だけを見れば、[[tensor-product#iterated-tensor-product|多重テンソル積]]の基底を使って
+$I$ の外の点 $x$ では $V_x=k$ なので、添字 $i_x$ は $1$ しかとらない。そのため $D_I(q)$ の成分の配列は、$I$ の外の点の方向には長さが $1$ しかなく、$I$ の点の添字だけで成分を並べたものと同じ数の並びになる。この並びを[[tensor-product#iterated-tensor-product|多重テンソル積]]の基底で表すと
 
 $$
-D_I(q)=\sum_{j=1}^q\bigotimes_{x\in I}e_j
+\sum_{j=1}^q\bigotimes_{x\in I}e_j
 $$
 
-と表せる。例えば $I=\{a,b\}$ なら $\sum_je_j\otimes e_j$ で、これは $q$ 次の単位行列である。
+である。例えば $S=\{a,b,c\}$、$I=\{a,b\}$ なら、$D_I(q)$ は $q\times q\times1$ の配列で、成分 $(i,j,1)$ は $i=j$ のとき $1$ である。中身は $\sum_je_j\otimes e_j$、つまり $q$ 次の単位行列である。以下、この形で $D_I(q)=\sum_{j=1}^q\bigotimes_{x\in I}e_j$ と表す。
 
 </Remark>
 
