@@ -1,0 +1,116 @@
+---
+title: Frobenius 写像
+aliases: [Fermat の小定理, p 乗写像]
+tags: [数論]
+requires: [合同式, 多項式環, 最大公約数]
+---
+
+素数 $p$ について、$p$ 乗する写像 $a\mapsto a^p$ は、$p$ を法として足し算を保つ：$(a+b)^p\equiv a^p+b^p$。二項係数 $\binom pi$（$0<i<p$）がどれも $p$ の倍数だからである。そこから Fermat の小定理 $a^p\equiv a\pmod p$ と、$p$ 冪の合同式を持ち上げる補題が出る。
+
+以下 $p$ は[=素数=]とする。
+
+## 二項係数と p 乗
+
+<Lemma id="prime-divides-binomial" title="$\binom pi$ は $p$ の倍数">
+
+$1\le i\le p-1$ なら、$p$ は二項係数 $\binom pi$ を[=割る=]。
+
+</Lemma>
+
+<Proof>
+
+$\binom pi\cdot i!\,(p-i)!=p!$ で、$p$ は右辺を割る。$i!\,(p-i)!$ は $1$ 以上 $p-1$ 以下の整数の積で、どの因子も $p$ で割れないので、[[gcd#euclid-lemma]] を繰り返し使うと $p$ は $i!\,(p-i)!$ を割らない。もう一度 [[gcd#euclid-lemma]] を使って、$p$ は $\binom pi$ を割る。
+
+</Proof>
+
+<Proposition id="freshman-dream" title="$p$ を法とする $p$ 乗の和">
+
+[=可換環=] $R$ の元 $a,b$ について $(a+b)^p\equiv a^p+b^p\pmod{pR}$。ここで $pR=\{\,pr: r\in R\,\}$ は $R$ の[=イデアル=]である。
+
+</Proposition>
+
+<Proof>
+
+[[多項式環#binomial-in-any-ring]] より $(a+b)^p=a^p+b^p+\sum_{i=1}^{p-1}\binom pi a^ib^{p-i}$。[[#prime-divides-binomial]] より $\binom pi=pk_i$（$k_i$ は整数）なので、和の各項は $p(k_ia^ib^{p-i})\in pR$。
+
+</Proof>
+
+<Definition id="frobenius-map" title="Frobenius 写像">
+
+[=標数 p=] の[=可換環=] $R$ について、写像 $F:R\to R$、$F(a)=a^p$ を $R$ の <dfn>Frobenius 写像</dfn>という。
+
+</Definition>
+
+<Theorem id="frobenius-is-homomorphism" title="Frobenius 写像は環準同型">
+
+[=標数 p=] の[=可換環=]の [=Frobenius 写像=]は[=環準同型=]である。
+
+</Theorem>
+
+<Proof>
+
+$F(ab)=(ab)^p=a^pb^p$、$F(1)=1$ は交換法則による。足し算：[[#freshman-dream]] より $(a+b)^p-a^p-b^p=pr$（$r\in R$）で、$pr=(p\cdot1)r=0$（$p\cdot1=0$）。
+
+</Proof>
+
+<Theorem id="fermat-little-theorem" title="Fermat の小定理">
+
+どの整数 $a$ についても $a^p\equiv a\pmod p$。
+
+</Theorem>
+
+<Proof>
+
+$a\ge0$ について帰納法で示す。$0^p=0$。$a^p\equiv a$ なら、[[#freshman-dream]] を $R=\mathbb Z$ で使って $(a+1)^p\equiv a^p+1\equiv a+1\pmod p$。$a<0$ なら、$a+kp\ge0$ となる正の整数 $k$ をとると $a\equiv a+kp$ なので、[[合同式#congruence-polynomial]] より $a^p\equiv(a+kp)^p\equiv a+kp\equiv a$。
+
+</Proof>
+
+<Example title="$\mathbb F_p$ と多項式">
+
+[[ベクトル空間#field|体]] $\mathbb F_p$ では、[[#fermat-little-theorem]] により Frobenius 写像は恒等写像である。一方、係数を $\mathbb F_p$ にとった多項式環 $\mathbb F_p[X]$ では $F(X)=X^p\neq X$ で、恒等写像ではない。
+
+</Example>
+
+## 整数係数の多項式
+
+<Proposition id="frobenius-on-integer-polynomials" title="変数の $p$ 乗と多項式の $p$ 乗">
+
+整数係数の多項式 $f\in\mathbb Z[X_1,\dots,X_k]$ について、変数を $p$ 乗した $f(X_1^p,\dots,X_k^p)$ と $f^p$ は $p\,\mathbb Z[X_1,\dots,X_k]$ を法として合同である。
+
+</Proposition>
+
+<Proof>
+
+$f=\sum_\alpha c_\alpha X^\alpha$ とし、$f$ の 0 でない項の個数についての帰納法で示す。
+
+1. 0 項なら両辺 $0$。
+2. 1項 $cX^\alpha$ なら、左辺は $c(X^\alpha)^p$、右辺は $c^p(X^\alpha)^p$ で、[[#fermat-little-theorem]] より $c^p-c=pk$（$k$ は整数）なので差は $pk(X^\alpha)^p$。
+3. $f=g+h$（$g$ は1項、$h$ は項の少ない多項式）なら、[[#freshman-dream]] より $f^p\equiv g^p+h^p$、帰納法の仮定より $g^p+h^p\equiv g(X^p)+h(X^p)=f(X^p)$。
+
+合同は [[可換環#congruence-modulo-ideal]] により推移的に使える。
+
+</Proof>
+
+<Lemma id="power-congruence-lifts" title="合同式の $p$ 冪">
+
+[=可換環=] $R$ の元 $a,b$ が $a\equiv b\pmod{pR}$ を満たすなら、全ての $u\ge0$ について $a^{p^u}\equiv b^{p^u}\pmod{p^{u+1}R}$。
+
+</Lemma>
+
+<Proof>
+
+$u$ についての帰納法。$u=0$ は仮定である。$a^{p^u}=b^{p^u}+p^{u+1}c$（$c\in R$）なら、二項展開で
+
+$$
+a^{p^{u+1}}=\bigl(b^{p^u}+p^{u+1}c\bigr)^p=b^{p^{u+1}}+\sum_{m=1}^{p}\binom pm b^{p^u(p-m)}p^{m(u+1)}c^m.
+$$
+
+$1\le m<p$ の項は $\binom pm$ が $p$ で割り切れる（[[#prime-divides-binomial]]）ので $p^{1+m(u+1)}$ の倍数、$m=p$ の項は $p^{p(u+1)}$ の倍数で、どちらも $p^{u+2}$ の倍数である。
+
+</Proof>
+
+<Remark title="使われる場所">
+
+[[witt-vector|Witt ベクトル]]の演算の係数が整数になることは、[[#frobenius-on-integer-polynomials]] と [[#power-congruence-lifts]] から従う。
+
+</Remark>

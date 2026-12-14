@@ -2,7 +2,7 @@
 title: Witt ベクトル
 aliases: [Witt 環]
 tags: [数論]
-requires: [合同式, b 進展開, 多項式環]
+requires: [b 進展開, Frobenius 写像]
 ---
 
 素数 $p$ を固定し、[=可換環=] $A$ の元を $s$ 個並べた組に、繰り上がりのある足し算と掛け算を入れたもの。$A=\mathbb F_p$ なら、$s$ 個の成分はちょうど $\mathbb Z/p^s\mathbb Z$ の元を表し、足し算は $p^s$ を法とする整数の足し算になる。演算は「ゴースト多項式を保つ」ことで決まり、その係数が整数になることが要である。
@@ -28,24 +28,6 @@ $$
 $w_0(X)=X_0$、$w_1(X)=X_0^p+pX_1$、$w_2(X)=X_0^{p^2}+pX_1^p+p^2X_2$。
 
 </Example>
-
-<Lemma id="power-congruence-lifts" title="合同式の $p$ 冪">
-
-環 $R$ の元 $a,b$ が $a\equiv b\pmod{pR}$ を満たすなら、全ての $u\ge0$ について $a^{p^u}\equiv b^{p^u}\pmod{p^{u+1}R}$。
-
-</Lemma>
-
-<Proof>
-
-$u$ についての帰納法。$u=0$ は仮定である。$a^{p^u}=b^{p^u}+p^{u+1}c$（$c\in R$）なら、二項展開で
-
-$$
-a^{p^{u+1}}=\bigl(b^{p^u}+p^{u+1}c\bigr)^p=b^{p^{u+1}}+\sum_{m=1}^{p}\binom pm b^{p^u(p-m)}p^{m(u+1)}c^m.
-$$
-
-$1\le m<p$ の項は $\binom pm$ が $p$ で割り切れるので $p^{1+m(u+1)}$ の倍数、$m=p$ の項は $p^{p(u+1)}$ の倍数で、どちらも $p^{u+2}$ の倍数である。
-
-</Proof>
 
 <Theorem id="witt-polynomials-integral" title="Witt の多項式">
 
@@ -73,7 +55,7 @@ $j\ge1$ とし、$F_i$（$i<j$）は整数係数とする。全ての変数を $
 
 1. $w_j(X)=\varphi\bigl(w_{j-1}(X)\bigr)+p^jX_j$ なので $w_j(X)\equiv\varphi(w_{j-1}(X))\pmod{p^j}$。$Y$ も同じで、$\varphi$ は $\star$ を保つから $C_j\equiv\varphi(C_{j-1})\pmod{p^j}$。
 2. $C_{j-1}=\sum_{i<j}p^iF_i^{p^{j-1-i}}$ に $\varphi$ を掛けると $\varphi(C_{j-1})=\sum_{i<j}p^i\varphi(F_i)^{p^{j-1-i}}$。
-3. 整数係数の多項式 $F$ について $\varphi(F)\equiv F^p\pmod p$（$p$ を法として $(f+g)^p\equiv f^p+g^p$、整数 $c$ について $c^p\equiv c$）。[[#power-congruence-lifts]] を $u=j-1-i$ で使うと $\varphi(F_i)^{p^{j-1-i}}\equiv F_i^{p^{j-i}}\pmod{p^{j-i}}$ で、$p^i$ を掛けて $p^i\varphi(F_i)^{p^{j-1-i}}\equiv p^iF_i^{p^{j-i}}\pmod{p^j}$。
+3. 整数係数の多項式 $F$ について $\varphi(F)\equiv F^p\pmod p$（[[frobenius#frobenius-on-integer-polynomials]]）。[[frobenius#power-congruence-lifts]] を $u=j-1-i$ で使うと $\varphi(F_i)^{p^{j-1-i}}\equiv F_i^{p^{j-i}}\pmod{p^{j-i}}$ で、$p^i$ を掛けて $p^i\varphi(F_i)^{p^{j-1-i}}\equiv p^iF_i^{p^{j-i}}\pmod{p^j}$。
 
 1〜3 より $C_j-\sum_{i<j}p^iF_i^{p^{j-i}}\equiv C_j-\varphi(C_{j-1})\equiv0\pmod{p^j}$ で、$F_j$ は整数係数である。
 

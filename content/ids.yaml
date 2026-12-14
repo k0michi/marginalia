@@ -196,6 +196,13 @@ ids:
   - "ring-homomorphism-zero-and-negatives"
   - "ring-zero-and-signs"
   - "zero-divisor"
+  - "euclid-lemma"
+  - "fermat-little-theorem"
+  - "freshman-dream"
+  - "frobenius-is-homomorphism"
+  - "frobenius-map"
+  - "frobenius-on-integer-polynomials"
+  - "prime-divides-binomial"
 
 renamed: {}
 
