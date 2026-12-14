@@ -39,6 +39,12 @@ export type Analysis = {
   termRefs: Owned<Located<TermSyntax>>[];
   /** Text outside links, term references and math, for checks over the wording. */
   prose: Owned<Located<{ text: string }>>[];
+  /**
+   * Lean code written in ```lean fences, in order. `block` is the id of the
+   * block it formalizes: the block it is in, or for a proof the block proved.
+   * `line` is the line of its first line of code.
+   */
+  lean: { code: string; line: number; block?: string }[];
   problems: Problem[];
 };
 
@@ -55,7 +61,7 @@ const blockId = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
  * `example-4`, so that the blocks using it can be linked back to.
  */
 export function analyze(tree: Root, file: string): Analysis {
-  const analysis: Analysis = { frontmatter: {}, headings: [], blocks: [], links: [], citations: [], terms: [], termRefs: [], prose: [], problems: [] };
+  const analysis: Analysis = { frontmatter: {}, headings: [], blocks: [], links: [], citations: [], terms: [], termRefs: [], prose: [], lean: [], problems: [] };
   const report = (message: string, line?: number) => analysis.problems.push({ file, line, message });
   const slugger = new GithubSlugger();
   const defined = new Set<string>();
@@ -65,6 +71,8 @@ export function analyze(tree: Root, file: string): Analysis {
   const ownerOf = new Map<Node, number>();
   // The kind of the innermost block each node is in, proofs included.
   const kindOf = new Map<Node, Block["kind"]>();
+  // The innermost block each node is in.
+  const blockOf = new Map<Node, Block>();
   let statement: number | undefined;
   let section: string | undefined;
 
@@ -74,7 +82,19 @@ export function analyze(tree: Root, file: string): Analysis {
     if (owner !== undefined) ownerOf.set(node, owner);
     const kind = parent && kindOf.get(parent);
     if (kind !== undefined) kindOf.set(node, kind);
+    const inBlock = parent && blockOf.get(parent);
+    if (inBlock !== undefined) blockOf.set(node, inBlock);
     switch (node.type) {
+      case "code": {
+        if (node.lang !== "lean") break;
+        const target = inBlock?.kind === "Proof" ? inBlock.proves : inBlock?.id;
+        if (inBlock && (target === undefined || (inBlock.kind !== "Proof" && inBlock.generated))) {
+          report("Lean code in a block formalizes it, so the block needs an id", line);
+          break;
+        }
+        analysis.lean.push({ code: node.value, line: (line ?? 0) + 1, block: target });
+        break;
+      }
       case "yaml":
         try {
           analysis.frontmatter = parseYaml(node.value) ?? {};
@@ -113,6 +133,7 @@ export function analyze(tree: Root, file: string): Analysis {
         }
         const block = readBlock(node, node.name, report);
         kindOf.set(node, block.kind);
+        blockOf.set(node, block);
         if (needsId.has(block.kind) && block.id === undefined) report(`<${block.kind}> needs an id`, line);
         if (blockKinds[block.kind].numbered) {
           block.number = ++counter;
@@ -126,7 +147,17 @@ export function analyze(tree: Root, file: string): Analysis {
           ownerOf.set(node, statement);
         } else {
           const proved = provedBy(block, statement, analysis.blocks, report);
-          if (proved !== undefined) ownerOf.set(node, proved);
+          if (proved !== undefined) {
+            ownerOf.set(node, proved);
+            block.proves = analysis.blocks[proved].id;
+            node.attributes.push({ type: "mdxJsxAttribute", name: "proves", value: block.proves! });
+          }
+          // A proof in Lean is the Lean code; its explanation goes in comments, which are checked along with it.
+          const children = node.children as Node[];
+          const isLean = (child: Node) => child.type === "code" && (child as { lang?: string }).lang === "lean";
+          if (children.some(isLean) && !children.every(isLean)) {
+            report("A <Proof> with Lean code holds only Lean code: explain the steps in Lean comments", line);
+          }
         }
         analysis.blocks.push(block);
         break;

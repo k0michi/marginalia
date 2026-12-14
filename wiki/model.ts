@@ -40,6 +40,8 @@ export type Block = {
   number?: number;
   title?: string;
   of?: string;
+  /** For a proof, the id of the block it proves, named by `of` or right before it. */
+  proves?: string;
   line?: number;
   uses?: BlockRef[];
 };
@@ -96,7 +98,12 @@ export type Note = NoteMeta & {
 export type Typeset = { html: string; plain: string };
 
 /** A Lean declaration that formalizes a block, as `lean/` exports it. */
-export type LeanDeclaration = { name: string; kind: string; statement: string; axioms: string[] };
+export type LeanDeclaration = {
+  name: string;
+  kind: string;
+  statement: string;
+  axioms: string[];
+};
 
 export type WikiIndex = {
   notes: Note[];

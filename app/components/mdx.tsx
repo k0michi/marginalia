@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router";
-import { blocks } from "./Block";
+import { blocks, LeanCode } from "./Block";
 import { Dfn } from "./Dfn";
 import { Cite } from "./References";
 
@@ -15,4 +15,4 @@ function UndefinedTerm({ children }: { children: ReactNode }) {
 }
 
 /** Components available to every note without importing them. */
-export const mdxComponents = { ...blocks, WikiLink, UndefinedTerm, Cite, Dfn };
+export const mdxComponents = { ...blocks, WikiLink, UndefinedTerm, Cite, Dfn, LeanCode };

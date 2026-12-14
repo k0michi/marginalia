@@ -9,6 +9,7 @@ import { unlinkedTerms, type LintTerm } from "./lint.ts";
 import { findAnchor, type BlockRef, type Note, type NoteMeta, type Reference, type Typeset, type WikiIndex } from "./model.ts";
 import { mathProblems } from "./typeset.ts";
 import { readLean } from "./lean.ts";
+import { leanHash, leanModules, type LeanModule } from "./leanNotes.ts";
 
 export type Wiki = {
   index: WikiIndex;
@@ -21,6 +22,8 @@ export type Wiki = {
   resolveTerm(name: string): TermTarget | undefined;
   /** Suggestions that need judgement and do not fail the build; `npm run lint` lists them. */
   warnings: Problem[];
+  /** The Lean modules made from the notes' Lean code, for `npm run lean`. */
+  leanModules: LeanModule[];
 };
 
 /** Where a term is defined: its anchor and the block it is defined in, if any. */
@@ -52,9 +55,10 @@ const normalize = (name: string) => name.normalize("NFKC").trim().toLowerCase();
 /** Reads every note, builds the index and reports all problems at once. */
 /**
  * `ledger: false` skips comparing block ids with content/ids.yaml, for the
- * script that updates it.
+ * script that updates it. `lean: false` skips reading what Lean checked, for
+ * the script that runs Lean.
  */
-export async function loadWiki(root: string, options: { ledger?: boolean } = {}): Promise<Wiki> {
+export async function loadWiki(root: string, options: { ledger?: boolean; lean?: boolean } = {}): Promise<Wiki> {
   const paths = contentPaths(root);
   const problems: Problem[] = [];
   const relative = (file: string) => path.relative(root, file);
@@ -191,7 +195,9 @@ export async function loadWiki(root: string, options: { ledger?: boolean } = {})
     }
   }
   if (ledger && options.ledger !== false) problems.push(...checkLedger(ledger, blockIds, relative(paths.ids)));
-  const lean = readLean(paths.lean, relative(paths.lean), blockIds, problems);
+  const modules = leanModules(sources.map(({ slug, file, analysis }) =>
+    ({ slug, file, requires: notes.get(slug)!.requires, fences: analysis.lean })), problems);
+  const lean = readLean(paths.lean, relative(paths.lean), blockIds, problems, modules.length > 0 && options.lean !== false ? leanHash(modules) : undefined);
 
   // Note and block titles may contain inline math, typeset here so that a TeX error fails the build.
   const math: Record<string, Typeset> = {};
@@ -221,7 +227,7 @@ export async function loadWiki(root: string, options: { ledger?: boolean } = {})
     bibliography,
     ids: { renamed: ledger?.renamed ?? {}, retired: ledger?.retired ?? [] },
   };
-  return { index, notes, macros, resolve, resolveTerm, warnings };
+  return { index, notes, macros, resolve, resolveTerm, warnings, leanModules: modules };
 }
 
 function analyzeFile(source: string, file: string): Analysis {
@@ -230,7 +236,7 @@ function analyzeFile(source: string, file: string): Analysis {
   } catch (error) {
     const { message, line } = error as Error & { line?: number };
     return {
-      frontmatter: {}, headings: [], blocks: [], links: [], citations: [], terms: [], termRefs: [], prose: [],
+      frontmatter: {}, headings: [], blocks: [], links: [], citations: [], terms: [], termRefs: [], prose: [], lean: [],
       problems: [{ file, line, message }],
     };
   }

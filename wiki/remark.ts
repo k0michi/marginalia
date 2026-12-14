@@ -21,6 +21,13 @@ export function remarkWiki({ getWiki, slugOf }: { getWiki: () => Wiki; slugOf: (
     analyze(tree, file.path);
     const occurrences = new Map<string, number>();
 
+    // Lean code is shown by <LeanCode>, which sets its comments apart.
+    visit(tree, "code", (node, index, parent) => {
+      if (node.lang !== "lean" || !parent || index === undefined) return;
+      const flow = { type: "mdxJsxFlowElement", name: "LeanCode", attributes: [{ type: "mdxJsxAttribute", name: "source", value: node.value }], children: [] };
+      parent.children.splice(index, 1, flow as unknown as typeof node);
+    });
+
     visit(tree, "text", (node, index, parent) => {
       if (!parent || index === undefined) return;
       const segments = scan(node.value);

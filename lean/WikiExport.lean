@@ -1,4 +1,4 @@
-import Marginalia
+import Notes
 import Marginalia.Export
 
-#export_wiki "build/wiki.json"
+#export_wiki "build/declarations.json"

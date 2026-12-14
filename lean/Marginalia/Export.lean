@@ -4,8 +4,8 @@ import Marginalia.Attr
 `#export_wiki "path"` writes, as JSON, every imported declaration tagged
 `@[wiki "id"]`: the block id, the declaration's name, its statement and the
 axioms it depends on. It runs in the ordinary elaborator, so statements are
-printed with their usual notation. The wiki build reads the file to show each
-block's Lean statement and fails on a proof that rests on `sorryAx`.
+printed with their usual notation. The wiki build fails on a proof that rests
+on `sorryAx`.
 -/
 
 open Lean Elab Command Meta
