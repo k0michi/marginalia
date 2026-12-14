@@ -1,0 +1,97 @@
+---
+title: Teichmüller 代表元
+aliases: [Teichmüller 展開]
+tags: [数論]
+requires: [Frobenius 写像, b 進展開]
+---
+
+$p^s$ を法とする整数を $p$ 進の桁で書くとき、桁 $0,1,\dots,p-1$ の代わりに、$p$ 乗しても変わらない代表を使う書き方。この代表は掛け算を保つ。桁を替えても、$p^s$ を法とする整数はやはりただ1通りに書ける。
+
+以下 $p$ は[=素数=]、$s\ge1$ は整数とする。
+
+<Definition id="teichmuller-representative" title="Teichmüller 代表元">
+
+整数 $a$ について、[=剰余類=] $\tau_s(a)=\bigl[a^{p^{s-1}}\bigr]_{p^s}\in\mathbb Z/p^s\mathbb Z$ を $a$ の $p^s$ を法とする <dfn lt="Teichmüller 代表">Teichmüller 代表元</dfn>という。
+
+</Definition>
+
+<Proposition id="teichmuller-properties" title="Teichmüller 代表元の性質">
+
+整数 $a,b$ について
+
+1. $a\equiv b\pmod p$ なら $\tau_s(a)=\tau_s(b)$。
+2. $\tau_s(a)\equiv a\pmod p$。つまり $\tau_s(a)$ の代表は $a$ と $p$ を法として[=合同=]である。
+3. $\tau_s(a)^p=\tau_s(a)$。
+4. $\tau_s(ab)=\tau_s(a)\tau_s(b)$。
+5. $\mathbb Z/p^s\mathbb Z$ の元 $x$ で $x^p=x$ かつ $x$ の代表が $a$ と $p$ を法として合同なものは、$\tau_s(a)$ だけである。
+
+</Proposition>
+
+<Proof>
+
+まず、全ての $k\ge0$ について $a^{p^k}\equiv a\pmod p$ である。$k=0$ は明らかで、$a^{p^{k+1}}=(a^{p^k})^p\equiv a^{p^k}\equiv a$（[[Frobenius 写像#fermat-little-theorem]]）。
+
+1. [[Frobenius 写像#power-congruence-lifts]] を $R=\mathbb Z$、$u=s-1$ で使うと $a^{p^{s-1}}\equiv b^{p^{s-1}}\pmod{p^s}$。
+2. 上の事実の $k=s-1$ の場合である。
+3. $a^p\equiv a\pmod p$ に [[Frobenius 写像#power-congruence-lifts]] を $u=s-1$ で使うと $(a^p)^{p^{s-1}}\equiv a^{p^{s-1}}\pmod{p^s}$。左辺は $(a^{p^{s-1}})^p$ である。
+4. $(ab)^{p^{s-1}}=a^{p^{s-1}}b^{p^{s-1}}$。
+5. $x=[m]_{p^s}$、$m^p\equiv m\pmod{p^s}$、$m\equiv a\pmod p$ とする。[[合同式#congruence-polynomial]] を繰り返し使うと $m^{p^{k+1}}=(m^{p^k})^p\equiv m^p\equiv m$ となり、帰納法で $m^{p^{s-1}}\equiv m\pmod{p^s}$。一方 1 と同じく $m^{p^{s-1}}\equiv a^{p^{s-1}}\pmod{p^s}$。よって $x=[m]_{p^s}=\tau_s(a)$。3 と 2 より $\tau_s(a)$ 自身はこの条件を満たす。
+
+</Proof>
+
+<Example id="teichmuller-mod-nine" title="$p=3$、$s=2$">
+
+$\tau_2(0)=0$、$\tau_2(1)=1$、$\tau_2(2)=[2^3]_9=8$。$8^3=512=56\cdot9+8$ なので確かに $8^3\equiv8\pmod 9$ で、$8\equiv2\pmod3$。$\mathbb Z/9\mathbb Z$ で $x^3=x$ を満たすのは $0,1,8$ の3つで、$3$ を法として $0,1,2$ に1つずつ対応する。
+
+</Example>
+
+<Lemma id="teichmuller-levels" title="法を下げても同じ">
+
+$s\ge2$ なら、$\tau_s(a)$ の代表は $p^{s-1}$ を法として $\tau_{s-1}(a)$ に属する。
+
+</Lemma>
+
+<Proof>
+
+$a^p\equiv a\pmod p$ に [[Frobenius 写像#power-congruence-lifts]] を $u=s-2$ で使うと $a^{p^{s-1}}\equiv a^{p^{s-2}}\pmod{p^{s-1}}$。
+
+</Proof>
+
+<Theorem id="teichmuller-expansion" title="Teichmüller 展開">
+
+どの整数 $n$ にも、$0\le x_i<p$ の組 $(x_0,\dots,x_{s-1})$ で
+
+$$
+[n]_{p^s}=\sum_{i=0}^{s-1}\tau_s(x_i)\,p^i
+$$
+
+となるものがただ1つある。
+
+</Theorem>
+
+<Proof>
+
+$s$ についての帰納法。$s=1$ では $\tau_1(x)=[x]_p$ なので、$x_0$ は $n$ を $p$ で割った余りだけである（[[合同式#congruent-to-remainder]]）。
+
+$s\ge2$ とする。$t_i$ を $\tau_s(x_i)$ の代表とする。
+
+1. $x_0$ は決まる：右辺を $p$ を法としてみると、[[#teichmuller-properties]] の 2 より $n\equiv t_0\equiv x_0\pmod p$ なので、$x_0$ は $n$ を $p$ で割った余りでなければならない。逆にこの $x_0$ をとると、$t_0\equiv n\pmod p$ なので $n-t_0=pn'$ となる整数 $n'$ がある。
+2. 残りの条件 $pn'\equiv\sum_{i\ge1}t_ip^i\pmod{p^s}$ は、両辺を $p$ で割って $n'\equiv\sum_{i=1}^{s-1}t_ip^{i-1}\pmod{p^{s-1}}$ と同値である（$p^s$ が $p(n'-y)$ を割ることと $p^{s-1}$ が $n'-y$ を割ることは同値）。
+3. [[#teichmuller-levels]] より $t_i$ は $p^{s-1}$ を法として $\tau_{s-1}(x_i)$ に属するので、2 の条件は $[n']_{p^{s-1}}=\sum_{i=1}^{s-1}\tau_{s-1}(x_i)p^{i-1}$ である。帰納法の仮定により、これを満たす $(x_1,\dots,x_{s-1})$ はただ1つある。
+
+$n'$ は $x_0$ から決まるので、組 $(x_0,\dots,x_{s-1})$ はただ1つである。
+
+</Proof>
+
+<Example id="teichmuller-expansion-mod-nine" title="$\mathbb Z/9\mathbb Z$ の Teichmüller 展開">
+
+$p=3$、$s=2$ で $\tau_2(x_0)+3\tau_2(x_1)$ を計算する（[[#teichmuller-mod-nine]]）。$3\tau_2(x_1)$ は $x_1=0,1,2$ で $0,3,24\equiv6$ である。
+
+| $n$ | $0$ | $1$ | $2$ | $3$ | $4$ | $5$ | $6$ | $7$ | $8$ |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| $(x_0,x_1)$ | $(0,0)$ | $(1,0)$ | $(2,1)$ | $(0,1)$ | $(1,1)$ | $(2,2)$ | $(0,2)$ | $(1,2)$ | $(2,0)$ |
+| 3 進の桁 | $(0,0)$ | $(1,0)$ | $(2,0)$ | $(0,1)$ | $(1,1)$ | $(2,1)$ | $(0,2)$ | $(1,2)$ | $(2,2)$ |
+
+例えば $2\equiv8+3\cdot1$、$5\equiv8+6$ である。第 $0$ 桁はどちらの書き方でも $n$ を $3$ で割った余りだが、第 $1$ 桁は $x_0=2$ のところでずれる。
+
+</Example>

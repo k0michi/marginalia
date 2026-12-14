@@ -203,6 +203,18 @@ ids:
   - "frobenius-map"
   - "frobenius-on-integer-polynomials"
   - "prime-divides-binomial"
+  - "geometric-series-p-adic"
+  - "minus-one-p-adic"
+  - "p-adic-integers"
+  - "p-adic-integers-as-digits"
+  - "p-adic-integers-ring"
+  - "reduction-mod-prime-power"
+  - "teichmuller-expansion"
+  - "teichmuller-expansion-mod-nine"
+  - "teichmuller-levels"
+  - "teichmuller-mod-nine"
+  - "teichmuller-properties"
+  - "teichmuller-representative"
 
 renamed: {}
 

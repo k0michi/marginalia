@@ -2,7 +2,7 @@
 title: Witt ベクトル
 aliases: [Witt 環]
 tags: [数論]
-requires: [b 進展開, Frobenius 写像]
+requires: [Frobenius 写像, p 進整数, Teichmüller 代表元]
 ---
 
 素数 $p$ を固定し、[=可換環=] $A$ の元を $s$ 個並べた組に、繰り上がりのある足し算と掛け算を入れたもの。$A=\mathbb F_p$ なら、$s$ 個の成分はちょうど $\mathbb Z/p^s\mathbb Z$ の元を表し、足し算は $p^s$ を法とする整数の足し算になる。演算は「ゴースト多項式を保つ」ことで決まり、その係数が整数になることが要である。
@@ -122,7 +122,7 @@ $W_s(A)$ は零元 $(0,\dots,0)$、単位元 $(1,0,\dots,0)$ の[=可換環=]で
 
 <Proof>
 
-[@rabinoff2014witt, Remark 2.9, Theorem 2.13] より、成分が無限に続く Witt ベクトルの環 $W(\mathbb F_p)$ は[=?p 進整数=]の環 $\mathbb Z_p$ と同型で、同型は $x\mapsto\sum_{n\ge0}\tau(x_n)p^n$（$\tau$ は Teichmüller 代表元）である。$\mathbb F_p$ では $x\mapsto x^p$ が恒等写像なので、Theorem 2.13 の式の $p^n$ 乗根はとらなくてよい。
+[@rabinoff2014witt, Remark 2.9, Theorem 2.13] より、成分が無限に続く Witt ベクトルの環 $W(\mathbb F_p)$ は [=p 進整数=]の環 $\mathbb Z_p$ と同型で、同型は $x\mapsto\sum_{n\ge0}\tau(x_n)p^n$ である。ここで $\tau:\mathbb F_p\to\mathbb Z_p$ は掛け算を保ち、$\tau(x)$ は $p$ を法として $x$ に合同である [@rabinoff2014witt, Theorem 1.2]。すると $\tau(x)^p=\tau(x^p)=\tau(x)$ なので、$p^s$ を法とした $\tau(x)$ は [[teichmuller#teichmuller-properties]] の 5 により [=Teichmüller 代表元=] $\tau_s(x)$ である。$\mathbb F_p$ では $x\mapsto x^p$ が恒等写像なので、Theorem 2.13 の式の $p^n$ 乗根はとらなくてよい。
 
 最初の $s$ 成分をとる写像 $W(\mathbb F_p)\to W_s(\mathbb F_p)$ は全射な環準同型である [@rabinoff2014witt, Corollary 2.15]。その核は第 $0$ から第 $s-1$ 成分が $0$ のベクトルで、上の同型で $\sum_{n\ge s}\tau(x_n)p^n$ の全体、つまり $p^s\mathbb Z_p$ に移る。よって $W_s(\mathbb F_p)\cong\mathbb Z_p/p^s\mathbb Z_p\cong\mathbb Z/p^s\mathbb Z$ で、$\mathbb Z$ からの環準同型はただ1つなので（[[可換環#integers-initial-ring]]）、これは $n\mapsto n\cdot1$ である。
 
@@ -155,6 +155,6 @@ $$
 \end{aligned}
 $$
 
-[[#witt-vectors-over-fp]] の対応で、1行目は $2\equiv(2,1)$、2行目は $(2,0)=-1\equiv8\pmod 9$ を表す。$2$ と $8$ の [[b 進展開|3 進展開]]の[=桁=]はそれぞれ $(2,0)$、$(2,2)$ なので、$p=3$ では Witt ベクトルの成分は桁と一致しない。一方、第 $0$ 成分は $S_0=X_0+Y_0$ なので $n\cdot1$ では $n$ を $3$ で割った余りになり、第 $0$ 桁と同じである。
+[[#witt-vectors-over-fp]] の対応で、1行目は $2\equiv(2,1)$、2行目は $(2,0)=-1\equiv8\pmod 9$ を表す。$2$ と $8$ の [[b 進展開|3 進展開]]の[=桁=]はそれぞれ $(2,0)$、$(2,2)$ なので、$p=3$ では Witt ベクトルの成分は桁と一致しない。一方、第 $0$ 成分は $S_0=X_0+Y_0$ なので $n\cdot1$ では $n$ を $3$ で割った余りになり、第 $0$ 桁と同じである。[[teichmuller#teichmuller-expansion-mod-nine]] の Teichmüller 展開では $2$ は $(2,1)$、$8$ は $(2,0)$ で、Witt ベクトルの成分と一致する。[[#witt-vectors-over-fp]] の証明の同型が Teichmüller 代表元で書かれているからである。
 
 </Example>
