@@ -107,8 +107,6 @@ export type LeanDeclaration = {
 
 export type WikiIndex = {
   notes: Note[];
-  /** The Lean declaration that formalizes each block, by block id. */
-  lean: Record<string, LeanDeclaration>;
   /** Every inline math in a note or block title, by its TeX. */
   math: Record<string, Typeset>;
   bibliography: Record<string, Reference>;

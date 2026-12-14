@@ -19,7 +19,6 @@ export const byTitle = (a: Note, b: Note) => plainText(a.title).localeCompare(pl
 export const notes = [...index.notes].sort(byTitle);
 export const bibliography = index.bibliography;
 /** The Lean declaration that formalizes a block, if any. */
-export const leanOf = (id: string) => (Object.hasOwn(index.lean, id) ? index.lean[id] : undefined);
 /** Renamed and retired block ids, for stored marks to follow. */
 export const idLedger = index.ids;
 

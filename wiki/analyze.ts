@@ -150,7 +150,6 @@ export function analyze(tree: Root, file: string): Analysis {
           if (proved !== undefined) {
             ownerOf.set(node, proved);
             block.proves = analysis.blocks[proved].id;
-            node.attributes.push({ type: "mdxJsxAttribute", name: "proves", value: block.proves! });
           }
           // A proof in Lean is the Lean code; its explanation goes in comments, which are checked along with it.
           const children = node.children as Node[];

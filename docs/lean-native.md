@@ -62,8 +62,9 @@ theorem ModEq.add_mul {n a a' b b' : ℤ} (ha : a ≡ a' [mod n]) (hb : b ≡ b'
   now (Lean has not checked the current text), when a proof rests on `sorryAx`,
   or when a declaration names a block that does not exist.
 - A `Proof` with Lean code holds only Lean code; the build fails on prose
-  beside it. The site shows the code with its comments set apart and marks the
-  proof "Lean で検証済み".
+  beside it. The site shows the code with its comments set apart. It does not
+  mark proofs as checked: the site is never built from Lean code that Lean has
+  not accepted, so every Lean proof shown is checked.
 - The generated modules and the export are not committed. In CI the workflow
   installs elan, fetches Mathlib's cache (`lake exe cache get`), and runs
   `npm run lean` before the other checks.

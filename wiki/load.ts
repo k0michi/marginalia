@@ -197,7 +197,7 @@ export async function loadWiki(root: string, options: { ledger?: boolean; lean?:
   if (ledger && options.ledger !== false) problems.push(...checkLedger(ledger, blockIds, relative(paths.ids)));
   const modules = leanModules(sources.map(({ slug, file, analysis }) =>
     ({ slug, file, requires: notes.get(slug)!.requires, fences: analysis.lean })), problems);
-  const lean = readLean(paths.lean, relative(paths.lean), blockIds, problems, modules.length > 0 && options.lean !== false ? leanHash(modules) : undefined);
+  readLean(paths.lean, relative(paths.lean), blockIds, problems, modules.length > 0 && options.lean !== false ? leanHash(modules) : undefined);
 
   // Note and block titles may contain inline math, typeset here so that a TeX error fails the build.
   const math: Record<string, Typeset> = {};
@@ -223,7 +223,6 @@ export async function loadWiki(root: string, options: { ledger?: boolean; lean?:
   const index: WikiIndex = {
     notes: [...notes.values()],
     math,
-    lean,
     bibliography,
     ids: { renamed: ledger?.renamed ?? {}, retired: ledger?.retired ?? [] },
   };
