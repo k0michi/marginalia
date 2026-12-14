@@ -26,4 +26,6 @@ jobs:
         env:
           BASE: ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || github.event.before }}
         run: npm run check:ids -- "$BASE"
+      # Proofs written in Lean are checked before the build, which reads what Lean exported.
+      - uses: ./.github/actions/lean
       - run: npm run build

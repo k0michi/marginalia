@@ -1,0 +1,25 @@
+name: Check the Lean code in the notes
+description: Installs Lean with elan, fetches Mathlib and its build cache, and runs npm run lean, which writes the export npm run build reads.
+runs:
+  using: composite
+  steps:
+    - name: Install elan
+      shell: bash
+      run: |
+        curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+        echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+    # The toolchain and Mathlib's compressed build files (about 0.5 GB); the unpacked files
+    # (about 7 GB) are too big for the Actions cache and are unpacked from these on each run.
+    - uses: actions/cache@v4
+      with:
+        path: |
+          ~/.elan
+          ~/.cache/mathlib
+        key: lean-packages-${{ runner.os }}-${{ hashFiles('lean/lean-toolchain', 'lean/lake-manifest.json') }}
+    - name: Fetch Mathlib and its build cache
+      shell: bash
+      working-directory: lean
+      run: lake exe cache get
+    - name: Check the Lean code in the notes
+      shell: bash
+      run: npm run lean
